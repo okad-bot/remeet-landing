@@ -111,13 +111,14 @@
 </head>
 <body>
   <header class="nav"><a class="brand" href="/">ReMeet</a><a class="nav-link" href="/blog/">Blog</a></header>
+  <div class="breadcrumb"><a href="/">Home</a> / Google Photos Photo Book</div>
 
   <!-- HERO -->
   <div class="page-hero">
     <div class="eyebrow">Google Photos Photo Book</div>
     <h1>Turn your Google Photos into a&nbsp;real book</h1>
     <p class="lede">Share your Google Photos album link. I pick the best shots, design every page by hand, and send you a proof in 48 hours or less. No sorting, no templates, no effort on your part. From $29.</p>
-    <form class="hero-form" action="/#start" method="get" onsubmit="if(this.album.value){localStorage.setItem('remeet_album',this.album.value)}">
+    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
       <input type="url" name="album" placeholder="Paste your Google Photos link here" autocomplete="url" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>
@@ -160,10 +161,10 @@
   <div class="section">
     <h2>What your book could look like</h2>
     <div class="spread-gallery">
-      <img src="/assets/spread-family-archive.webp" alt="Designed photo book spread with family archive photos in editorial layout" loading="lazy" />
-      <img src="/assets/spread-vibes.webp" alt="Travel photo book spread with warm-toned destination photos and white space" loading="lazy" />
-      <img src="/assets/spread-style-editorial.webp" alt="Editorial photo book layout with full-page portrait and clean typography" loading="lazy" />
-      <img src="/assets/spread-love-story.webp" alt="Couple's photo book spread with full-bleed portraits" loading="lazy" />
+      <img src="/assets/spread-family-archive.webp" alt="Designed photo book spread with family archive photos in editorial layout" width="1200" height="800" loading="lazy" />
+      <img src="/assets/spread-vibes.webp" alt="Travel photo book spread with warm-toned destination photos and white space" width="1200" height="1089" loading="lazy" />
+      <img src="/assets/spread-style-editorial.webp" alt="Editorial photo book layout with full-page portrait and clean typography" width="1200" height="600" loading="lazy" />
+      <img src="/assets/spread-love-story.webp" alt="Couple's photo book spread with full-bleed portraits" width="1200" height="800" loading="lazy" />
     </div>
     <p style="text-align:center;font-size:.88rem;color:#9a9e97;margin-top:8px">Real book spreads designed by ReMeet from client photos</p>
   </div>
