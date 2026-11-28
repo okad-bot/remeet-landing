@@ -118,7 +118,7 @@
     <div class="eyebrow">Amazon Photos Photo Book</div>
     <h1>Turn your Amazon Photos into a&nbsp;printed book</h1>
     <p class="lede">Amazon Photos stores your pictures but no longer prints books. Share an album link or download your photos to Google Drive. I pick the best shots, design every page, and send you a proof in 48 hours or less. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&&u.value.trim();window.location='/#start?type=yearbook'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="url" name="album" placeholder="Paste your Amazon Photos shared link or album" autocomplete="url" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>

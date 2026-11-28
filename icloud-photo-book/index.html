@@ -118,7 +118,7 @@
     <div class="eyebrow">iCloud Photo Book</div>
     <h1>Turn your iCloud photos into a&nbsp;real book</h1>
     <p class="lede">Apple stopped printing photo books in 2018. ReMeet picks up where they left off. Share an iCloud link or Shared Album, and I design a book from your best iPhone photos in 48 hours or less. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&&u.value.trim();window.location='/#start?type=yearbook'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="url" name="album" placeholder="Paste your iCloud or Apple Photos link here" autocomplete="url" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>

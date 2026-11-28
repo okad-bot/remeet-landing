@@ -118,7 +118,7 @@
     <div class="eyebrow">Instagram Photo Book</div>
     <h1>Turn your Instagram into a&nbsp;printed book</h1>
     <p class="lede">Your Instagram feed is already curated. But it is stuck on a screen. Download your photos, send them to me, and I will design a book that looks like a magazine, not a grid. First proof in 48 hours or less. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&&u.value.trim();window.location='/#start?type=yearbook'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="text" name="handle" placeholder="Your Instagram handle or data export link" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>

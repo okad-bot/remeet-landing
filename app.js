@@ -59,7 +59,8 @@ form?.addEventListener('submit', async (e) => {
   payBtn.textContent = 'Redirecting...';
   payBtn.disabled = true;
   saveForm();
-  const went = ORDER.checkout({ id: ORDER.newId(), email: data.email || '', format: currentFormat(), picks: data.picks, copies: data.copies, style: '', extra: { who: data.type || '' } });
+  var savedAlbum = ''; try { savedAlbum = localStorage.getItem('remeet_album') || ''; } catch (e) {}
+  const went = ORDER.checkout({ id: ORDER.newId(), email: data.email || '', format: currentFormat(), picks: data.picks, copies: data.copies, style: '', extra: { who: data.type || '', album: savedAlbum } });
   if (!went) { payBtn.hidden = true; const fb = document.getElementById('payFallback'); if (fb) fb.hidden = false; }
 });
 window.addEventListener('pageshow', e => { if (e.persisted && payBtn) { payBtn.disabled = false; updateTotal(); } });
@@ -92,10 +93,20 @@ if (form) {
 // Links from occasion pages: /#start?type=travel picks the occasion and opens the form
 const TYPES = { baby: "Baby's first year", 'first-year': "Baby's first year", 'baby-photo-book': "Baby's first year", family: 'Family yearbook', 'family-yearbook': 'Family yearbook', travel: 'Travel', gift: 'A gift', christmas: 'Christmas gift', 'gift-for-grandma': 'Gift for grandma', grandparents: 'Gift for grandparents', love: 'Love story', valentines: 'Love story', anniversary: 'Anniversary', wedding: 'Wedding', birthday: 'Birthday', pregnancy: 'Pregnancy', memorial: 'Memorial', pet: 'Pet', graduation: 'Graduation', 'school-years': 'School years', adoption: 'Adoption', 'mothers-day': "Mother's Day", 'fathers-day': "Father's Day", year: 'Year in photos' };
 (function () {
-  const m = location.hash.match(/^#start\?type=([\w-]+)/);
+  const m = location.hash.match(/^#start\?(.+)/);
   if (!m || !form) return;
-  const label = TYPES[m[1]] || m[1].replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-  setType(form.type, label); setType(document.querySelector('#freeForm select[name="type"]'), label);
+  const params = new URLSearchParams(m[1]);
+  const type = params.get('type');
+  const album = params.get('album');
+  if (type) {
+    const label = TYPES[type] || type.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+    setType(form.type, label); setType(document.querySelector('#freeForm select[name="type"]'), label);
+  }
+  if (album) {
+    try { localStorage.setItem('remeet_album', album); } catch (e) {}
+    const af = document.querySelector('#freeForm input[name="album"]');
+    if (af) af.value = album;
+  }
   saveForm();
   const go = () => document.getElementById('pricing')?.scrollIntoView();
   go(); setTimeout(go, 400);
@@ -108,8 +119,9 @@ freeLink?.addEventListener('click', () => {
   freeForm.hidden = false;
   if (form?.email.value && !freeForm.email.value) freeForm.email.value = form.email.value;
   if (form?.type.value) setType(freeForm.type, form.type.value);
+  if (!freeForm.album.value) { try { var sa = localStorage.getItem('remeet_album'); if (sa) freeForm.album.value = sa; } catch (e) {} }
   freeForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  setTimeout(() => (freeForm.email.value ? freeForm.album : freeForm.email).focus({ preventScroll: true }), 400);
+  setTimeout(() => (freeForm.email.value && freeForm.album.value ? freeForm.email : (freeForm.email.value ? freeForm.album : freeForm.email)).focus({ preventScroll: true }), 400);
 });
 freeForm?.addEventListener('submit', e => {
   e.preventDefault();

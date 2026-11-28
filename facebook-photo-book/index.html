@@ -118,7 +118,7 @@
     <div class="eyebrow">Facebook Photo Book</div>
     <h1>Turn years of Facebook photos into a&nbsp;real book</h1>
     <p class="lede">You have a decade of photos on Facebook. Birthdays, weddings, trips, everyday moments. Facebook does not print books, but I can. Download your photos or share album links, and I design the book for you. 48 hours or less, from $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&&u.value.trim();window.location='/#start?type=yearbook'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="url" name="album" placeholder="Share your Facebook album link or data download" autocomplete="url" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>

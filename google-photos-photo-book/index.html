@@ -118,7 +118,7 @@
     <div class="eyebrow">Google Photos Photo Book</div>
     <h1>Turn your Google Photos into a&nbsp;real book</h1>
     <p class="lede">Share your Google Photos album link. I pick the best shots, design every page by hand, and send you a proof in 48 hours or less. No sorting, no templates, no effort on your part. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=yearbook'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&&u.value.trim();window.location='/#start?type=yearbook'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="url" name="album" placeholder="Paste your Google Photos link here" autocomplete="url" />
       <button type="submit" class="button">Start My Book &rarr;</button>
     </form>

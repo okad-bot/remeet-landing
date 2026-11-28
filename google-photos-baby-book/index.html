@@ -119,7 +119,7 @@
     <div class="eyebrow">Google Photos Baby Book</div>
     <h1>Turn your Google Photos into a&nbsp;baby book</h1>
     <p class="lede">Your baby's first year is already in Google Photos. Hospital photos, monthly milestones, first steps. Share the album link and I will pick the best shots, design every page by hand, and send you a proof in 48 hours or less. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=baby'">
+    <form class="hero-form" onsubmit="event.preventDefault();var u=this.querySelector('input[type=url]');var a=u&amp;&amp;u.value.trim();window.location='/#start?type=baby'+(a?'&amp;album='+encodeURIComponent(a):'')">
       <input type="url" name="album" placeholder="Paste your Google Photos link here" autocomplete="url" />
       <button type="submit" class="button">Start My Baby Book &rarr;</button>
     </form>
