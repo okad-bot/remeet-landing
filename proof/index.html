@@ -137,6 +137,7 @@
       <p class="pi-sub">Your first page shows up&nbsp;right here in&nbsp;a&nbsp;minute. I'll&nbsp;email it&nbsp;too, just in&nbsp;case your&nbsp;connection drops.</p>
       <form id="piEmailForm" novalidate>
         <input id="piEmail" class="pi-input" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" aria-label="Your email" required />
+        <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden" />
         <p class="pi-hint" id="piHint" hidden></p>
         <p class="pi-err" id="piErr" role="alert" hidden></p>
         <button class="pi-btn" type="submit">Show me&nbsp;my&nbsp;first page</button>

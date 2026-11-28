@@ -2,6 +2,7 @@
    Each Payment Link: after payment, redirect to https://remeet.cc/first_page/paid/
    An empty link falls back to "I'll email you a payment link". */
 (function (w) {
+  var _t0 = Date.now();
   var O = w.REMEET_ORDER = {
     endpoint: 'https://script.google.com/macros/s/AKfycbzwVGoW_BcdCjok1d3Ga2LIdTELb9i5lslE5Jqrtly3qp2Uxz47ff85Q77xC9XhAtKBBg/exec',
     prices: { small: 29, pdf: 79, picks: 25 },
@@ -23,6 +24,8 @@
     post: function (obj) {
       try { var src = JSON.parse(localStorage.getItem('remeet_src') || 'null'); if (src) { obj.referrer = obj.referrer || src.ref; obj.landing = obj.landing || src.landing; } } catch (e) {}
       if (O.internal) obj.test = 1;
+      obj._elapsed = Math.round((Date.now() - _t0) / 1000);
+      var hp = document.querySelector('input[name="website"]'); if (hp) obj._hp = hp.value;
       var body = JSON.stringify(obj);
       return fetch(O.endpoint, { method: 'POST', keepalive: body.length < 60000, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
         .then(function (r) { return r.json(); })
