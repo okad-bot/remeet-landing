@@ -24,6 +24,22 @@
     .hero-form input[type="url"]{flex:1 1 280px;padding:14px 16px;border:2px solid var(--sand);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;outline:none;min-width:0}
     .hero-form input[type="url"]:focus{border-color:var(--olive)}
     .hero-form .button{flex:0 0 auto;padding:14px 28px;margin:0}
+    .hero-order{max-width:420px;margin:20px auto 0;text-align:left}
+    .album-ok{text-align:center;color:var(--olive);font-weight:600;font-size:.92rem;margin-bottom:16px}
+    .order-inline{display:grid;gap:12px}
+    .oi-input{padding:14px 16px;border:2px solid var(--sand);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;outline:none;width:100%;box-sizing:border-box}
+    .oi-input:focus{border-color:var(--olive)}
+    .fmt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .fmt{display:grid;gap:2px;padding:14px;border:2px solid var(--sand);border-radius:10px;cursor:pointer;position:relative;background:#fff;text-align:left}
+    .fmt.sel{border-color:var(--olive);background:var(--cream)}
+    .fmt input{position:absolute;opacity:0;pointer-events:none}
+    .fmt b{font-size:.95rem}
+    .fmt small{font-size:.78rem;color:#5f665f}
+    .fmt-price{font-family:"Instrument Serif",Georgia,serif;font-size:1.4rem;color:var(--olive)}
+    .picks-row{display:flex;gap:10px;align-items:start;font-size:.88rem;color:#5f665f;cursor:pointer;padding:8px 0}
+    .picks-row input{margin-top:3px;accent-color:var(--olive)}
+    .oi-note{text-align:center;font-size:.82rem;color:#9a9e97;margin:4px 0 0}
+    .order-inline .button{width:100%}
     .trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:36px auto 0;max-width:600px}
     .trust-item{text-align:center;font-size:.88rem;color:#5f665f}
     .trust-item strong{display:block;font-size:1.3rem;color:var(--ink);font-family:"Instrument Serif",Georgia,serif}
@@ -119,10 +135,23 @@
     <div class="eyebrow">Google Photos Baby Book</div>
     <h1>Turn your Google Photos into a&nbsp;baby book</h1>
     <p class="lede">Your baby's first year is already in Google Photos. Hospital photos, monthly milestones, first steps. Share the album link and I will pick the best shots, design every page by hand, and send you a proof in 48 hours or less. From $29.</p>
-    <form class="hero-form" onsubmit="event.preventDefault();window.location='/#start?type=baby'">
-      <input type="url" name="album" placeholder="Paste your Google Photos link here" autocomplete="url" />
+    <form class="hero-form" id="step1">
+      <input type="url" name="album" placeholder="Paste your Google Photos link here" autocomplete="url" required />
       <button type="submit" class="button">Start My Baby Book &rarr;</button>
     </form>
+    <div class="hero-order" id="step2" hidden>
+      <div class="album-ok">&check; Album link received</div>
+      <form class="order-inline" id="orderForm">
+        <input class="oi-input" type="email" name="email" placeholder="Your email" autocomplete="email" required />
+        <div class="fmt-row">
+          <label class="fmt sel"><input type="radio" name="format" value="small" checked /><b>Small book</b><small>Up to 30 pages, PDF</small><span class="fmt-price">$29</span></label>
+          <label class="fmt"><input type="radio" name="format" value="pdf" /><b>Big book</b><small>Up to 100 pages, PDF</small><span class="fmt-price">$79</span></label>
+        </div>
+        <label class="picks-row"><input type="checkbox" name="picks" /><span>No time to pick photos? I choose the best from up to 3,000 (+$25)</span></label>
+        <button type="submit" class="button" id="lpPayBtn">Pay $29 &rarr;</button>
+        <p class="oi-note">After paying, your draft comes in 48 hours or less.<br/>Full refund if you don't love the first draft.</p>
+      </form>
+    </div>
     <div class="trust-row">
       <div class="trust-item"><strong>48h</strong>First proof</div>
       <div class="trust-item"><strong>$29</strong>30-page book</div>
@@ -206,7 +235,7 @@
           <li>Photo curation included</li>
           <li>2 rounds of revisions</li>
         </ul>
-        <a class="button ghost" href="/#start?type=baby">Start &rarr;</a>
+        <a class="button ghost" href="#step1" onclick="document.getElementById('step1').album.focus()">Start &rarr;</a>
       </div>
       <div class="pricing-card featured">
         <div class="label">Big book</div>
@@ -218,7 +247,7 @@
           <li>2 rounds of revisions</li>
           <li>Chapter structure</li>
         </ul>
-        <a class="button" href="/#start?type=baby">Start &rarr;</a>
+        <a class="button" href="#step1" onclick="document.getElementById('step1').album.focus()">Start &rarr;</a>
       </div>
       <div class="pricing-card">
         <div class="label">Printed hardcover</div>
@@ -229,7 +258,7 @@
           <li>US, Canada shipping included</li>
           <li>Europe +$15</li>
         </ul>
-        <a class="button ghost" href="/#start?type=baby">Start &rarr;</a>
+        <a class="button ghost" href="#step1" onclick="document.getElementById('step1').album.focus()">Start &rarr;</a>
       </div>
     </div>
     <p style="text-align:center;margin-top:12px;font-size:.88rem;color:#5f665f">You get the designed PDF first. Review it, request changes, approve. Printing is optional.</p>
@@ -270,7 +299,7 @@
   <div class="cta-section">
     <h2>Your baby photos are already in Google. The book is five minutes&nbsp;away.</h2>
     <p>Share your album link. I design your baby book in 48 hours or less. From $29.</p>
-    <a class="button" href="/#start?type=baby">Start My Baby Book &rarr;</a>
+    <a class="button" href="#step1" onclick="document.getElementById('step1').album.focus()">Start My Baby Book &rarr;</a>
   </div>
 
   <!-- RELATED -->
@@ -364,6 +393,39 @@
     </div>
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
+<script src="/order.js?v=20261128"></script>
+<script>
+(function(){
+  var step1=document.getElementById('step1'),step2=document.getElementById('step2');
+  var orderForm=document.getElementById('orderForm'),payBtn=document.getElementById('lpPayBtn');
+  var ORDER=window.REMEET_ORDER,albumVal='';
+  if(!step1||!ORDER)return;
+  step1.addEventListener('submit',function(e){
+    e.preventDefault();
+    albumVal=step1.album.value.trim();
+    if(!albumVal){step1.album.focus();return;}
+    step1.querySelector('button').textContent='\u2713 Link received';
+    step1.querySelector('button').disabled=true;
+    step1.album.readOnly=true;
+    step1.album.style.opacity='.6';
+    step2.hidden=false;
+    setTimeout(function(){step2.scrollIntoView({behavior:'smooth',block:'center'});orderForm.email.focus({preventScroll:true});},100);
+  });
+  var curFmt=function(){return orderForm.querySelector('input[name="format"]:checked').value;};
+  var picksOn=function(){return!!orderForm.querySelector('input[name="picks"]').checked;};
+  orderForm.addEventListener('change',function(){
+    var t=ORDER.total(curFmt(),picksOn());
+    payBtn.innerHTML='Pay $'+t+' &rarr;';
+    orderForm.querySelectorAll('.fmt').forEach(function(l){l.classList.toggle('sel',l.querySelector('input').checked);});
+  });
+  orderForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    payBtn.textContent='Redirecting\u2026';payBtn.disabled=true;
+    var went=ORDER.checkout({id:ORDER.newId(),email:orderForm.email.value.trim(),format:curFmt(),picks:picksOn(),copies:1,style:'',extra:{album:albumVal,who:'',from:location.pathname}});
+    if(!went){payBtn.textContent='Got it! I will email you a payment link.';}
+  });
+})();
+</script>
 <script src="/tw.js?v=20261124e" defer></script>
 </body>
 </html>
