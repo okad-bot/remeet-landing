@@ -25,7 +25,8 @@
       try { var src = JSON.parse(localStorage.getItem('remeet_src') || 'null'); if (src) { obj.referrer = obj.referrer || src.ref; obj.landing = obj.landing || src.landing; } } catch (e) {}
       if (O.internal) obj.test = 1;
       obj._elapsed = Math.round((Date.now() - _t0) / 1000);
-      var hp = document.querySelector('input[name="website"]'); if (hp) obj._hp = hp.value;
+      var hps = document.querySelectorAll('input[name="website"]');
+      hps.forEach(function (hp) { if (hp.value) obj._hp = hp.value; });
       var body = JSON.stringify(obj);
       return fetch(O.endpoint, { method: 'POST', keepalive: body.length < 60000, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
         .then(function (r) { return r.json(); })
