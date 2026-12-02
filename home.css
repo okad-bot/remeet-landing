@@ -1,0 +1,27 @@
+/* Home conversion blocks, all widths. desktop.css refines them from 1024px. */
+.hero-tp{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.92rem;color:#fff;text-decoration:none;opacity:.95}
+.hero-tp .tp-stars{color:#00b67a;letter-spacing:1px;font-size:1rem}
+.hero-tp b{font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:22px auto 0;max-width:420px;border-top:1px solid rgba(255,255,255,.3)}
+.hero-stats div{padding:12px 6px 0;border-right:1px solid rgba(255,255,255,.22);text-align:center}
+.hero-stats div:last-child{border-right:0}
+.hero-stats b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.6rem;color:#fff;line-height:1.1}
+.hero-stats span{font-size:.75rem;color:rgba(255,255,255,.75);line-height:1.3;display:block}
+.trust-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:18px 20px;background:#fbf9f5;border-bottom:1px solid rgba(30,42,34,.1);font-size:.82rem;line-height:1.35;color:#2b332d}
+.trust-strip span{position:relative;padding-left:18px}
+.trust-strip span:before{content:"\2713";position:absolute;left:0;top:0;color:#3a4a3d;font-weight:700}
+.how3 h2{margin:0}
+.how3-sub{color:#5d635d;margin:8px 0 22px}
+.how3-grid{display:grid;gap:22px}
+.how3-grid > div{display:grid;grid-template-columns:110px 1fr;column-gap:16px;align-items:start}
+.how3-grid img{grid-row:1/4;width:110px;height:110px;object-fit:cover;border-radius:12px;background:#efe9df}
+.how3-grid div:first-child img{object-fit:contain}
+.how3-grid b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.5rem;color:#8a6f3e;line-height:1}
+.how3-grid h3{margin:4px 0 4px;font-size:1rem;font-weight:600}
+.how3-grid p{margin:0;font-size:.92rem;color:#4b544d;line-height:1.5}
+.final-cta{background:#1f2a23;color:#f6f2ea;padding:56px 20px;display:grid;gap:28px}
+.final-cta h2{color:#f6f2ea;font-size:2.2rem;line-height:1.08;margin:0}
+.final-cta p{color:#c9d0c7;margin:14px 0 22px;line-height:1.55}
+.final-cta .button{background:#f6f2ea;color:#1f2a23}
+.final-cta img{width:100%;max-height:360px;object-fit:cover;border-radius:14px}
+.o2-rev a{color:inherit}
