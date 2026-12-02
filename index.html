@@ -219,7 +219,7 @@
 <link rel="stylesheet" href="styles.css?v=20261126c"/>
 <link rel="stylesheet" href="home.css?v=20261202"/>
 <link rel="stylesheet" href="desktop.css?v=20261202" media="(min-width:1024px)"/>
-<link rel="stylesheet" href="hero.css?v=20261202"/>
+<link rel="stylesheet" href="hero.css?v=20261202b"/>
 <style>.o2-side,.d-only{display:none}</style>
 <!-- Meta domain verification: paste the tag from Business Manager here, e.g. <meta name="facebook-domain-verification" content="..."> -->
 <script src="/pixel.js"></script>
@@ -385,9 +385,7 @@
         </div>
       </div>
             <form class="order2-box" id="bookForm">
-        <h3>Order the&nbsp;whole&nbsp;book</h3>
-        <p class="o2-pages">Bigger book? I'll&nbsp;send a&nbsp;custom quote.</p>
-        <p class="o2-sec">Your book</p>
+        <h3>Choose your book</h3>
         <label class="o2-opt sel"><input type="radio" name="format" value="small" checked /><span class="o2-t"><b>Small book</b><small>Up to&nbsp;30&nbsp;pages, about 60&nbsp;photos</small></span><span class="o2-p">$29</span></label>
         <label class="o2-opt"><input type="radio" name="format" value="pdf" /><span class="o2-t"><b>Big book</b><small>Up to&nbsp;100&nbsp;pages, about 200&nbsp;photos</small></span><span class="o2-p">$79</span></label>
         <p class="o2-pages" style="text-align:left;margin:8px 0 4px">Want it&nbsp;printed? Hardcover from&nbsp;+$69, layflat from&nbsp;+$129. <a href="#print">Compare</a></p>
@@ -418,7 +416,7 @@
 
     <!-- TRY WITH 6 PHOTOS -->
     <section class="section how2" id="try">
-      <h2><span class="hi">E</span>very day of&nbsp;your&nbsp;life deserves to&nbsp;be&nbsp;kept.</h2>
+      <h2><span class="hi">N</span>ot sure yet? <i>Try it on&nbsp;6&nbsp;photos.</i></h2>
       <p class="how2-sub">Add 6&nbsp;photos and&nbsp;see your page in&nbsp;a&nbsp;minute.</p>
       <div class="styles-loop"><video autoplay muted loop playsinline preload="metadata" width="640" height="409" poster="assets/hero/styles-loop.webp"><source src="assets/hero/styles-loop.mp4" type="video/mp4" /></video></div>
       <div class="up-box">
@@ -442,6 +440,13 @@
       <img src="assets/hero-book-xmas-tree.jpg" alt="ReMeet books under a Christmas tree" width="900" height="1200" loading="lazy" />
     </section>
   </main>
+  <script>/* Small book cards: "Order" goes to the form with the book type chosen; tapping the picture still opens the book page. */
+  (function(){var map={'love-story':'Other','birthday':'A gift','family':'Family yearbook','best-friends-magazine':'Other'};
+  document.querySelectorAll('.bk-card.bk-small .bk-buy2').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+    var card=b.closest('.bk-card'),slug=(card.getAttribute('href')||'').split('/').filter(Boolean).pop(),sel=document.querySelector('#bookForm select[name="type"]');
+    if(sel&&map[slug])sel.value=map[slug];if(window.clarity)clarity('event','order_clicked');
+    var t=document.getElementById('pricing');if(t)t.scrollIntoView({behavior:'smooth'});});});})();</script>
+
   <script>if(matchMedia('(min-width:1024px)').matches){var q=document.querySelector('.faq2-all');if(q)q.open=true}</script>
   <script>/* Clarity: hero photos are the most tapped thing on the page. Make a tap lead to the books. */
   document.querySelectorAll('.hero-rv .rv-card:not(.rv-has):not(.rv-quote-card), .inside-scroll img').forEach(function(el){el.style.cursor='pointer';el.addEventListener('click',function(){var b=document.getElementById(el.closest('.inside-scroll')?'pricing':'books');if(b)b.scrollIntoView({behavior:'smooth'});});});</script>
