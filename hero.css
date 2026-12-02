@@ -82,3 +82,6 @@
 .o2-print-grid b{font-size:.92rem}.o2-print-grid span{color:#6b726c;font-size:.8rem}
 .o2-print-grid p{margin:6px 0 0;line-height:1.45;color:#3d463f;font-size:.82rem}
 @media (max-width:520px){.o2-print-grid{grid-template-columns:1fr}}
+.o2-print2{list-style:none;padding:0;margin:2px 0 10px;text-align:left;font-size:.84rem;line-height:1.4;color:#3d463f}
+.o2-print2 li{margin:3px 0}
+.o2-print2 b{color:#1f2a23}
