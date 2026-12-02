@@ -315,5 +315,27 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

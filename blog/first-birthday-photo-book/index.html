@@ -91,6 +91,12 @@
     <h1>First Birthday Photo Book: The Whole Year in One Book</h1>
     <div class="article-meta">Updated Nov 2026 · by <a href="/about/">Olga</a>, designer at ReMeet, 10 years in editorial design</div>
     <p class="short-answer">Your baby's first year in one designed photo book, organized month by month. Share your camera roll with ReMeet, and I pick the best shots from every stage, design every page, and send a proof in 48 hours or less. From $29. Printed copies from $69.</p>
+
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=baby">Start your book &rarr;</a>
+    </div>
+
   </article>
 
   <article class="section">
@@ -128,11 +134,7 @@
     <p>Don't edit your camera roll before sending it. Send me everything. I pick the photos that work best for the layout, and I always choose the ones with real feeling over the ones that are technically perfect.</p>
     <p>If you have <a href="/blog/how-to-choose-photos-for-book/">trouble choosing what to send</a>, the answer is simple: send it all.</p>
 
-    <div class="cta-box">
-      <h3>Start your first birthday book</h3>
-      <p>Share your camera roll. I'll organize it month by month and send a proof in 48 hours or less.</p>
-      <a class="button" href="/#start?type=baby">Start your book - from $29 &rarr;</a>
-    </div>
+    
 
     <h2>Handwritten notes and keepsakes</h2>
     <p>Some parents keep a journal during the first year. Others write notes on their phone. If you have handwritten notes, letters, or cards, photograph or scan them and add them to the album. I place them next to the matching month's photos.</p>
@@ -203,7 +205,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
       <div class="footer-links">
@@ -253,5 +255,55 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=baby">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

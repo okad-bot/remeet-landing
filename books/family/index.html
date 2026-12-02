@@ -32,7 +32,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Product", "name": "ReMeet Family yearbook", "description": "Your family's year in one book. Weekdays, weekends, grandparents and all the small things.", "image": ["https://remeet.cc/assets/books/eva_family_book_5.jpg"], "brand": {"@type": "Brand", "name": "ReMeet"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "29", "highPrice": "79", "offerCount": "2", "availability": "https://schema.org/InStock", "url": "https://remeet.cc/books/family/"}}
+{"@context": "https://schema.org", "@type": "Product", "name": "ReMeet Family yearbook", "description": "Your family's year in one book. Weekdays, weekends, grandparents and all the small things.", "image": ["https://remeet.cc/assets/books/eva_family_book_5.jpg",
+    "https://peerpush.com/p/remeet-occf",
+    "https://www.f6s.com/remeet"], "brand": {"@type": "Brand", "name": "ReMeet"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "29", "highPrice": "79", "offerCount": "2", "availability": "https://schema.org/InStock", "url": "https://remeet.cc/books/family/"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://remeet.cc/"}, {"@type": "ListItem", "position": 2, "name": "Family yearbook", "item": "https://remeet.cc/books/family/"}]}
@@ -100,6 +102,7 @@
   "@type": "Organization",
   "@id": "https://remeet.cc/#organization",
   "name": "ReMeet",
+  "alternateName": "ReMeet Photo Books",
   "url": "https://remeet.cc",
   "description": "ReMeet designs photo books from your phone photos. Send an iCloud or Google Photos link, get your first draft in 48 hours or less.",
   "logo": {
@@ -119,7 +122,8 @@
     "https://www.pinterest.com/remeetcc/",
     "https://www.trustpilot.com/review/remeet.cc",
     "https://www.indiehackers.com/product/remeet",
-    "https://www.saashub.com/remeet"
+    "https://www.saashub.com/remeet",
+    "https://fazier.com/launches/remeet"
   ]
 }
 </script>
@@ -186,7 +190,7 @@
     <div class="footer-inner">
       <div class="footer-top">
       <div class="footer-brand">
-        <span class="wordmark"><svg class="remeet-flower" width="24" height="24" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5" fill="#5f6d60" opacity=".85"/><circle cx="22" cy="14" r="5" fill="#5f6d60" opacity=".7"/><circle cx="20" cy="21" r="5" fill="#5f6d60" opacity=".6"/><circle cx="12" cy="21" r="5" fill="#5f6d60" opacity=".7"/><circle cx="10" cy="14" r="5" fill="#5f6d60" opacity=".85"/><circle cx="16" cy="16" r="3" fill="#d4a647"/></svg><span class="hi">Re</span>Meet</span>
+        <span class="wordmark"><svg class="remeet-flower" width="24" height="24" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5" fill="#5f6d60" opacity=".85"/><circle cx="22" cy="14" r="5" fill="#5f6d60" opacity=".7"/><circle cx="20" cy="21" r="5" fill="#5f6d60" opacity=".6"/><circle cx="12" cy="21" r="5" fill="#5f6d60" opacity=".7"/><circle cx="10" cy="14" r="5" fill="#5f6d60" opacity=".85"/><circle cx="16" cy="16" r="3" fill="#d4a647"/></svg><span class="hi">Re</span>Meet Photo Books</span>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
         <div class="featured-on">
@@ -285,5 +289,27 @@
 <script src="/site.js?v=20261126a"></script>
 <script src="/tw.js?v=20261124e"></script>
 <script src="/flips.js?v=20261124a"></script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>
