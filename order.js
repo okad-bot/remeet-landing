@@ -7,8 +7,8 @@
     endpoint: 'https://script.google.com/macros/s/AKfycbzwVGoW_BcdCjok1d3Ga2LIdTELb9i5lslE5Jqrtly3qp2Uxz47ff85Q77xC9XhAtKBBg/exec',
     prices: { small: 29, pdf: 79, picks: 25 },
     formats: {
-      small: { name: 'Small book', sub: 'Up to 30 pages, PDF.' },
-      pdf: { name: 'Big book', sub: 'Up to 100 pages, PDF.' }
+      small: { name: 'Small book', sub: 'Up to 30 pages, about 60 photos. PDF.' },
+      pdf: { name: 'Big book', sub: 'Up to 100 pages, about 200 photos. PDF.' }
     },
     links: {
       small: 'https://buy.stripe.com/28E5kDcnseUZc9h5Nd8k80Y',
