@@ -1,0 +1,37 @@
+/* Hero refresh: kicker, marker highlight, Trustpilot next to the button, compact on mobile */
+.hero-kicker{font:600 .72rem/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,240,232,.65);margin:0 0 16px}
+.hero h1 i{font-style:italic}
+.hero-mark{background:none;color:inherit;position:relative;z-index:0;white-space:nowrap}
+.hero-mark:before{content:"";position:absolute;left:-.12em;right:-.12em;top:.16em;bottom:0;background:#4d6450;border-radius:.2em;transform:rotate(-1.5deg);z-index:-1}
+.hero-btns{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;gap:16px!important}
+.hero-btns .hero-order{margin:0;flex:0 1 auto}
+.hero-tp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;color:#fff;text-decoration:none;font-size:.82rem;line-height:1.2;white-space:nowrap}
+.hero-tp .tp-stars{color:#00b67a;letter-spacing:1px;font-size:1rem}
+.hero-tp b{font-weight:600}
+.hero-try-link{margin-top:14px!important}
+.hero-stats span{white-space:nowrap}
+.trust-strip span{padding-left:0!important}
+.trust-strip span:before{content:none!important}
+@media (max-width:1023px){
+  .hero-tp .tp-pre{display:none}
+  .hero-btns .hero-order{font-size:.95rem;padding:14px 16px}
+  .hero-rv .rv-card{flex-basis:58%!important}
+  .hero-rv .rv-card img{aspect-ratio:1/1!important}
+  .hero h1{font-size:2.3rem}
+}
+@media (max-width:360px){.hero-mark{white-space:normal}.hero-btns{flex-wrap:wrap!important}.hero-btns .hero-order{font-size:.86rem}}
+@media (min-width:1024px){
+  .hero-rv-on h1{font-size:clamp(3rem,4.4vw,4.1rem)!important}
+  .hero.hero-rv-on{grid-template-columns:minmax(0,6fr) minmax(0,6fr)!important}
+  .hero-rv-on .hero-btns{justify-content:flex-start;align-items:center!important}
+  .hero-rv-on .hero-sub{margin-left:0!important;margin-right:0!important}
+  .hero-tp{font-size:.88rem}
+}
+@media (min-width:1024px){
+  .hero.hero-rv-on .hero-copy .hero-btns{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:22px!important}
+  .hero.hero-rv-on .hero-copy .hero-tp{align-self:center}
+}
+@media (max-width:1023px){
+  .hero-rv .rv-card{aspect-ratio:1/1;height:auto}
+  .hero-rv .rv-card img{height:100%!important;aspect-ratio:auto!important}
+}
