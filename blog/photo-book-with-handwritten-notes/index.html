@@ -97,6 +97,7 @@
   "@type": "Organization",
   "@id": "https://remeet.cc/#organization",
   "name": "ReMeet",
+  "alternateName": "ReMeet Photo Books",
   "url": "https://remeet.cc",
   "description": "ReMeet designs photo books from your phone photos. Send an iCloud or Google Photos link, get your first draft in 48 hours or less.",
   "logo": {
@@ -116,7 +117,11 @@
     "https://www.pinterest.com/remeetcc/",
     "https://www.trustpilot.com/review/remeet.cc",
     "https://www.indiehackers.com/product/remeet",
-    "https://www.saashub.com/remeet"
+    "https://www.saashub.com/remeet",
+    "https://fazier.com/launches/remeet",
+    "https://peerpush.com/p/remeet-occf",
+    "https://www.f6s.com/remeet",
+    "https://twelve.tools"
   ]
 }
 </script>
@@ -130,6 +135,12 @@
     <div class="article-meta">Updated Nov 2026</div>
     <div class="author-byline"><a href="/about/">Olga, designer at ReMeet, 10 years in editorial design</a></div>
     <p class="short-answer">You have a guestbook, a pile of thank-you cards, and an album of photos from the same season. I can turn them into one book where each handwritten note sits next to photos from the day it was written. Send me a photo album link and scans of the notes. I design the book in 48 hours or less, from $29.</p>
+
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=org">Start your book &rarr;</a>
+    </div>
+
 
     <p>Notes get lost. Cards end up in a drawer. The guestbook sits on a shelf and nobody opens it after the first week. Meanwhile the photos from the same event live on a phone somewhere, unsorted.</p>
 
@@ -179,11 +190,7 @@
 
     <p>Don't love the first draft? Full refund, as long as you haven't asked for edits.</p>
 
-    <div class="cta-box">
-      <h3>Notes + photos, one book</h3>
-      <p>Send your album link and scans of the notes. I design the book in 48 hours or less.</p>
-      <a class="button" href="/#start?type=org">Start your book, from $29 &rarr;</a>
-    </div>
+    
 
     <img src="../../assets/spread-eva-slow.webp" alt="Photo book page with handwritten captions and lifestyle photos" loading="lazy" style="width:100%;max-width:680px;border-radius:12px;margin:24px auto;display:block" />
 
@@ -268,7 +275,7 @@
     <div class="footer-inner">
       <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
         <div class="featured-on">
@@ -345,5 +352,55 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=org">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

@@ -101,6 +101,12 @@
     <div class="article-meta">Updated Nov 2026</div>
     <div class="author-byline"><a href="/about/">Olga, designer at ReMeet, 10 years in editorial design</a></div>
     <p class="short-answer">A layflat photo book opens completely flat with no gutter crease, so full-spread photos look unbroken. A standard hardcover is lighter and cheaper. At ReMeet, a hardcover starts at $69 after approval. A premium layflat starts at $129. Both use the same designed PDF, so you can decide after you see the proof.</p>
+
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=yearbook">Start your book &rarr;</a>
+    </div>
+
   </div>
 
   <div class="section">
@@ -186,11 +192,7 @@
 
     <p>The design is the same for both. You get a proof in 48 hours or less, ask for changes in plain words, and choose your binding type only when you're ready to print. You don't have to decide upfront.</p>
 
-    <div class="cta-box">
-      <h3>Start your book, from $29</h3>
-      <p>Share your photos. I'll design a book in 48 hours or less. You pick hardcover or layflat when you're ready to print.</p>
-      <a class="button" href="/#start?type=yearbook">Start Your Book &rarr;</a>
-    </div>
+    
 
     <h2>How to decide</h2>
 
@@ -249,7 +251,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
       <div class="footer-links">
@@ -298,5 +300,55 @@
     </div>
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=yearbook">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

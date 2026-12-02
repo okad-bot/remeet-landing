@@ -49,6 +49,7 @@
   "@type": "Organization",
   "@id": "https://remeet.cc/#organization",
   "name": "ReMeet",
+  "alternateName": "ReMeet Photo Books",
   "url": "https://remeet.cc",
   "description": "ReMeet designs photo books from your phone photos. Send an iCloud or Google Photos link, get your first draft in 48 hours or less.",
   "logo": {
@@ -68,7 +69,11 @@
     "https://www.pinterest.com/remeetcc/",
     "https://www.trustpilot.com/review/remeet.cc",
     "https://www.indiehackers.com/product/remeet",
-    "https://www.saashub.com/remeet"
+    "https://www.saashub.com/remeet",
+    "https://fazier.com/launches/remeet",
+    "https://peerpush.com/p/remeet-occf",
+    "https://www.f6s.com/remeet",
+    "https://twelve.tools"
   ]
 }
 </script>
@@ -101,6 +106,7 @@ document.addEventListener('click',e=>{
     var v = 0;
     try { v = Number(localStorage.getItem('remeet_order_total')) || 0; localStorage.removeItem('remeet_order_total'); } catch (e) {}
     if (window.fbq && v) fbq('track', 'Purchase', {value: v, currency: 'USD'});
+    if (typeof gtag==='function') gtag('event','purchase',{currency:'USD',value:v,transaction_id:'ty_'+Date.now()});
   })();
 </script>
 <script src="/tw.js?v=20261124e" defer></script>

@@ -51,6 +51,7 @@
       if (w.fbq) fbq('track', 'InitiateCheckout', { value: total, currency: 'USD', content_name: key });
       if (w.ym) ym(114414250, 'reachGoal', 'checkout');
       if (w.clarity) { clarity('set', 'lead', o.id); clarity('event', 'checkout_started'); }
+      if (typeof gtag==='function') gtag('event','begin_checkout',{currency:'USD',value:total,items:[{item_name:key+(picks?'+picks':''),quantity:1}]});
       var custom = o.custom || O.customText();
       O.post(Object.assign({}, o.extra || {}, { action: 'order', custom: custom, id: o.id, email: o.email || '', format: key + (picks ? '+I-pick-photos' : ''), picks: picks ? 1 : 0, total: total, style: o.style || '', page: location.href, link: link ? 'stripe' : 'manual' })).catch(function () {});
       if (!link) return false;

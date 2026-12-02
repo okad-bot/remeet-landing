@@ -111,6 +111,12 @@
     <h1>Your Year in Photos: Turn 12 Months into One Book</h1>
     <div class="article-meta">Updated Nov 2026 · by <a href="/about/">Olga</a>, designer at ReMeet, 10 years in editorial design</div>
     <p class="short-answer">Share your Google Photos or iCloud album for the year. I'll sort by date, pick the best photos, remove duplicates, and design a month-by-month book. First draft in 48 hours or less. A 30-page book is $29. A 100-page book is $79. Print from $69. One book per year, every year.</p>
+
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=yearbook">Start your book &rarr;</a>
+    </div>
+
   </article>
 
   <article class="section">
@@ -155,11 +161,7 @@
       <li><strong>Approve and print.</strong> Download the PDF or order a printed hardcover from $69. <a href="/shipping/">Shipping</a> to the US and Canada is included.</li>
     </ol>
 
-    <div class="cta-box">
-      <h3>Turn 2026 into a book</h3>
-      <p>Share your photos. I'll design your year, month by month.</p>
-      <a class="button" href="/#start?type=yearbook">Start your year book - from $29 &rarr;</a>
-    </div>
+    
 
     <h2>Making it a yearly tradition</h2>
     <p>The hardest part is doing the first one. After that, it becomes automatic. Here's how families who've been doing this for years keep it going:</p>
@@ -244,7 +246,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
       <div class="footer-links">
@@ -294,5 +296,55 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=yearbook">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

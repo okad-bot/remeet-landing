@@ -91,6 +91,12 @@
     <h1>Photo Book vs Digital Album: Which Lasts Longer?</h1>
     <div class="article-meta">Updated Nov 2026 · by <a href="/about/">Olga</a>, designer at ReMeet, 10 years in editorial design</div>
     <p class="short-answer">A printed photo book sits on a shelf for decades. A cloud album depends on the service staying online and your account staying active. With ReMeet, you get a designed PDF from $29 and can print it as a hardcover from $69. You keep both versions.</p>
+
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=gift">Start your book &rarr;</a>
+    </div>
+
   </article>
 
   <article class="section">
@@ -134,11 +140,7 @@
     <p>With ReMeet, the process starts from your digital album. You share a <a href="/blog/google-photos-to-photo-book/">Google Photos link</a> or an <a href="/blog/icloud-link-photo-book/">iCloud link</a>, and I design a book from it. You get a print-ready PDF (the digital version you keep forever) and can order a printed copy when you're ready.</p>
     <p>The PDF is your insurance. If the printed book gets damaged, you reprint it. If the cloud service goes away, you still have the designed book as a file. Having both formats means no single point of failure.</p>
 
-    <div class="cta-box">
-      <h3>Turn your digital album into a book</h3>
-      <p>Share your album link. I'll pick the best photos, design every page, and send a proof in 48 hours or less.</p>
-      <a class="button" href="/#start?type=gift">Start your book - from $29 &rarr;</a>
-    </div>
+    
 
     <h2>What grandparents actually use</h2>
     <p>This is the practical test. Send your grandparents a Google Photos link and a printed photo book. See which one they look at more than once.</p>
@@ -195,7 +197,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
       <div class="footer-links">
@@ -245,5 +247,55 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=gift">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>

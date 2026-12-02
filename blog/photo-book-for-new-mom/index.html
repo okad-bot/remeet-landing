@@ -113,6 +113,12 @@
 
     <p class="short-answer">A photo book for a new mom captures pregnancy through the first months in one designed book. The partner or family collects photos, shares an album link, and I design every page. First proof in 48 hours or less, from $29. No sorting, no templates, no effort from the new mom.</p>
 
+    <div class="cta-box cta-top">
+      <p>Don't want to make it yourself? Send an album link, get your first draft in 48 hours.</p>
+      <a class="button" href="/#start?type=baby">Start your book &rarr;</a>
+    </div>
+
+
     <p>New parents take hundreds of photos in the first weeks. Bump photos, hospital photos, tiny hands, first bath, 3am feeds. These photos live on a phone and get buried under newer ones. A year later, you're scrolling through thousands trying to find that one shot from the first night home.</p>
 
     <p>A new-mom photo book takes all of those moments and puts them in order. Month by month, from pregnancy through the first months. It's the kind of gift a new mom doesn't have the time or energy to make for herself.</p>
@@ -156,11 +162,7 @@
 
     <p>Here's a detailed guide on <a href="/blog/google-photos-to-photo-book/">sharing a Google Photos album for a photo book</a>.</p>
 
-    <div class="cta-box">
-      <h3>Make a book she'll treasure</h3>
-      <p>Share your photos. I'll design the book in 48 hours or less.</p>
-      <a class="button" href="/#start?type=baby">Start the book - from $29 &rarr;</a>
-    </div>
+    
 
     <h2>When to give it</h2>
 
@@ -243,7 +245,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand">ReMeet</div>
+        <div class="brand">ReMeet Photo Books</div>
         <div class="footer-tagline">Photos / Stories / People / Forever</div>
       </div>
       <div class="footer-links">
@@ -293,5 +295,55 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261124e" defer></script>
+<div class="sticky-cta"><button class="sticky-close" aria-label="Close">&times;</button><a class="button" href="/#start?type=baby">Make a book from my photos &rarr;</a></div>
+<script>
+(function(){
+  var closed = sessionStorage.getItem('sticky_cta_closed');
+  if (closed) return;
+  var bar = document.querySelector('.sticky-cta');
+  if (!bar) return;
+  var bottomCta = document.querySelectorAll('.cta-box:not(.cta-top)');
+  var lastCta = bottomCta.length ? bottomCta[bottomCta.length - 1] : null;
+
+  function check(){
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrollPct < 0.3) { bar.classList.remove('visible'); return; }
+    if (lastCta) {
+      var r = lastCta.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60) { bar.classList.remove('visible'); return; }
+    }
+    bar.classList.add('visible');
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  bar.querySelector('.sticky-close').addEventListener('click', function(){
+    bar.classList.remove('visible');
+    bar.style.display = 'none';
+    sessionStorage.setItem('sticky_cta_closed', '1');
+  });
+  check();
+})();
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.cta-box .button, .sticky-cta .button, .nav-cta');
+  if (!btn) return;
+  var pos = 'unknown';
+  if (btn.closest('.cta-top')) pos = 'top';
+  else if (btn.closest('.sticky-cta')) pos = 'sticky';
+  else if (btn.closest('.nav-cta, [class*="nav"]')) pos = 'nav';
+  else {
+    var boxes = document.querySelectorAll('.cta-box:not(.cta-top)');
+    var idx = Array.prototype.indexOf.call(boxes, btn.closest('.cta-box'));
+    pos = idx === boxes.length - 1 ? 'bottom' : 'middle';
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'cta_click', {
+      cta_position: pos,
+      page_path: location.pathname,
+      link_url: btn.href || ''
+    });
+  }
+});
+</script>
 </body>
 </html>
