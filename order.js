@@ -66,3 +66,21 @@
     t.hidden = !e.target.checked; if (e.target.checked) t.focus();
   });
 })(window);
+
+/* Under every Pay button: how you can pay, and a hint for people inside the Instagram / Facebook browser. */
+(function () {
+  var btn = document.getElementById('payBtn');
+  if (!btn || document.getElementById('payTrust')) return;
+  var p = document.createElement('p');
+  p.id = 'payTrust';
+  p.style.cssText = 'margin:8px 0 0;text-align:center;font-size:.8rem;color:#5d635d;line-height:1.4';
+  p.innerHTML = '🔒 Card, Apple&nbsp;Pay or&nbsp;Google&nbsp;Pay. Secure checkout by&nbsp;Stripe.';
+  btn.insertAdjacentElement('afterend', p);
+  var ua = navigator.userAgent || '';
+  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+    var h = document.createElement('p');
+    h.style.cssText = 'margin:6px 0 0;text-align:center;font-size:.8rem;color:#8a6f3e;line-height:1.4';
+    h.innerHTML = 'Opened from Instagram or&nbsp;Facebook? Tap <b>&middot;&middot;&middot;</b> and&nbsp;choose <b>Open in&nbsp;browser</b> to&nbsp;pay faster with Apple&nbsp;Pay.';
+    p.insertAdjacentElement('afterend', h);
+  }
+})();
