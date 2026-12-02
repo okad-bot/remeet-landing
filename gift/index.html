@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Give a photo book as a gift | ReMeet</title>
+<meta name="description" content="Give a photo book designed by hand. Pay now, they send their photos when they are ready, within 6 months." />
+<link rel="canonical" href="https://remeet.cc/gift/" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gift/gift.css?v=20261202" />
+<script src="/pixel.js"></script>
+</head>
+<body>
+<header class="g-top"><a class="g-logo" href="/">ReMeet</a><a href="/">&larr; Back</a></header>
+<main class="g-wrap">
+  <section>
+    <p class="g-kicker">A gift card</p>
+    <h1>Give someone <i><mark>their photo book.</mark></i></h1>
+    <p class="g-sub">You pay now. They send me their photos when they are ready, any time in&nbsp;the&nbsp;next 6&nbsp;months. I&nbsp;design the&nbsp;book by&nbsp;hand.</p>
+    <ol class="g-steps">
+      <li><b>1</b>Pick the&nbsp;book and&nbsp;pay</li>
+      <li><b>2</b>Get a&nbsp;gift card to&nbsp;print or&nbsp;send</li>
+      <li><b>3</b>They email their photos to&nbsp;hello@remeet.cc</li>
+    </ol>
+    <img class="g-img" src="/assets/hero-book-gift-wrap.jpg" alt="A ReMeet book given as a gift" />
+  </section>
+  <form id="giftForm" autocomplete="on">
+    <label class="g-opt"><input type="radio" name="g" value="pdf" checked /><span><b>Big photo book, PDF</b><small>Up to 100 pages, designed by&nbsp;hand</small></span><em>$79</em></label>
+    <label class="g-opt"><input type="radio" name="g" value="hardcover" /><span><b>Printed hardcover</b><small>Designed and&nbsp;printed, US &amp; Canada shipping included</small></span><em>$98</em></label>
+    <label class="g-f" for="gTo">Who is it for?</label>
+    <input class="g-in" id="gTo" name="to" required maxlength="60" placeholder="Their name" />
+    <div class="g-row">
+      <div><label class="g-f" for="gFrom">From</label><input class="g-in" id="gFrom" name="from" required maxlength="60" placeholder="Your name" /></div>
+      <div><label class="g-f" for="gEmail">Your email</label><input class="g-in" id="gEmail" name="email" type="email" required placeholder="for the gift card" /></div>
+    </div>
+    <label class="g-f" for="gMsg">A few words on the card (optional)</label>
+    <textarea class="g-in" id="gMsg" name="msg" maxlength="220" placeholder="Happy holidays! Time to print the year."></textarea>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="g-pay" id="payBtn" type="submit">Pay $79 &rarr;</button>
+    <p class="g-note">Right after paying you get a&nbsp;gift card to&nbsp;print or&nbsp;send. Valid for 6&nbsp;months.</p>
+  </form>
+</main>
+<script src="/order.js?v=20261202"></script>
+<script>
+(function(){
+  var O=window.REMEET_ORDER, f=document.getElementById('giftForm'), btn=document.getElementById('payBtn');
+  var GIFT={pdf:{price:79,name:'Big photo book, PDF',link:O.links.pdf},hardcover:{price:98,name:'Printed hardcover photo book',link:'https://buy.stripe.com/28EbJ1evA3chc9hcbB8k812'}};
+  function cur(){return (f.querySelector('input[name=g]:checked')||{}).value||'pdf';}
+  f.addEventListener('change',function(){btn.innerHTML='Pay $'+GIFT[cur()].price+' &rarr;';});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(f)), g=GIFT[cur()], id=O.newId();
+    var until=new Date(); until.setMonth(until.getMonth()+6);
+    var untilTxt=until.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var gift={id:id,kind:cur(),name:g.name,to:d.to,from:d.from,msg:d.msg||'',email:d.email,until:untilTxt,at:Date.now()};
+    try{localStorage.setItem('remeet_gift',JSON.stringify(gift));}catch(err){}
+    btn.textContent='Redirecting...';btn.disabled=true;
+    var custom='GIFT for '+d.to+' from '+d.from+'. Valid until '+untilTxt+'.'+(d.msg?' Card: '+d.msg:'');
+    O.post({action:'order',id:id,email:d.email,format:'gift-'+cur(),picks:0,total:g.price,who:'A gift',custom:custom,page:location.href}).catch(function(){});
+    if(window.fbq)fbq('track','InitiateCheckout',{value:g.price,currency:'USD',content_name:'gift-'+cur()});
+    setTimeout(function(){location.href=g.link+'?client_reference_id='+encodeURIComponent(id)+'&prefilled_email='+encodeURIComponent(d.email);},350);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your ReMeet gift card</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e2d3;font-family:"Instrument Sans",system-ui,sans-serif;color:#1f2a23;display:flex;flex-direction:column;align-items:center;padding:28px 14px}
+.bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;border-radius:999px;background:#263329;color:#fff;font:600 .95rem/1 inherit;padding:14px 20px;cursor:pointer;text-decoration:none;font-family:inherit}
+.bar a{background:#fff;color:#1f2a23}
+.card{width:min(100%,780px);aspect-ratio:1.414/1;background:#fbf6ea;border-radius:10px;box-shadow:0 20px 50px rgba(31,42,35,.18);position:relative;overflow:hidden;box-sizing:border-box;padding:5.5% 6.5%;display:grid;grid-template-columns:1.25fr 1fr;gap:5%}
+.card:before{content:"";position:absolute;inset:14px;border:1.5px solid #263329;border-radius:6px;pointer-events:none}
+.left{display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.logo{font:italic 400 clamp(1.1rem,3vw,1.6rem)/1 "Instrument Serif",serif}
+.kick{font-size:clamp(.55rem,1.4vw,.72rem);letter-spacing:.18em;text-transform:uppercase;color:#6b726c;margin:0 0 6px}
+h1{font:400 clamp(1.5rem,5vw,2.9rem)/1.02 "Instrument Serif",serif;margin:0}
+h1 i{position:relative;z-index:0}h1 i:before{content:"";position:absolute;left:-.08em;right:-.08em;top:.16em;bottom:0;background:#d6e4c9;border-radius:.2em;transform:rotate(-1.5deg);z-index:-1}
+.for{font:600 clamp(1.4rem,4.2vw,2.3rem)/1 "Caveat",cursive;color:#3c5a3f;margin:8px 0 0}
+.msg{font:italic 400 clamp(.85rem,2.2vw,1.15rem)/1.3 "Instrument Serif",serif;margin:6px 0 0;color:#2c3a30}
+.from{font:600 clamp(1rem,2.8vw,1.4rem)/1 "Caveat",cursive;color:#3c5a3f;margin:8px 0 0}
+.right{display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;z-index:1}
+.photo{width:100%;aspect-ratio:1/1;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.15);transform:rotate(3deg)}
+.how{font-size:clamp(.6rem,1.6vw,.82rem);line-height:1.45;color:#2c3a30;background:#fff;border-radius:8px;padding:9px 11px}
+.how b{display:block;margin-bottom:2px}
+.meta{font-size:clamp(.5rem,1.2vw,.62rem);color:#8b8f88}
+.empty{max-width:460px;text-align:center;line-height:1.5}
+@media print{@page{size:A5 landscape;margin:0}body{background:#fff;padding:0}.bar{display:none}.card{width:210mm;height:148mm;box-shadow:none;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="print()">Download PDF / Print</button><a href="mailto:?subject=A%20gift%20for%20you&body=I%20got%20you%20a%20photo%20book%20from%20ReMeet.%20Your%20gift%20card%3A%20" id="mail">Email it</a></div>
+<div class="card" id="card" hidden>
+  <div class="left">
+    <div class="logo">ReMeet</div>
+    <div>
+      <p class="kick">A gift card</p>
+      <h1>A photo book, <i>designed for you.</i></h1>
+      <p class="for" id="cTo"></p>
+      <p class="msg" id="cMsg"></p>
+      <p class="from" id="cFrom"></p>
+    </div>
+    <div class="meta" id="cMeta"></div>
+  </div>
+  <div class="right">
+    <img class="photo" src="/assets/hero-book-hello-eva.jpg" alt="" />
+    <div class="how"><b>How to use it</b>Email your photos or&nbsp;an&nbsp;album link to&nbsp;<b style="display:inline">hello@remeet.cc</b> before <span id="cUntil"></span>. I&nbsp;design your <span id="cKind"></span> and&nbsp;send the&nbsp;first draft in&nbsp;48&nbsp;hours.</div>
+  </div>
+</div>
+<p class="empty" id="empty" hidden>I couldn't find your gift card in this browser. Write to <a href="mailto:hello@remeet.cc">hello@remeet.cc</a> and I'll send it to you.</p>
+<script>
+(function(){
+  var g=null; try{g=JSON.parse(localStorage.getItem('remeet_gift')||'null');}catch(e){}
+  if(!g){document.getElementById('empty').hidden=false;document.querySelector('.bar').hidden=true;return;}
+  function t(id,v){document.getElementById(id).textContent=v;}
+  t('cTo','For '+g.to); t('cMsg',g.msg?'"'+g.msg+'"':''); t('cFrom','from '+g.from); t('cUntil',g.until);
+  t('cKind',g.kind==='hardcover'?'printed hardcover photo book':'photo book (PDF, up to 100 pages)');
+  t('cMeta','Gift no. '+String(g.id).toUpperCase()+' · valid until '+g.until+' · remeet.cc');
+  document.getElementById('card').hidden=false;
+})();
+</script>
+</body>
+</html>
