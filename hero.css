@@ -103,3 +103,4 @@
 .prt-grid p{margin:0 16px;color:#3d463f;font-size:.92rem;line-height:1.45}
 .prt-ship{margin:18px 0 0;color:#5d655e;font-size:.9rem}
 @media (max-width:600px){.prt-grid{grid-template-columns:1fr 1fr;gap:10px}.prt-grid img{height:150px}.prt-grid h3{font-size:1.15rem;margin:10px 12px 4px}.prt-grid h3 span{display:block;margin:4px 0 0}.prt-grid p{margin:0 12px;font-size:.82rem}}
+section[id],#start{scroll-margin-top:80px}
