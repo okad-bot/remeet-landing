@@ -84,3 +84,11 @@
     p.insertAdjacentElement('afterend', h);
   }
 })();
+
+/* Clarity funnel: someone clicked any "Order" link that leads to the order form. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#pricing"],a[href="#start"],a[href="/#pricing"]');
+    if (a && window.clarity) clarity('event', 'order_clicked');
+  }, true);
+})();
