@@ -1,0 +1,105 @@
+/* Hero refresh: kicker, marker highlight, Trustpilot next to the button, compact on mobile */
+.hero-kicker{font:600 .72rem/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,240,232,.65);margin:0 0 16px}
+.hero h1 i{font-style:italic}
+.hero-mark{background:none;color:inherit;position:relative;z-index:0;white-space:nowrap}
+.hero-mark:before{content:"";position:absolute;left:-.12em;right:-.12em;top:.16em;bottom:0;background:#4d6450;border-radius:.2em;transform:rotate(-1.5deg);z-index:-1}
+.hero-btns{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;gap:16px!important}
+.hero-btns .hero-order{margin:0;flex:0 1 auto}
+.hero-tp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;color:#fff;text-decoration:none;font-size:.82rem;line-height:1.2;white-space:nowrap}
+.hero-tp .tp-stars{color:#00b67a;letter-spacing:1px;font-size:1rem}
+.hero-tp b{font-weight:600}
+.hero-try-link{margin-top:14px!important}
+.hero-stats span{white-space:nowrap}
+.trust-strip span{padding-left:0!important}
+.trust-strip span:before{content:none!important}
+@media (max-width:1023px){
+  .hero-tp .tp-pre{display:none}
+  .hero-btns .hero-order{font-size:.95rem;padding:14px 16px}
+  .hero-rv .rv-card{flex-basis:58%!important}
+  .hero-rv .rv-card img{aspect-ratio:1/1!important}
+  .hero h1{font-size:2.3rem}
+}
+@media (max-width:360px){.hero-mark{white-space:normal}.hero-btns{flex-wrap:wrap!important}.hero-btns .hero-order{font-size:.86rem}}
+@media (min-width:1024px){
+  .hero-rv-on h1{font-size:clamp(3rem,4.4vw,4.1rem)!important}
+  .hero.hero-rv-on{grid-template-columns:minmax(0,6fr) minmax(0,6fr)!important}
+  .hero-rv-on .hero-btns{justify-content:flex-start;align-items:center!important}
+  .hero-rv-on .hero-sub{margin-left:0!important;margin-right:0!important}
+  .hero-tp{font-size:.88rem}
+}
+@media (min-width:1024px){
+  .hero.hero-rv-on .hero-copy .hero-btns{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:22px!important}
+  .hero.hero-rv-on .hero-copy .hero-tp{align-self:center}
+}
+@media (max-width:1023px){
+  .hero-rv .rv-card{aspect-ratio:1/1;height:auto}
+  .hero-rv .rv-card img{height:100%!important;aspect-ratio:auto!important}
+}
+
+/* Fixes after review: shorter path to the order form, reviews on mobile, compact gift, small footer badges */
+@media (max-width:1023px){
+  .styles-section{display:none!important}
+  /* reviews visible on mobile: swipeable cards right above the form */
+  .order2 .o2-side{display:block!important;margin:6px -20px 18px}
+  .order2 .o2-list,.order2 .o2-q{display:none}
+  .order2 .o2-rev{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 20px 6px;scrollbar-width:none;margin:0}
+  .order2 .o2-rev figure{flex:0 0 82%;scroll-snap-align:start;margin:0;background:#fff;border-radius:14px;padding:16px 18px;text-align:left}
+  .order2 .o2-rev blockquote{margin:0;font:400 1.1rem/1.3 "Instrument Serif",Georgia,serif}
+  .order2 .o2-rev figcaption{margin-top:8px;font-size:.78rem;color:#5d635d}
+  /* shorter book cards on phones */
+  .bksec .bk-big .bk-box{max-height:240px;overflow:hidden}
+  /* compact gift */
+  .final-cta{grid-template-columns:1fr 92px!important;padding:32px 20px!important;gap:16px!important;align-items:center}
+  .final-cta h2{font-size:1.75rem!important}
+  .final-cta p{font-size:.92rem;margin:8px 0 14px!important}
+  .final-cta .button{font-size:.9rem;padding:12px 16px;white-space:nowrap}
+  .final-cta img{grid-column:2;grid-row:1;width:92px!important;height:122px!important;max-height:none!important;border-radius:10px}
+  /* footer badges: two small columns */
+  .featured-on{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:center}
+  .featured-on > span{grid-column:1/-1}
+  .featured-on img{height:26px!important;width:auto!important;max-width:100%}
+  .featured-on a{display:block}
+}
+@media (min-width:1024px){
+  /* founder block more compact */
+  .designer-v2{padding-top:64px!important;padding-bottom:64px!important}
+  .designer-v2-wrap{grid-template-columns:4fr 8fr!important;gap:56px!important;align-items:center}
+  .designer-v2-img img{max-height:420px!important;width:100%;object-fit:cover}
+  .designer-v2 .olga-h{font-size:2.6rem!important}
+  .final-cta{grid-template-columns:1fr 220px!important;padding:44px max(48px,calc((100vw - 1280px)/2))!important}
+  .final-cta h2{font-size:2.6rem!important}
+  .final-cta img{width:220px;height:220px;max-height:none!important}
+}
+@media (max-width:360px){.final-cta{grid-template-columns:1fr 72px!important}.final-cta img{width:72px!important;height:96px!important}.final-cta .button{white-space:normal}.final-cta > div{min-width:0}}
+@media (max-width:1023px){.final-cta > div{min-width:0}}
+.o2-print{margin:6px 0 10px;text-align:left;font-size:.86rem}
+.o2-print summary{cursor:pointer;color:#263329;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.o2-print summary::-webkit-details-marker{display:none}
+.o2-print summary:after{content:" +";text-decoration:none}
+.o2-print[open] summary:after{content:" \2212"}
+.o2-print-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.o2-print-grid > div{background:#f7f4ec;border-radius:12px;padding:12px 14px}
+.o2-print-grid b{font-size:.92rem}.o2-print-grid span{color:#6b726c;font-size:.8rem}
+.o2-print-grid p{margin:6px 0 0;line-height:1.45;color:#3d463f;font-size:.82rem}
+@media (max-width:520px){.o2-print-grid{grid-template-columns:1fr}}
+.o2-print2{list-style:none;padding:0;margin:2px 0 10px;text-align:left;font-size:.84rem;line-height:1.4;color:#3d463f}
+.o2-print2 li{margin:3px 0}
+.o2-print2 b{color:#1f2a23}
+
+/* simplify: one set of guarantees, fewer lines around the form */
+.order2 .o2-list{display:none!important}
+#freeLink,.o2-contact{display:none!important}
+.o2-check:has(input[data-custom]){display:none!important}
+#bookForm select[name="type"]{display:none!important}
+/* print block */
+.prt{text-align:center;padding-top:64px;padding-bottom:56px}
+.prt h2{margin:0}
+.prt-sub{color:#5d655e;max-width:34em;margin:10px auto 26px;line-height:1.5}
+.prt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto;text-align:left}
+.prt-grid > div{background:#fff;border-radius:18px;overflow:hidden;padding-bottom:16px}
+.prt-grid img{width:100%;height:240px;object-fit:cover;display:block}
+.prt-grid h3{margin:14px 16px 4px;font:400 1.4rem/1.1 "Instrument Serif",Georgia,serif}
+.prt-grid h3 span{font:600 .85rem/1 "Instrument Sans",system-ui,sans-serif;color:#6b726c;margin-left:6px}
+.prt-grid p{margin:0 16px;color:#3d463f;font-size:.92rem;line-height:1.45}
+.prt-ship{margin:18px 0 0;color:#5d655e;font-size:.9rem}
+@media (max-width:600px){.prt-grid{grid-template-columns:1fr 1fr;gap:10px}.prt-grid img{height:150px}.prt-grid h3{font-size:1.15rem;margin:10px 12px 4px}.prt-grid h3 span{display:block;margin:4px 0 0}.prt-grid p{margin:0 12px;font-size:.82rem}}

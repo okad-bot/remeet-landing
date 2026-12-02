@@ -144,7 +144,7 @@
       "name": "How many photos should I send?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The photos you want in the book, up to 300, as one album link or a zip. No time to pick? Send me up to 3,000 and I'll choose the best and group them for you, +$25 at checkout."
+        "text": "Up to 300 photos, as one album link or a zip. I pick the best ones for the pages. Huge album? Send up to 3,000 for +$25 at checkout."
       }
     },
     {
@@ -217,6 +217,10 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261126c"/>
+<link rel="stylesheet" href="home.css?v=20261202"/>
+<link rel="stylesheet" href="desktop.css?v=20261202" media="(min-width:1024px)"/>
+<link rel="stylesheet" href="hero.css?v=20261202"/>
+<style>.o2-side,.d-only{display:none}</style>
 <!-- Meta domain verification: paste the tag from Business Manager here, e.g. <meta name="facebook-domain-verification" content="..."> -->
 <script src="/pixel.js"></script>
 <!-- Yandex.Metrika counter -->
@@ -262,7 +266,6 @@
 .bk-small .bk-name{font-size:1rem}.bk-buy2{font-size:.78rem;padding:5px 10px}}
 </style><style>.styles-loop{max-width:640px;margin:16px auto 18px}@media(min-width:901px){.how2-chips{max-width:760px!important;flex-wrap:nowrap!important}.styles-section .styles-img{max-width:560px}}.styles-loop img,.styles-loop video{width:100%;height:auto;display:block;border-radius:14px}.o2-sec{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#7a7f78;margin:14px 0 6px;text-align:left}.o2-guar{background:#eef1ea;border-radius:10px;padding:10px 12px;font-size:.86rem;line-height:1.45;color:#2f3a31;text-align:center;margin:12px 0 8px}.bk-corp{grid-column:1/-1;display:grid;grid-template-columns:calc(25% - 12px) 1fr;gap:18px;align-items:center;text-decoration:none;color:var(--ink);margin-top:6px}.bk-corp-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:800/474;background:#EFEDE2;border:1.5px dashed rgba(32,48,39,.25);border-radius:12px;color:#7a7f78;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase}.bk-corp-t{text-align:left}.bk-corp .bk-buy2{display:inline-block;margin-top:10px}@media(max-width:700px){.bk-corp{grid-template-columns:1fr;gap:4px}.bk-corp-t{text-align:center}.bk-corp .bk-name{font-size:1.2rem!important}}.designer-v2{background:#fff}.o2-doubts{list-style:none;padding:0;margin:12px 0 8px;font-size:.86rem;line-height:1.45;color:#2f3a31;text-align:left}.o2-doubts li{position:relative;padding:0 0 0 22px;margin:4px 0}.o2-doubts li:before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:7px;border-left:2px solid var(--olive,#5b6b4f);border-bottom:2px solid var(--olive,#5b6b4f);transform:rotate(-45deg)}.o2-contact{font-size:.8rem;color:#6f756f;text-align:center;margin:6px 0 0}.o2-contact a{color:inherit}.o2-free-link{display:block;margin:14px auto 0;background:none;border:0;padding:4px;font:inherit;font-size:.86rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.o2-free{margin-top:16px}.o2-free[hidden],.o2-free-done[hidden]{display:none!important}.o2-free-done{text-align:center;margin:12px 0 0}.bk-corp-img{border:0!important;overflow:hidden;background:none!important}.bk-corp-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.bk-case{display:block;margin-top:8px;font-size:.86rem;color:#5d635d;font-style:italic}</style></head>
 <body>
-<div class="xmas-bar"><a href="/christmas-photo-book/" style="color:inherit;text-decoration:none">Order by&nbsp;Dec&nbsp;1&nbsp;for&nbsp;Christmas delivery &rarr;</a></div>
   <header class="topbar">
     <a class="wordmark" href="#top" aria-label="ReMeet home"><svg class="remeet-flower" width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5" fill="#5f6d60" opacity=".85"/><circle cx="22" cy="14" r="5" fill="#5f6d60" opacity=".7"/><circle cx="20" cy="21" r="5" fill="#5f6d60" opacity=".6"/><circle cx="12" cy="21" r="5" fill="#5f6d60" opacity=".7"/><circle cx="10" cy="14" r="5" fill="#5f6d60" opacity=".85"/><circle cx="16" cy="16" r="3" fill="#d4a647"/></svg><span class="hi">Re</span>Meet</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
@@ -282,9 +285,11 @@
     <!-- HERO -->
     <section class="hero hero-video hero-rv-on">
       <div class="hero-copy">
-        <h1><span class="hi">Y</span>our photo&nbsp;book, designed by&nbsp;a&nbsp;person.</h1>
-        <p class="hero-sub">Send me an&nbsp;album link. I&nbsp;pick the&nbsp;best photos and&nbsp;design every page. From&nbsp;$29.</p>
-        <div class="hero-btns"><a class="button hero-button hero-order" href="#pricing">Order your book, from&nbsp;$29 <span>&rarr;</span></a><a class="hero-try-link" href="/proof/">or see my book on one spread first &rarr;</a></div>
+        <p class="hero-kicker">Photo books, designed by&nbsp;hand</p>
+        <h1>Your camera roll,<br/> <i><mark class="hero-mark">designed into a&nbsp;book.</mark></i></h1>
+        <p class="hero-sub">Send me an&nbsp;album link. I&nbsp;pick the&nbsp;best photos and&nbsp;design every page by&nbsp;hand. First draft in&nbsp;48&nbsp;hours.</p>
+        <div class="hero-btns"><a class="button hero-button hero-order" href="#pricing">Order your book, from&nbsp;$29 <span>&rarr;</span></a><a class="hero-tp" href="https://www.trustpilot.com/review/remeet.cc" target="_blank" rel="noopener"><span class="tp-stars" aria-hidden="true">★★★★★</span><span><span class="tp-pre">Reviews on&nbsp;</span><b>Trustpilot</b></span></a></div>
+        <div class="hero-stats"><div><b>$29</b><span>PDF book</span></div><div><b>+$69</b><span>to print it</span></div><div><b>48&nbsp;hours</b><span>first draft</span></div></div>
       </div>
       <div class="hero-rv" aria-label="Real ReMeet books and client reviews">
         <figure class="rv-card"><img src="assets/shelf-bookcase.jpg" alt="A shelf of ReMeet photo books: Hello Eva, 2026 Summer, Slow September, For Grandma" width="1103" height="1426" fetchpriority="high" /><span class="rv-chip">Every chapter</span></figure>
@@ -301,13 +306,15 @@
     </section>
 
 
+    <div class="trust-strip"><span>💸 Full refund if&nbsp;you don't love the&nbsp;first draft</span><span>👀 Nothing prints until you say&nbsp;yes</span><span>💌 You email me, not a&nbsp;support team</span><span>📦 US &amp;&nbsp;Canada shipping included</span></div>
+
     <!-- SHOP -->
     <section class="section bksec" id="books">
       <h2><span class="hi">A</span>ny moment of&nbsp;your&nbsp;life is&nbsp;worth printing.</h2>
       <p class="bk-label">Most ordered</p>
       <div class="bk-grid bk-grid-big">
-        <div class="bk-card bk-big"><a href="/books/baby/" aria-label="Baby's first year, see inside"><span class="bk-box"><video class="bk-vid" data-flip muted loop playsinline preload="metadata" poster="assets/flips/eva_baby_book.jpg"><source src="assets/flips/eva_baby_book.mp4" type="video/mp4" /></video></span></a><div class="bk-row"><div class="bk-meta"><a class="bk-name" href="/books/baby/">Baby's first year</a><span class="bk-from">Small&nbsp;$29 · Big&nbsp;$79</span></div><a class="button button-dark bk-buy" href="/books/baby/">Order, from $29 &rarr;</a></div></div>
-        <div class="bk-card bk-big"><a href="/books/travel/" aria-label="Travel book, see inside"><span class="bk-box"><video class="bk-vid" data-flip muted loop playsinline preload="metadata" poster="assets/flips/travel_book.jpg"><source src="assets/flips/travel_book.mp4" type="video/mp4" /></video></span></a><div class="bk-row"><div class="bk-meta"><a class="bk-name" href="/books/travel/">Travel book</a><span class="bk-from">Small&nbsp;$29 · Big&nbsp;$79</span></div><a class="button button-dark bk-buy" href="/books/travel/">Order, from $29 &rarr;</a></div></div>
+        <div class="bk-card bk-big"><a href="/books/baby/" aria-label="Baby's first year, see inside"><span class="bk-box"><video class="bk-vid" data-flip muted loop playsinline preload="metadata" poster="assets/flips/eva_baby_book.jpg"><source src="assets/flips/eva_baby_book.mp4" type="video/mp4" /></video></span></a><div class="bk-row"><div class="bk-meta"><a class="bk-name" href="/books/baby/">Baby's first year</a><span class="bk-from">Small&nbsp;$29 · Big&nbsp;$79</span></div><a class="button button-dark bk-buy" href="#pricing" data-pick-type="Baby's first year">Order, from $29 &rarr;</a></div></div>
+        <div class="bk-card bk-big"><a href="/books/travel/" aria-label="Travel book, see inside"><span class="bk-box"><video class="bk-vid" data-flip muted loop playsinline preload="metadata" poster="assets/flips/travel_book.jpg"><source src="assets/flips/travel_book.mp4" type="video/mp4" /></video></span></a><div class="bk-row"><div class="bk-meta"><a class="bk-name" href="/books/travel/">Travel book</a><span class="bk-from">Small&nbsp;$29 · Big&nbsp;$79</span></div><a class="button button-dark bk-buy" href="#pricing" data-pick-type="Travel">Order, from $29 &rarr;</a></div></div>
       </div>
       <p class="bk-label">More books</p>
       <div class="bk-grid bk-grid-small">
@@ -346,26 +353,54 @@
     </section>
 
     <!-- ORDER -->
+    <section class="section how3" id="how" aria-label="How it works">
+      <h2><span class="hi">H</span>ow it&nbsp;works</h2>
+      <p class="how3-sub">Three steps. No&nbsp;sorting, no&nbsp;templates to&nbsp;fill&nbsp;in.</p>
+      <div class="how3-grid">
+        <div><img src="assets/gallery-to-book.jpg" alt="Phone gallery turning into a book" width="1200" height="880" loading="lazy" /><b>01</b><h3>You send an&nbsp;album link</h3><p>Google Photos, iCloud, Drive or&nbsp;a&nbsp;zip.</p></div>
+        <div><img src="assets/book-iphone-bows.webp" alt="A designed baby book spread" width="1400" height="752" loading="lazy" /><b>02</b><h3>I&nbsp;design every page</h3><p>Best shots, grouped into chapters.</p></div>
+        <div><img src="assets/hero-book-gift-wrap.jpg" alt="A printed ReMeet book in hands" width="900" height="1200" loading="lazy" /><b>03</b><h3>You approve, I&nbsp;print</h3><p>Two rounds of&nbsp;edits. Nothing prints until you say&nbsp;yes.</p></div>
+      </div>
+    </section>
+
+    <section class="section prt" id="print">
+      <h2><span class="hi">P</span>rinted to&nbsp;last.</h2>
+      <p class="prt-sub">Real photo paper, thick pages. I&nbsp;check every page before it&nbsp;prints. No&nbsp;print shop logos.</p>
+      <div class="prt-grid">
+        <div><img src="assets/hero-book-gift-wrap.jpg" alt="ReMeet hardcover photo book" loading="lazy" /><h3>Hardcover <span>from +$69</span></h3><p>A&nbsp;classic book for&nbsp;your shelf.</p></div>
+        <div><img src="assets/hero-book-by-the-water.jpg" alt="ReMeet layflat photo book open flat" loading="lazy" /><h3>Layflat <span>from +$129</span></h3><p>Opens completely flat. Photos run across both pages.</p></div>
+      </div>
+      <p class="prt-ship">Ships in&nbsp;3 to&nbsp;5&nbsp;days after you approve. Free shipping to&nbsp;the&nbsp;US and&nbsp;Canada.</p>
+    </section>
+
     <section class="section order2" id="pricing"><span id="start"></span>
       <h2><span class="hi">Y</span>our book, from&nbsp;$29.</h2>
-      <p class="order2-sub">Designed by&nbsp;hand. I&nbsp;pick the&nbsp;best photos for&nbsp;you.<br/>2&nbsp;rounds of&nbsp;edits included.</p>
+      <p class="order2-sub">Designed by&nbsp;hand, 2&nbsp;rounds of&nbsp;edits included.</p>
+      <div class="o2-side">
+        <ul class="o2-list"><li>Designed by&nbsp;hand, page by&nbsp;page</li><li>First draft in&nbsp;48&nbsp;hours or&nbsp;less</li><li>2 rounds of&nbsp;edits in&nbsp;plain words</li><li>Don't love the&nbsp;first draft? Full refund, before any edits</li><li>Print it later: hardcover +$69</li></ul>
+        <div class="o2-rev">
+          <figure><blockquote>"I&nbsp;only just looked through the&nbsp;albums and&nbsp;now I&nbsp;want a&nbsp;second baby. I'd&nbsp;forgotten how tiny he&nbsp;was. Honestly, this is&nbsp;such a&nbsp;joy."</blockquote><figcaption>A&nbsp;mom, baby book. Sent as&nbsp;a&nbsp;voice note</figcaption></figure>
+          <figure><blockquote>"I&nbsp;LOVE IT. So&nbsp;excited for&nbsp;this. I'd like to&nbsp;do&nbsp;this annually."</blockquote><figcaption>Kelli Shonter, Sail Beyond Cancer Vermont. 2026 season book, 46&nbsp;pages</figcaption></figure>
+          <figure><blockquote>"Everything went great! The process was fast and smooth."</blockquote><figcaption>Natalie, on&nbsp;<a href="https://www.trustpilot.com/review/remeet.cc" target="_blank" rel="noopener">Trustpilot</a> ★★★★★</figcaption></figure>
+        </div>
+      </div>
             <form class="order2-box" id="bookForm">
         <h3>Order the&nbsp;whole&nbsp;book</h3>
         <p class="o2-pages">Bigger book? I'll&nbsp;send a&nbsp;custom quote.</p>
         <p class="o2-sec">Your book</p>
-        <label class="o2-opt sel"><input type="radio" name="format" value="small" checked /><span class="o2-t"><b>Small book</b><small>Up to&nbsp;30&nbsp;pages, PDF</small></span><span class="o2-p">$29</span></label>
-        <label class="o2-opt"><input type="radio" name="format" value="pdf" /><span class="o2-t"><b>Big book</b><small>Up to&nbsp;100&nbsp;pages, PDF</small></span><span class="o2-p">$79</span></label>
-        <p class="o2-pages" style="text-align:left;margin:8px 0 4px">Want it&nbsp;printed? Printing from&nbsp;$69, after you approve your book. Or&nbsp;get <a href="/photo-books/hardcover-small/">design and&nbsp;print in&nbsp;one price</a>: hardcover from&nbsp;$98, layflat from&nbsp;$158.</p>
-        <label class="o2-opt o2-check"><input type="checkbox" name="picks" id="o2picks" /><span class="o2-t"><b>No time to&nbsp;pick your photos?</b><small>Send me up&nbsp;to&nbsp;3,000. I'll choose the&nbsp;best and&nbsp;group them for&nbsp;you.</small></span><span class="o2-p">+$25</span></label>
+        <label class="o2-opt sel"><input type="radio" name="format" value="small" checked /><span class="o2-t"><b>Small book</b><small>Up to&nbsp;30&nbsp;pages, about 60&nbsp;photos</small></span><span class="o2-p">$29</span></label>
+        <label class="o2-opt"><input type="radio" name="format" value="pdf" /><span class="o2-t"><b>Big book</b><small>Up to&nbsp;100&nbsp;pages, about 200&nbsp;photos</small></span><span class="o2-p">$79</span></label>
+        <p class="o2-pages" style="text-align:left;margin:8px 0 4px">Want it&nbsp;printed? Hardcover from&nbsp;+$69, layflat from&nbsp;+$129. <a href="#print">Compare</a></p>
+        <label class="o2-opt o2-check"><input type="checkbox" name="picks" id="o2picks" /><span class="o2-t"><b>Huge album?</b><small>Send up&nbsp;to&nbsp;3,000 photos instead of&nbsp;300.</small></span><span class="o2-p">+$25</span></label>
         <label class="o2-opt o2-check"><input type="checkbox" data-custom /><span class="o2-t"><b>Something special in&nbsp;mind?</b><small>Your notes, your own design idea. I'll&nbsp;tell&nbsp;you if&nbsp;it&nbsp;costs extra.</small></span><span class="o2-p">Ask</span></label>
         <textarea class="o2-in o2-custom" data-custom-text rows="3" style="width:100%;box-sizing:border-box;min-height:76px;font:inherit;resize:vertical;margin:0 0 8px" maxlength="1000" placeholder="For example: add our handwritten notes to each page" hidden></textarea>
         <input class="o2-in" type="email" name="email" placeholder="Your email" autocomplete="email" required />
         <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden" />
         <select class="o2-in" name="type" aria-label="What is the book about?"><option value="">What is the book about? (optional)</option><option>Baby's first year</option><option>Family yearbook</option><option>Travel</option><option>A gift</option><option>Other</option></select>
         <p class="pay-fallback" id="payFallback" hidden><b>Got it, thank you.</b> I'll email you a&nbsp;payment link within the&nbsp;hour.</p>
-        <ul class="o2-doubts"><li>A&nbsp;real person, not a&nbsp;robot: I&nbsp;answer your emails and&nbsp;make your edits myself.</li><li>Printing later if&nbsp;you want it: from&nbsp;$69. Shipping to&nbsp;the&nbsp;US and&nbsp;Canada included, EU and&nbsp;worldwide shipping also available.</li><li>Don't love the&nbsp;first draft? <b>Full refund</b>, before any edits.</li></ul>
+        <ul class="o2-doubts"><li>I&nbsp;answer emails and&nbsp;make edits myself.</li><li>Shipping to&nbsp;the&nbsp;US and&nbsp;Canada included.</li><li>Don't love the&nbsp;first draft? <b>Full refund</b>.</li></ul>
         <button class="button button-dark o2-pay" id="payBtn" type="submit">Pay $29 &rarr;</button>
-        <p class="o2-note">After paying, send me an&nbsp;album link or&nbsp;a&nbsp;zip. Your draft comes in&nbsp;48&nbsp;hours or&nbsp;less.</p>
+        <p class="o2-note">After paying, send me an&nbsp;album link. Draft in&nbsp;48&nbsp;hours.</p>
         <p class="o2-contact">Questions? <a href="mailto:hello@remeet.cc">hello@remeet.cc</a></p>
         <button type="button" class="o2-free-link" id="freeLink">Not sure yet? Send an&nbsp;album link, get your first spread free.</button>
       </form>
@@ -382,9 +417,9 @@
     </section>
 
     <!-- TRY WITH 6 PHOTOS -->
-    <section class="section how2" id="how">
+    <section class="section how2" id="try">
       <h2><span class="hi">E</span>very day of&nbsp;your&nbsp;life deserves to&nbsp;be&nbsp;kept.</h2>
-      <p class="how2-sub">Not sure yet? Add 6&nbsp;photos and&nbsp;see a&nbsp;page made from them. Love&nbsp;it? Order&nbsp;the&nbsp;whole book.</p>
+      <p class="how2-sub">Add 6&nbsp;photos and&nbsp;see your page in&nbsp;a&nbsp;minute.</p>
       <div class="styles-loop"><video autoplay muted loop playsinline preload="metadata" width="640" height="409" poster="assets/hero/styles-loop.webp"><source src="assets/hero/styles-loop.mp4" type="video/mp4" /></video></div>
       <div class="up-box">
         <div class="up-slots" id="upSlots"><label class="up-slot" for="upFiles"><span>+</span></label><label class="up-slot" for="upFiles"><span>+</span></label><label class="up-slot" for="upFiles"><span>+</span></label><label class="up-slot" for="upFiles"><span>+</span></label><label class="up-slot" for="upFiles"><span>+</span></label><label class="up-slot" for="upFiles"><span>+</span></label></div>
@@ -399,10 +434,17 @@
 
     <section class="section faq2">
       <details class="faq2-all"><summary>Questions and&nbsp;answers <span>+</span></summary>
-      <div class="faq-list"><details><summary>How does it work?</summary><p>Order, send me an&nbsp;album link or&nbsp;a&nbsp;zip, get your first draft in&nbsp;48&nbsp;hours or&nbsp;less, ask for changes, print if&nbsp;you want. Want to&nbsp;see it first? <a href="/proof/">Try a&nbsp;free preview with 6&nbsp;photos</a>.</p></details><details><summary>Can I send an iCloud or Google Photos link?</summary><p>Yes, that's the&nbsp;easiest way. After&nbsp;you&nbsp;order, paste an&nbsp;iCloud, Google Photos or&nbsp;Google Drive link, or&nbsp;email me a&nbsp;zip. On&nbsp;iPhone, select your&nbsp;photos, tap Share, then Copy iCloud Link. Please&nbsp;don't use a&nbsp;Shared Album: Apple shrinks photos there, and&nbsp;they print soft.</p></details><details><summary>How many photos should I send?</summary><p>The photos you want in&nbsp;the&nbsp;book, up&nbsp;to&nbsp;300, as&nbsp;one album link or&nbsp;a&nbsp;zip. No time to&nbsp;pick? Send me up&nbsp;to&nbsp;3,000 and&nbsp;I'll choose the&nbsp;best and&nbsp;group them for&nbsp;you, +$25 at&nbsp;checkout.</p></details><details><summary>Do you use AI?</summary><p>Only to&nbsp;sort photos. I&nbsp;never change or&nbsp;generate your&nbsp;photos. Every&nbsp;page is&nbsp;designed and&nbsp;checked by&nbsp;a&nbsp;person.</p></details><details><summary>How much does it cost?</summary><p>A&nbsp;small book up&nbsp;to&nbsp;30&nbsp;pages is&nbsp;$29 and&nbsp;a&nbsp;big book up&nbsp;to&nbsp;100&nbsp;pages is&nbsp;$79, both as&nbsp;a&nbsp;PDF, with photo picking and&nbsp;2&nbsp;rounds of&nbsp;edits included. Printing is&nbsp;extra, once you've approved your book.</p></details><details><summary>How much is printing?</summary><p>Once you've approved your book. Hardcover: $69 for a&nbsp;small book, $119 for a&nbsp;big one. Premium layflat: $129 or&nbsp;$199. Copies for family $69&nbsp;each. US and&nbsp;Canada shipping included, Europe +$15.</p></details><details><summary>What if I don't like the design?</summary><p>Ask for changes in&nbsp;plain words. 2&nbsp;rounds of&nbsp;edits are included, each extra round is&nbsp;$25. Don't love the&nbsp;first draft and&nbsp;don't want to&nbsp;change it? Full refund. Once you ask for&nbsp;edits, the&nbsp;next version is&nbsp;a&nbsp;second draft and&nbsp;the&nbsp;refund is&nbsp;off.</p></details><details><summary>Do I need to use an editor?</summary><p>No. No&nbsp;editor, no&nbsp;templates, no&nbsp;dragging and&nbsp;dropping. You&nbsp;just reply to&nbsp;my&nbsp;email.</p></details><details><summary>Are my photos private?</summary><p>Yes. Your&nbsp;photos are encrypted in&nbsp;transit and&nbsp;at rest, used only for&nbsp;your&nbsp;book, and&nbsp;deleted 90&nbsp;days after your&nbsp;book is&nbsp;complete.</p></details><details><summary>When will I get my book?</summary><p>The first draft comes in&nbsp;48&nbsp;hours or&nbsp;less after your&nbsp;photos are in. You&nbsp;have a&nbsp;week for&nbsp;edits, or&nbsp;2&nbsp;to&nbsp;3&nbsp;days for&nbsp;Christmas orders. After&nbsp;you&nbsp;approve, printing takes 3&nbsp;to&nbsp;5&nbsp;working days, plus shipping. Order&nbsp;and&nbsp;send your&nbsp;photos by&nbsp;Dec&nbsp;1 for&nbsp;Christmas delivery.</p></details><details><summary>Do you ship outside the US?</summary><p>Yes. Shipping to&nbsp;the&nbsp;US and&nbsp;Canada is&nbsp;included, Europe is&nbsp;+$15. Worldwide shipping also available, just ask.</p></details></div></details>
+      <div class="faq-list"><details><summary>How does it work?</summary><p>Order, send me an&nbsp;album link or&nbsp;a&nbsp;zip, get your first draft in&nbsp;48&nbsp;hours or&nbsp;less, ask for changes, print if&nbsp;you want. Want to&nbsp;see it first? <a href="/proof/">Try a&nbsp;free preview with 6&nbsp;photos</a>.</p></details><details><summary>Can I send an iCloud or Google Photos link?</summary><p>Yes, that's the&nbsp;easiest way. After&nbsp;you&nbsp;order, paste an&nbsp;iCloud, Google Photos or&nbsp;Google Drive link, or&nbsp;email me a&nbsp;zip. On&nbsp;iPhone, select your&nbsp;photos, tap Share, then Copy iCloud Link. Please&nbsp;don't use a&nbsp;Shared Album: Apple shrinks photos there, and&nbsp;they print soft.</p></details><details><summary>How many photos should I send?</summary><p>Up&nbsp;to&nbsp;300 photos, as&nbsp;one album link or&nbsp;a&nbsp;zip. I&nbsp;pick the&nbsp;best ones for&nbsp;the&nbsp;pages. Huge album? Send up&nbsp;to&nbsp;3,000 for +$25 at&nbsp;checkout.</p></details><details><summary>Do you use AI?</summary><p>Only to&nbsp;sort photos. I&nbsp;never change or&nbsp;generate your&nbsp;photos. Every&nbsp;page is&nbsp;designed and&nbsp;checked by&nbsp;a&nbsp;person.</p></details><details><summary>How much does it cost?</summary><p>A&nbsp;small book up&nbsp;to&nbsp;30&nbsp;pages is&nbsp;$29 and&nbsp;a&nbsp;big book up&nbsp;to&nbsp;100&nbsp;pages is&nbsp;$79, both as&nbsp;a&nbsp;PDF, with photo picking and&nbsp;2&nbsp;rounds of&nbsp;edits included. Printing is&nbsp;extra, once you've approved your book.</p></details><details><summary>How much is printing?</summary><p>Once you've approved your book. <b>Hardcover</b>, a&nbsp;classic photo book for&nbsp;your shelf: $69 for a&nbsp;small book, $119 for a&nbsp;big one. <b>Layflat</b>, opens completely flat for&nbsp;photos across both pages: $129 or&nbsp;$199. Copies for family $69&nbsp;each. US and&nbsp;Canada shipping included, Europe +$15.</p></details><details><summary>What if I don't like the design?</summary><p>Ask for changes in&nbsp;plain words. 2&nbsp;rounds of&nbsp;edits are included, each extra round is&nbsp;$25. Don't love the&nbsp;first draft and&nbsp;don't want to&nbsp;change it? Full refund. Once you ask for&nbsp;edits, the&nbsp;next version is&nbsp;a&nbsp;second draft and&nbsp;the&nbsp;refund is&nbsp;off.</p></details><details><summary>Do I need to use an editor?</summary><p>No. No&nbsp;editor, no&nbsp;templates, no&nbsp;dragging and&nbsp;dropping. You&nbsp;just reply to&nbsp;my&nbsp;email.</p></details><details><summary>Are my photos private?</summary><p>Yes. Your&nbsp;photos are encrypted in&nbsp;transit and&nbsp;at rest, used only for&nbsp;your&nbsp;book, and&nbsp;deleted 90&nbsp;days after your&nbsp;book is&nbsp;complete.</p></details><details><summary>When will I get my book?</summary><p>The first draft comes in&nbsp;48&nbsp;hours or&nbsp;less after your&nbsp;photos are in. You&nbsp;have a&nbsp;week for&nbsp;edits, or&nbsp;2&nbsp;to&nbsp;3&nbsp;days for&nbsp;Christmas orders. After&nbsp;you&nbsp;approve, printing takes 3&nbsp;to&nbsp;5&nbsp;working days, plus shipping. Order&nbsp;and&nbsp;send your&nbsp;photos by&nbsp;Dec&nbsp;1 for&nbsp;Christmas delivery.</p></details><details><summary>Do you ship outside the US?</summary><p>Yes. Shipping to&nbsp;the&nbsp;US and&nbsp;Canada is&nbsp;included, Europe is&nbsp;+$15. Worldwide shipping also available, just ask.</p></details></div></details>
     </section>
 
+    <section class="final-cta">
+      <div><h2>Giving it as&nbsp;a&nbsp;<i>gift?</i></h2><p>You pay now, they send me photos any time in&nbsp;the&nbsp;next 6&nbsp;months.</p><a class="button" href="/gift/">Give a&nbsp;book, from&nbsp;$79 &rarr;</a></div>
+      <img src="assets/hero-book-xmas-tree.jpg" alt="ReMeet books under a Christmas tree" width="900" height="1200" loading="lazy" />
+    </section>
   </main>
+  <script>if(matchMedia('(min-width:1024px)').matches){var q=document.querySelector('.faq2-all');if(q)q.open=true}</script>
+  <script>/* Clarity: hero photos are the most tapped thing on the page. Make a tap lead to the books. */
+  document.querySelectorAll('.hero-rv .rv-card:not(.rv-has):not(.rv-quote-card), .inside-scroll img').forEach(function(el){el.style.cursor='pointer';el.addEventListener('click',function(){var b=document.getElementById(el.closest('.inside-scroll')?'pricing':'books');if(b)b.scrollIntoView({behavior:'smooth'});});});</script>
 
   <footer class="footer">
     <div class="footer-inner">
@@ -481,9 +523,9 @@
     <div class="footer-bottom">&copy; 2026 <span class="hi">Re</span>Meet</div>
   </footer>
   <a class="sticky-cta" href="#pricing" aria-hidden="true" tabindex="-1">Order your book, from $29 &rarr;</a>
-  <script src="/order.js?v=20261125p"></script>
+  <script src="/order.js?v=20261202"></script>
 <script src="app.js?v=20261125p"></script>
-<script src="/tw.js?v=20261124e"></script>
+<script src="/tw.js?v=20261202"></script>
 <script src="/flips.js?v=20261124b"></script>
 </body>
 </html>

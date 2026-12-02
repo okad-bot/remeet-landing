@@ -27,7 +27,8 @@
   }
   window.remeetTypo = function (root) { (root || document).querySelectorAll(SEL).forEach(fixEl); };
   var w = window.innerWidth, timer;
-  function go() { if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run(); }
+  function idle(f) { (window.requestIdleCallback || function (cb) { return setTimeout(cb, 300); })(f, { timeout: 2500 }); }
+  function go() { var r = function () { idle(run); }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(r); else r(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('resize', function () { if (window.innerWidth === w) return; w = window.innerWidth; clearTimeout(timer); timer = setTimeout(run, 150); });
   document.addEventListener('toggle', function (e) { if (!e.target.open) return; var d = e.target; requestAnimationFrame(function () { [d].concat([].slice.call(d.querySelectorAll(SEL))).forEach(function (x) { if (x.matches && x.matches(SEL)) fixEl(x); }); }); }, true);
