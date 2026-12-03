@@ -44,10 +44,10 @@ p{font-size:1.05rem;line-height:1.6;color:#4a524c;margin:0 0 12px}
   var p = new URLSearchParams(location.search);
   var lead = p.get('lead');
   if (!lead) { show('error'); return; }
-  var endpoint = 'https://script.google.com/macros/s/AKfycbzwVGoW_BcdCjok1d3Ga2LIdTELb9i5lslE5Jqrtly3qp2Uxz47ff85Q77xC9XhAtKBBg/exec';
+  var endpoint = 'https://okad.cc/api/unsubscribe/';
   fetch(endpoint, {
     method: 'POST',
-    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({action: 'unsubscribe', id: lead})
   })
   .then(function(){ show('done'); })
