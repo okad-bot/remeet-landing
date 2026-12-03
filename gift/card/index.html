@@ -56,7 +56,7 @@ h1 i{position:relative;z-index:0}h1 i:before{content:"";position:absolute;left:-
   if(!g){document.getElementById('empty').hidden=false;document.querySelector('.bar').hidden=true;return;}
   function t(id,v){document.getElementById(id).textContent=v;}
   t('cTo','For '+g.to); t('cMsg',g.msg?'"'+g.msg+'"':''); t('cFrom','from '+g.from); t('cUntil',g.until);
-  t('cKind',g.kind==='hardcover'?'printed hardcover photo book':'photo book (PDF, up to 100 pages)');
+  t('cKind',/hardcover/.test(g.kind)?'printed hardcover photo book':'photo book (PDF)');
   t('cMeta','Gift no. '+String(g.id).toUpperCase()+' · valid until '+g.until+' · remeet.cc');
   document.getElementById('card').hidden=false;
 })();
