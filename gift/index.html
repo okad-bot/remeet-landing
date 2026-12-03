@@ -86,7 +86,9 @@
   var O=window.REMEET_ORDER, f=document.getElementById('giftForm'), btn=document.getElementById('payBtn');
   var GIFT={small_pdf:{price:29,name:'Small photo book, PDF',link:O.links.small},big_pdf:{price:79,name:'Big photo book, PDF',link:O.links.pdf},small_hardcover:{price:98,name:'Small printed hardcover',link:'https://buy.stripe.com/28EbJ1evA3chc9hcbB8k812'},big_hardcover:{price:198,name:'Big printed hardcover',link:'https://buy.stripe.com/00w4gzbjofZ3gpx6Rh8k81a'}};
   function cur(){return (f.querySelector('input[name=g]:checked')||{}).value||'small_pdf';}
-  f.addEventListener('change',function(){btn.innerHTML='Pay $'+GIFT[cur()].price+' &rarr;';});
+  function sync(){btn.innerHTML='Pay $'+GIFT[cur()].price+' &rarr;';}
+  f.addEventListener('change',sync);
+  sync();
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=Object.fromEntries(new FormData(f)), g=GIFT[cur()], id=O.newId();
