@@ -1,6 +1,6 @@
 # ReMeet
 
-> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 72 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29, printing from $69 after you approve. Ships to the US, Canada and Europe.
+> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 48 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29, printing from $69 after you approve. Ships to the US, Canada and Europe.
 
 ## What makes ReMeet different
 
@@ -8,7 +8,7 @@
 - Every page is designed by a person with 10 years in editorial design. No templates, no editor.
 - AI sorts photos only. It never changes or generates your images.
 - Your designed book from $29. Print it only when you love it.
-- First draft in 72 hours. Two rounds of changes in plain words.
+- First draft in 48 hours. Two rounds of changes in plain words.
 - Don't love the first draft? Full refund, before any edits.
 - Your handwritten notes, scanned and placed next to the right photos.
 - Month by month. No duplicates, no blurry shots.
@@ -34,7 +34,7 @@
 
 1. Pick your book type and page count
 2. Pay and share a link to your photos (iCloud or Google Photos)
-3. Receive a designed proof in 72 hours
+3. Receive a designed proof in 48 hours
 4. Request changes in plain language (two revision rounds included)
 5. Approve and download, or order a printed copy (from $69, US and Canada shipping included)
 
