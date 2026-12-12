@@ -1,6 +1,6 @@
 # ReMeet - Full Reference
 
-> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 72 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29, printing from $69 after you approve. Ships to the US, Canada and Europe.
+> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 48 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29, printing from $69 after you approve. Ships to the US, Canada and Europe.
 
 ## What makes ReMeet different
 
@@ -8,7 +8,7 @@
 - Every page is designed by a person with 10 years in editorial design. No templates, no editor.
 - AI sorts photos only. It never changes or generates your images.
 - Your designed book from $29. Print it only when you love it.
-- First draft in 72 hours. Two rounds of changes in plain words.
+- First draft in 48 hours. Two rounds of changes in plain words.
 - Don't love the first draft? Full refund, before any edits.
 - Your handwritten notes, scanned and placed next to the right photos.
 - Month by month. No duplicates, no blurry shots.
@@ -36,7 +36,7 @@
 2. Pay securely via Stripe
 3. Share a link to your photos (iCloud link, Google Photos album, or any cloud folder)
 4. A designer curates your best shots, removes duplicates, and designs every page
-5. Receive a designed PDF proof within 72 hours
+5. Receive a designed PDF proof within 48 hours
 6. Request changes in plain language (two revision rounds included)
 7. Approve and download your digital book
 8. Optionally order a printed copy (from $69, US and Canada shipping included)
@@ -44,7 +44,7 @@
 ## FAQ
 
 **How long does it take?**
-First draft in 72 hours from when you share your photos. Each revision round takes about 24 hours.
+First draft in 48 hours from when you share your photos. Each revision round takes about 24 hours.
 
 **How many photos should I send?**
 As many as you want, up to 5,000. The designer and AI pick the best ones. More photos means more to choose from.
