@@ -864,7 +864,7 @@ p,li,figcaption{text-wrap:pretty}
 .up-slot{cursor:pointer;overflow:hidden;position:relative;font-size:28px}
 .up-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(min-width:701px){.footer-col summary{pointer-events:none}.footer-col summary::after{content:""}}
-@media(min-width:701px){.footer-links{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.footer-col summary{border:0;padding:0 0 8px}}
+@media(min-width:701px){.footer-links{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.footer-col summary{border:0;padding:0 0 8px}}
 /* Nov 23e: real books + reviews carousel in the hero */
 .hero-video.hero-rv-on{display:block;padding-left:0;padding-right:0;text-align:center}
 .hero-rv-on .hero-copy{margin:0 auto;padding:0 20px;max-width:720px}
