@@ -16,7 +16,6 @@
     try { v = Number(localStorage.getItem('remeet_order_total')) || 0; localStorage.removeItem('remeet_order_total'); } catch (e) {}
     if (v) {
       if (window.fbq) fbq('track', 'Purchase', { value: v, currency: 'USD' });
-      if (window.ym) ym(114414250, 'reachGoal', 'purchase', { order_price: v, currency: 'USD' });
       O.post({ action: 'paid', id: id, email: email, total: v, format: order.format || '', style: order.style || '', page: location.origin + '/first_page/paid/?id=' + id + (email ? '&e=' + encodeURIComponent(email) : '') }).catch(function () {});
     }
   })();
@@ -42,7 +41,7 @@
     O.post({ action: 'done', id: id, email: email, who: who ? who.value : '', title: f.title.value, notes: f.notes.value, photos_link: later ? '' : album, photos_later: later ? 1 : 0, found: found.value, photos_count: 0 })
       .catch(function () {})
       .then(function () {
-        if (window.ym) ym(114414250, 'reachGoal', later ? 'photos_later' : 'photos_sent'); try { if (window.clarity) clarity('event', later ? 'photos_later' : 'photos_sent'); } catch (x) {}
+        try { if (window.clarity) clarity('event', later ? 'photos_later' : 'photos_sent'); } catch (x) {}
         if (later) {
           $('pdThanksH').textContent = 'Perfect, no rush.';
           $('pdThanksP').innerHTML = 'Check your inbox, there\'s an email from me. Just reply to it with a link to your album, or attach a zip. Your first draft comes within 48&nbsp;hours or&nbsp;less after that.';

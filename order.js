@@ -49,7 +49,6 @@
         localStorage.setItem('remeet_order', JSON.stringify({ id: o.id, email: o.email || '', format: key, picks: picks, copies: 1, style: o.style || '', total: total }));
       } catch (e) {}
       if (w.fbq) fbq('track', 'InitiateCheckout', { value: total, currency: 'USD', content_name: key });
-      if (w.ym) ym(114414250, 'reachGoal', 'checkout');
       if (w.clarity) { clarity('set', 'lead', o.id); clarity('event', 'checkout_started'); }
       var custom = o.custom || O.customText();
       O.post(Object.assign({}, o.extra || {}, { action: 'order', custom: custom, id: o.id, email: o.email || '', format: key + (picks ? '+I-pick-photos' : ''), picks: picks ? 1 : 0, total: total, style: o.style || '', page: location.href, link: link ? 'stripe' : 'manual' })).catch(function () {});
@@ -59,7 +58,7 @@
       return true;
     }
   };
-  if (O.internal) { if (w.clarity) clarity('set', 'internal', '1'); if (w.ym) ym(114414250, 'params', { internal: 1 }); }
+  if (O.internal) { if (w.clarity) clarity('set', 'internal', '1'); }
   document.addEventListener('change', function (e) {
     if (!e.target.matches || !e.target.matches('input[data-custom]')) return;
     var t = document.querySelector('[data-custom-text]'); if (!t) return;

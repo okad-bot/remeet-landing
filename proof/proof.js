@@ -63,7 +63,6 @@
     post(lead).catch(function () {});
     if (ss('remeet_proof_email') !== v) {
       if (window.fbq) fbq('trackCustom', 'ProofEmail', { content_name: 'proof' });
-      if (window.ym) ym(114414250, 'reachGoal', 'proof_email');
       ss('remeet_proof_email', v);
     }
     step1.hidden = true; step2.hidden = false;
