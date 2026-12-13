@@ -100,3 +100,8 @@ h1,h2,h3{font-weight:400;letter-spacing:-.015em}
 .pi-footer+.featured-on,body>.featured-on{max-width:1100px;margin:0 auto;padding:0 20px 18px}
 @media(max-width:700px){.footer-top{display:grid;gap:16px}.footer-top .featured-on{justify-content:flex-start}.featured-on span{flex-basis:100%}}
 p,li,figcaption{text-wrap:pretty}
+
+.spread-example{margin:28px 0}
+.spread-example img{width:100%;max-width:680px;border-radius:12px;margin:0 auto;display:block}
+.spread-example figcaption{font-size:.85rem;color:#6f756f;text-align:center;margin-top:10px}
+.spread-example figcaption a{color:inherit}
