@@ -87,8 +87,11 @@ document.addEventListener('click',e=>{
 <script>
   (function () {
     var v = 0;
+    var ord = {};
     try { v = Number(localStorage.getItem('remeet_order_total')) || 0; localStorage.removeItem('remeet_order_total'); } catch (e) {}
+    try { ord = JSON.parse(localStorage.getItem('remeet_order') || '{}') || {}; } catch (e) {}
     if (window.fbq && v) fbq('track', 'Purchase', {value: v, currency: 'USD'});
+    if (window.ga4 && v) window.ga4('purchase', { transaction_id: ord.id || ('tx-' + Date.now()), currency: 'USD', value: v, items: [{ item_id: ord.format || 'book', item_name: ord.format || 'book', price: v, quantity: 1 }] });
   })();
 </script>
 <script src="/tw.js?v=20261202" defer></script>

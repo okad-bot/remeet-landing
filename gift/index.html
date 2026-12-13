@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X1ZSJLBMRD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X1ZSJLBMRD');</script>
 <title>Give a photo book as a gift | ReMeet</title>
 <meta name="description" content="Give a photo book designed by hand. Pay now, they send their photos when they are ready, within 6 months." />
 <link rel="canonical" href="https://remeet.cc/gift/" />
@@ -100,6 +102,7 @@
     var custom='GIFT for '+d.to+' from '+d.from+'. Valid until '+untilTxt+'.'+(d.msg?' Card: '+d.msg:'');
     O.post({action:'order',id:id,email:d.email,format:'gift-'+cur(),picks:0,total:g.price,who:'A gift',custom:custom,page:location.href}).catch(function(){});
     if(window.fbq)fbq('track','InitiateCheckout',{value:g.price,currency:'USD',content_name:'gift-'+cur()});
+    if(window.ga4)window.ga4('begin_checkout',{currency:'USD',value:g.price,items:[{item_id:'gift-'+cur(),item_name:'Gift card: '+g.name,price:g.price,quantity:1}]});
     setTimeout(function(){location.href=g.link+'?client_reference_id='+encodeURIComponent(id)+'&prefilled_email='+encodeURIComponent(d.email);},350);
   });
 })();

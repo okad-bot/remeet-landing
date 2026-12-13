@@ -50,6 +50,7 @@
       } catch (e) {}
       if (w.fbq) fbq('track', 'InitiateCheckout', { value: total, currency: 'USD', content_name: key });
       if (w.clarity) { clarity('set', 'lead', o.id); clarity('event', 'checkout_started'); }
+      if (w.ga4) w.ga4('begin_checkout', { currency: 'USD', value: total, items: [{ item_id: key + (picks ? '_picks' : ''), item_name: ((O.formats[key] || {}).name || key) + (picks ? ' + I pick photos' : ''), price: total, quantity: 1 }] });
       var custom = o.custom || O.customText();
       O.post(Object.assign({}, o.extra || {}, { action: 'order', custom: custom, id: o.id, email: o.email || '', format: key + (picks ? '+I-pick-photos' : ''), picks: picks ? 1 : 0, total: total, style: o.style || '', page: location.href, link: link ? 'stripe' : 'manual' })).catch(function () {});
       if (!link) return false;
@@ -84,10 +85,12 @@
   }
 })();
 
-/* Clarity funnel: someone clicked any "Order" link that leads to the order form. */
+/* Funnel: someone clicked any "Order" link that leads to the order form. */
 (function () {
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#pricing"],a[href="#start"],a[href="/#pricing"]');
-    if (a && window.clarity) clarity('event', 'order_clicked');
+    if (!a) return;
+    if (window.clarity) clarity('event', 'order_clicked');
+    if (window.ga4) window.ga4('order_clicked', { link_url: a.getAttribute('href'), link_text: (a.textContent || '').trim().slice(0, 100) });
   }, true);
 })();
