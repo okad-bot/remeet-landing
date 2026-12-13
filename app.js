@@ -116,7 +116,7 @@ freeForm?.addEventListener('submit', e => {
   const btn = freeForm.querySelector('button[type="submit"]'), done = freeForm.querySelector('.o2-free-done');
   btn.disabled = true; btn.textContent = 'Sending...';
   const d = { action: 'free_spread', id: ORDER.newId(), email: freeForm.email.value.trim(), album: freeForm.album.value.trim(), who: freeForm.type.value, page: location.href };
-  const ok = () => { btn.hidden = true; done.hidden = false; if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread' }); if (window.clarity) clarity('event', 'free_spread'); };
+  const ok = () => { btn.hidden = true; done.hidden = false; if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread' }); if (window.clarity) clarity('event', 'free_spread'); if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread' }); };
   ORDER.post(d).then(ok).catch(() => { btn.disabled = false; btn.textContent = 'Send me my free spread →'; done.hidden = false; done.innerHTML = "Something didn't go through. Email me the link at <a href=\"mailto:hello@remeet.cc\">hello@remeet.cc</a>."; });
 });
 
@@ -134,6 +134,7 @@ upInput?.addEventListener('change', () => {
     if (files[i]) { const im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(files[i]); sl.appendChild(im); }
   });
   if (window.fbq) fbq('trackCustom', 'UploadStarted', { content_name: 'home' });
+  if (window.ga4) window.ga4('upload_started', { content_name: 'home' });
   const go = () => { location.href = '/proof/?from=home#s2'; };
   const note = document.getElementById('upNote'); if (note) note.textContent = 'Opening your preview…';
   try {

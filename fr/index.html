@@ -422,7 +422,7 @@
   <script>(function(){var map={'love-story':'Other','birthday':'A gift','family':'Family yearbook','best-friends-magazine':'Other'};
   document.querySelectorAll('.bk-card.bk-small .bk-buy2').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
     var card=b.closest('.bk-card'),slug=(card.getAttribute('href')||'').split('/').filter(Boolean).pop(),sel=document.querySelector('#bookForm select[name="type"]');
-    if(sel&&map[slug])sel.value=map[slug];if(window.clarity)clarity('event','order_clicked');
+    if(sel&&map[slug])sel.value=map[slug];if(window.clarity)clarity('event','order_clicked');if(window.ga4)window.ga4('order_clicked',{link_text:'book card'});
     var t=document.getElementById('pricing');if(t)t.scrollIntoView({behavior:'smooth'});});});})();</script>
 
   <script>if(matchMedia('(min-width:1024px)').matches){var q=document.querySelector('.faq2-all');if(q)q.open=true}</script>

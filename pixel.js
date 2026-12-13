@@ -1,3 +1,9 @@
+/* GA4 funnel events, sent next to the Meta Pixel and Clarity.
+   No-op on any page without the gtag snippet, so it is always safe to call. */
+window.ga4 = function (name, params) {
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+};
+
 /* Meta Pixel. Paste the Pixel ID from Events Manager below; while it is empty, nothing loads. */
 (function () {
   var PIXEL_ID = '1116743401231570';

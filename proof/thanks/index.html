@@ -158,7 +158,8 @@
   </footer>
 <script>
 try{ if(sessionStorage.getItem('remeet_proof_sent')==='1'){ sessionStorage.removeItem('remeet_proof_sent');
-  if(window.fbq) fbq('track','Lead',{content_name:'proof'}); } }catch(e){}
+  if(window.fbq) fbq('track','Lead',{content_name:'proof'});
+  if(window.ga4) window.ga4('generate_lead',{currency:'USD',value:0,lead_source:'proof'}); } }catch(e){}
 </script>
 <script src="/tw.js?v=20261202" defer></script>
 </body>
