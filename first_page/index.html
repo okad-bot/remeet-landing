@@ -171,7 +171,7 @@
   var PLAN = { small: 'Small book, up to 30 pages.', pdf: 'Big book, up to 100 pages.' };
   function pk() { return O.picksOn(document.getElementById('nfStart')); }
   function plan() { return (document.querySelector('input[name=plan]:checked') || {}).value || 'small'; }
-  function ev(name, p) { try { if (window.clarity) clarity('event', name); if (window.fbq) fbq('trackCustom', name, p || {}); } catch (e) {} }
+  function ev(name, p) { try { if (window.clarity) clarity('event', name); if (window.fbq) fbq('trackCustom', name, p || {}); if (window.ga4) window.ga4(name, p || {}); } catch (e) {} }
   function upd() {
     document.querySelectorAll('#nfStart .pi-opt').forEach(function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
     var t = O.total(plan(), pk());

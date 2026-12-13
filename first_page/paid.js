@@ -16,6 +16,7 @@
     try { v = Number(localStorage.getItem('remeet_order_total')) || 0; localStorage.removeItem('remeet_order_total'); } catch (e) {}
     if (v) {
       if (window.fbq) fbq('track', 'Purchase', { value: v, currency: 'USD' });
+      if (window.ga4) window.ga4('purchase', { transaction_id: id, currency: 'USD', value: v, items: [{ item_id: order.format || 'book', item_name: order.format || 'book', price: v, quantity: 1 }] });
       O.post({ action: 'paid', id: id, email: email, total: v, format: order.format || '', style: order.style || '', page: location.origin + '/first_page/paid/?id=' + id + (email ? '&e=' + encodeURIComponent(email) : '') }).catch(function () {});
     }
   })();
@@ -42,6 +43,7 @@
       .catch(function () {})
       .then(function () {
         try { if (window.clarity) clarity('event', later ? 'photos_later' : 'photos_sent'); } catch (x) {}
+        if (window.ga4) window.ga4(later ? 'photos_later' : 'photos_sent', {});
         if (later) {
           $('pdThanksH').textContent = 'Perfect, no rush.';
           $('pdThanksP').innerHTML = 'Check your inbox, there\'s an email from me. Just reply to it with a link to your album, or attach a zip. Your first draft comes within 48&nbsp;hours or&nbsp;less after that.';

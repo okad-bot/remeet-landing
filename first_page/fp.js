@@ -4,7 +4,7 @@
   var MAX = 10, MIN = 6, MAX_MB = 25, BUILD_MS = 15000;
   var $ = function (id) { return document.getElementById(id); };
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
-  function track(ev, _goal, params) { if (window.fbq) fbq(ev[0], ev[1], params || {}); }
+  function track(ev, _goal, params) { if (window.fbq) fbq(ev[0], ev[1], params || {}); if (window.ga4) window.ga4(String(ev[1]).replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase(), params || {}); }
 
   // UTM for the whole session
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'], q = new URLSearchParams(location.search);
