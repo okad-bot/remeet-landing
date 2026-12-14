@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 12:55:03 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 13:03:41 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Hardcover Printing Services: Costs, Process and Binding</title>
+    <link>https://remeet.cc/blog/hardcover-printing-services/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/hardcover-printing-services/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Hardcover printing services explained: prices, how the process works, hardcover vs layflat, and what to check before you approve your photo book.</description>
+  </item>
   <item>
     <title>What to Do With Their Photos After Someone Dies</title>
     <link>https://remeet.cc/blog/what-to-do-with-photos-after-someone-dies/</link>
@@ -62,6 +69,13 @@
     <guid isPermaLink="true">https://remeet.cc/blog/gifts-for-grown-children-who-lost-a-parent/</guid>
     <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
     <description>Fifteen gift ideas for adult children grieving a mother or father — objects, recipes, recordings, letters and family books — and how to choose between them.</description>
+  </item>
+  <item>
+    <title>Gifts for Grandparents from Grandchildren: 7 Picks</title>
+    <link>https://remeet.cc/blog/gifts-for-grandparents-from-grandchildren/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/gifts-for-grandparents-from-grandchildren/</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Seven thoughtful gifts for grandparents from grandchildren, from personalized photo books to keepsakes, with prices, effort, and who each option suits.</description>
   </item>
   <item>
     <title>Empty Nest: When Your Child Leaves Home</title>
@@ -202,20 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-in-laws/</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     <description>Why a photo book is the perfect gift for in-laws. Theme ideas, how to include grandkids without oversharing, and ordering extra copies for both sets of grandparents.</description>
-  </item>
-  <item>
-    <title>Photo book gift for dad: ideas he'll actually look at</title>
-    <link>https://remeet.cc/blog/photo-book-gift-for-dad/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-dad/</guid>
-    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Ideas for a photo book your dad will actually open. Themes for Christmas and birthdays, how to collect photos from siblings, and caption ideas.</description>
-  </item>
-  <item>
-    <title>Turn 2026 into a photo book: a simple New Year's tradition</title>
-    <link>https://remeet.cc/blog/new-year-photo-book-2026/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/new-year-photo-book-2026/</guid>
-    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Make a 2026 year-in-review photo book in the first week of January. How to export your year's photos, organize by month, and start a tradition that gets easier every year.</description>
   </item>
 </channel>
 </rss>
