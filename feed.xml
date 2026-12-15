@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 13:03:41 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 06:40:55 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>How to Organize Photos: A Step-by-Step Workflow</title>
+    <link>https://remeet.cc/blog/organize-photos/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/organize-photos/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Learn how to organize photos in seven steps: back up, remove duplicates, pick favorites and group by event so your library stays findable.</description>
+  </item>
   <item>
     <title>Hardcover Printing Services: Costs, Process and Binding</title>
     <link>https://remeet.cc/blog/hardcover-printing-services/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-sister/</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     <description>A photo book for your sister, from childhood scans to recent photos. Theme ideas, inside jokes as captions, and how to make it a gift from the whole family.</description>
-  </item>
-  <item>
-    <title>Photo book gift for in-laws: an easy gift they'll love</title>
-    <link>https://remeet.cc/blog/photo-book-gift-for-in-laws/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-in-laws/</guid>
-    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Why a photo book is the perfect gift for in-laws. Theme ideas, how to include grandkids without oversharing, and ordering extra copies for both sets of grandparents.</description>
   </item>
 </channel>
 </rss>
