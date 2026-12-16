@@ -245,7 +245,8 @@
           if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread_popup' });
           setTimeout(function () { close(bg, box); }, 3500);
         };
-        O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: '', who: TYPE, page: location.href, source: 'popup' })).then(ok).catch(function () {
+        O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: '', who: TYPE,
+          page: location.href, source: 'popup', notes: 'from the exit popup' })).then(ok).catch(function () {
           b.disabled = false; b.textContent = 'Get my free spread';
           box.querySelector('small').innerHTML = 'Something didn\'t go through. Email me at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
         });
