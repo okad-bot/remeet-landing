@@ -115,27 +115,27 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted) { payBtn.disabled = false; update(); } });
   update();
 
-  /* Free spreads: email + album link. Same sheet action as the old homepage (free_spread). */
+  /* Free spread: email only (album link optional, may be absent). Same sheet action (free_spread); album '' means Olga writes and asks for photos. */
   var ff = document.getElementById('freeForm');
   if (ff) {
     if (!ff.email.value && form.email.value) ff.email.value = form.email.value;
     ff.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = ff.querySelector('button[type="submit"]'), done = ff.querySelector('.o2-free-done');
-      var email = ff.email.value.trim(), album = ff.album.value.trim();
+      var email = ff.email.value.trim(), album = ff.album ? ff.album.value.trim() : '';
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { ff.email.focus(); return; }
-      if (!album) { ff.album.focus(); return; }
       if (ff.website && ff.website.value) return;
       btn.disabled = true; btn.textContent = 'Sending...';
       var ok = function () {
         btn.hidden = true; done.hidden = false;
+        try { localStorage.setItem('remeet_lead', '1'); } catch (e) {}
         if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread' });
         if (window.clarity) clarity('event', 'free_spread');
         if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread' });
       };
       O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: album, who: TYPE, page: location.href })).then(ok).catch(function () {
-        btn.disabled = false; btn.textContent = 'Send me my free spreads';
-        done.hidden = false; done.innerHTML = 'Something didn\'t go through. Email me the link at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
+        btn.disabled = false; btn.textContent = 'Get my free spread';
+        done.hidden = false; done.innerHTML = 'Something didn\'t go through. Email me at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
       });
     });
   }
@@ -173,6 +173,98 @@
       } catch (err) { go(); }
     });
   }
+
+
+  /* Free-spread popup. Desktop: when the mouse leaves the top of the window (going to close the tab).
+     Phone: a small bottom card once the visitor has scrolled past 60% of the page without touching anything.
+     Never for anyone who clicked Order, touched the order form or already left an email. At most once a week. */
+  (function () {
+    var LS = window.localStorage, WEEK = 7 * 864e5, shown = false, busy = false, t0 = Date.now();
+    function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
+    if (get('remeet_lead')) return;
+    var last = +get('remeet_pop_seen') || 0;
+    if (Date.now() - last < WEEK) return;
+    function stop() { busy = true; }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a,button');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/#(pricing|bookForm|start)/.test(h) || a.classList.contains('bkc') || a.classList.contains('navcta') || a.id === 'payBtn') stop();
+    }, true);
+    form.addEventListener('focusin', stop);
+    form.addEventListener('input', stop);
+    var ffb = document.getElementById('freeForm'); if (ffb) { ffb.addEventListener('focusin', stop); ffb.addEventListener('submit', stop); }
+
+    var desk = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 820;
+    var css = '.rmpop{position:fixed;z-index:1000;background:#FBFAF7;color:#16201A;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:"Instrument Sans",system-ui,sans-serif}.rmpop *{font-family:inherit}.rmpop h3 i{font-family:"Instrument Serif",Georgia,serif!important}' +
+      '.rmpop-d{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);padding:34px 34px 28px}' +
+      '.rmpop-m{left:10px;right:10px;bottom:10px;padding:20px 18px 16px}' +
+      '.rmpop-bg{position:fixed;inset:0;z-index:999;background:rgba(22,32,26,.45)}' +
+      '.rmpop h3{margin:0;font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-.02em}.rmpop h3 i{font-family:"Instrument Serif",serif;font-weight:400}' +
+      '.rmpop-m h3{font-size:22px;padding-right:28px}' +
+      '.rmpop p{margin:10px 0 0;font-size:15px;line-height:1.45;color:#3A443D}' +
+      '.rmpop form{display:flex;gap:8px;margin-top:16px}.rmpop-m form{flex-direction:column}' +
+      '.rmpop input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #B9B3A6;background:#fff}' +
+      '.rmpop button[type=submit]{font:inherit;font-weight:600;font-size:15px;padding:13px 18px;border:0;background:#16201A;color:#FBFAF7;cursor:pointer;white-space:nowrap}' +
+      '.rmpop small{display:block;margin-top:8px;font-size:13px;color:#5A645D}' +
+      '.rmpop .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;color:#5A645D;cursor:pointer}';
+    function close(bg, box) { if (bg) bg.remove(); box.remove(); document.removeEventListener('keydown', esc); }
+    var esc;
+    function show(kind) {
+      if (shown || busy || get('remeet_lead')) return;
+      shown = true; set('remeet_pop_seen', String(Date.now()));
+      var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+      var bg = null; if (kind === 'd') { bg = document.createElement('div'); bg.className = 'rmpop-bg'; document.body.appendChild(bg); }
+      var box = document.createElement('div'); box.className = 'rmpop rmpop-' + kind; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Get a free spread');
+      box.innerHTML = '<button type="button" class="x" aria-label="Close">×</button>' +
+        '<h3>Not sure yet? <i>Get a free spread first.</i></h3>' +
+        "<p>Leave your email. I'll write to you, you send me a few photos, and I'll design a spread from them. Free, within 48 hours.</p>" +
+        '<form novalidate><input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email">' +
+        '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:0;height:0">' +
+        '<button type="submit">Get my free spread</button></form><small>One email from me, no newsletter.</small>';
+      document.body.appendChild(box);
+      esc = function (e) { if (e.key === 'Escape') close(bg, box); };
+      document.addEventListener('keydown', esc);
+      box.querySelector('.x').addEventListener('click', function () { close(bg, box); });
+      if (bg) bg.addEventListener('click', function () { close(bg, box); });
+      if (window.clarity) clarity('event', 'popup_shown');
+      if (window.ga4) window.ga4('popup_shown', { popup: 'free_spread', device: kind });
+      var pf = box.querySelector('form'), b = pf.querySelector('button');
+      pf.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = pf.email.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { pf.email.focus(); return; }
+        if (pf.website.value) return;
+        b.disabled = true; b.textContent = 'Sending...';
+        var ok = function () {
+          set('remeet_lead', '1');
+          box.querySelector('small').remove(); pf.outerHTML = "<p><b>Got it, thank you.</b> I'll write to you soon to ask for a few photos.</p>";
+          if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread_popup' });
+          if (window.clarity) clarity('event', 'free_spread');
+          if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread_popup' });
+          setTimeout(function () { close(bg, box); }, 3500);
+        };
+        O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: '', who: TYPE, page: location.href, source: 'popup' })).then(ok).catch(function () {
+          b.disabled = false; b.textContent = 'Get my free spread';
+          box.querySelector('small').innerHTML = 'Something didn\'t go through. Email me at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
+        });
+      });
+      if (kind === 'd') setTimeout(function () { pf.email.focus(); }, 50);
+    }
+    if (desk) {
+      document.addEventListener('mouseout', function (e) {
+        if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 5000) return;
+        show('d');
+      });
+    } else {
+      window.addEventListener('scroll', function () {
+        if (shown || busy) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && window.scrollY / h > 0.6) show('m');
+      }, { passive: true });
+    }
+  })();
 
   // footer: sections open on desktop, folded on phones
   if (window.innerWidth > 820) document.querySelectorAll('details.footer-col').forEach(function (d) { d.open = true; });
