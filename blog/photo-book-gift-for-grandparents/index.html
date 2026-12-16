@@ -162,7 +162,7 @@
     <p>Unlike a&nbsp;digital album or&nbsp;shared folder, a&nbsp;physical book gets picked up. It&nbsp;sits on&nbsp;a&nbsp;shelf. Visitors see it. It&nbsp;becomes part of&nbsp;the&nbsp;house, not buried in&nbsp;a&nbsp;phone.</p>
     <figure class="spread-example">
       <img src="/assets/spread-family-archive.webp" alt="A family archive spread: scanned black-and-white photos from the 1980s and 2004, with handwritten notes beside them" width="1200" height="800" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=family-yearbook" data-ex-topic="family-archive" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -325,5 +325,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

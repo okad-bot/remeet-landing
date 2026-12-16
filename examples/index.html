@@ -26,6 +26,14 @@
     .example-card-body{padding:20px 24px 24px}
     .example-card-body h2{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem;margin:0 0 8px;color:var(--ink)}
     .example-card-body p{margin:0;font-size:.95rem;line-height:1.5;color:#5f665f}
+    .spreads-title{font-family:"Instrument Serif",Georgia,serif;font-size:1.6rem;margin:56px 0 8px;text-align:center}
+    .spreads-note{max-width:620px;margin:0 auto 28px;text-align:center;color:#5f665f;font-size:1rem;line-height:1.6}
+    .spreads-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;max-width:1100px;margin:0 auto}
+    .spread-card{margin:0;background:var(--cream);border:1px solid rgba(215,200,182,.5);border-radius:12px;overflow:hidden}
+    .spread-card img{width:100%;height:auto;display:block;background:#fff}
+    .spread-card figcaption{padding:16px 20px 20px;font-size:.95rem;line-height:1.5;color:#5f665f}
+    .spread-card figcaption a{display:inline-block;margin-top:6px;color:var(--olive,#334639);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(51,70,57,.3)}
+    .spread-card figcaption a:hover{border-bottom-color:currentColor}
   </style>
   <script type="application/ld+json">
   {
@@ -95,6 +103,53 @@
         </div>
       </a>
     </div>
+
+    <!-- remeet:examples-gallery -->
+    <h2 class="spreads-title">Spreads from real books</h2>
+    <p class="spreads-note">Every spread below is from a book that was actually made and printed. No templates and no stock photos &mdash; this is what the pages look like.</p>
+    <div class="spreads-grid">
+      <figure class="spread-card">
+        <img src="/assets/spread-family-archive.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a family archive photo book: scanned black-and-white photos from the 1980s and 2000s with handwritten notes beside them">
+        <figcaption>A family archive book — old prints and scans, sorted and laid out as one story. <a href="/#start?type=family-yearbook" data-ex-topic="family-archive" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-eva-slow.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread from a baby photo book: a chapter opener titled Slow September with phone photos of a mother holding her newborn">
+        <figcaption>A baby book — one chapter per month, built from ordinary phone photos. <a href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-love-story.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a love story photo book: a couple in a city street, with handwritten captions across the page">
+        <figcaption>A love story book — how it started, in one spread. <a href="/#start?type=love" data-ex-topic="love" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-pregnancy.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a pregnancy photo book: black-and-white bump photos and an ultrasound scan, captioned by week">
+        <figcaption>A pregnancy book — nine months, from the first weeks to the last. <a href="/#start?type=pregnancy" data-ex-topic="pregnancy" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-style-editorial.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread in the editorial photo book style: wide margins, one large photo and two smaller ones, with the real time printed under each photo">
+        <figcaption>The editorial style — calm margins, and the real time under every photo. <a href="/#start?type=year" data-ex-topic="styles" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-style-journal.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread in the journal photo book style: dated entries and small photos laid out like a diary page">
+        <figcaption>The journal style — dated entries, like a diary you can hold. <a href="/#start?type=year" data-ex-topic="journal" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-style-playful.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread in the playful photo book style: bright colours, stickers and hand-drawn marks around the photos">
+        <figcaption>The playful style — colour, stickers and hand-drawn marks. <a href="/#start?type=baby" data-ex-topic="playful" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/example-garden-spread.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a photo book about one day: a garden in Porto, lunch on the table, and handwritten notes beside the photos">
+        <figcaption>One ordinary day, given a whole spread. <a href="/#start?type=family-yearbook" data-ex-topic="day-out" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/example-park-spread.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a photo book about an afternoon in the park, with handwritten notes beside the photos">
+        <figcaption>An afternoon in the park, kept as a spread. <a href="/#start?type=family-yearbook" data-ex-topic="park" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+      <figure class="spread-card">
+        <img src="/assets/spread-baby-shower.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a baby shower photo book, with photos of the party and handwritten notes">
+        <figcaption>A baby shower book — the whole day, kept in one place. <a href="/#start?type=baby" data-ex-topic="baby-shower" data-ex-slot="examples">Make one like this &rarr;</a></figcaption>
+      </figure>
+    </div>
+    <!-- /remeet:examples-gallery -->
   </div>
 
   <footer>
@@ -155,5 +210,11 @@
     <div class="footer-bottom">Remeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

@@ -126,7 +126,7 @@
     <p>That rules out most of the display of mugs and frames in the graduation aisle, and it rules in a surprising amount of ordinary stuff &mdash; a letter, a good knife, a flight. Money is genuinely useful and most graduates want it. It is just not the part she will still have at thirty.</p>
     <figure class="spread-example">
       <img src="/assets/books/bestie_magazine_3.jpg" alt="A magazine-style spread made for a friend, with a cover headline and photos laid out like an editorial" width="800" height="437" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=gift" data-ex-topic="friends" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -305,5 +305,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

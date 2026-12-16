@@ -90,7 +90,7 @@ if (form) {
   form.addEventListener('input', saveForm); form.addEventListener('change', saveForm);
 }
 // Links from occasion pages: /#start?type=travel picks the occasion and opens the form
-const TYPES = { baby: "Baby's first year", 'first-year': "Baby's first year", 'baby-photo-book': "Baby's first year", family: 'Family yearbook', 'family-yearbook': 'Family yearbook', travel: 'Travel', gift: 'A gift', christmas: 'Christmas gift', 'gift-for-grandma': 'Gift for grandma', grandparents: 'Gift for grandparents', love: 'Love story', valentines: 'Love story', anniversary: 'Anniversary', wedding: 'Wedding', birthday: 'Birthday', pregnancy: 'Pregnancy', memorial: 'Memorial', pet: 'Pet', graduation: 'Graduation', 'school-years': 'School years', adoption: 'Adoption', 'mothers-day': "Mother's Day", 'fathers-day': "Father's Day", year: 'Year in photos' };
+const TYPES = { baby: "Baby's first year", 'first-year': "Baby's first year", 'baby-photo-book': "Baby's first year", family: 'Family yearbook', 'family-yearbook': 'Family yearbook', travel: 'Travel', gift: 'A gift', christmas: 'Christmas gift', 'gift-for-grandma': 'Gift for grandma', grandparents: 'Gift for grandparents', love: 'Love story', valentines: 'Love story', anniversary: 'Anniversary', wedding: 'Wedding', birthday: 'Birthday', pregnancy: 'Pregnancy', memorial: 'Memorial', pet: 'Pet', graduation: 'Graduation', 'school-years': 'School years', school: 'School years', yearbook: 'Family yearbook', mini: 'Mini book', org: 'Charity or nonprofit', home: 'Home', adoption: 'Adoption', 'mothers-day': "Mother's Day", 'fathers-day': "Father's Day", year: 'Year in photos' };
 (function () {
   const m = location.hash.match(/^#start\?type=([\w-]+)/);
   if (!m || !form) return;

@@ -204,6 +204,16 @@
 
     <p>Avoid putting all your&nbsp;photos on&nbsp;the&nbsp;right page and&nbsp;leaving the&nbsp;left blank, or&nbsp;vice versa. The&nbsp;spread should feel balanced when the&nbsp;book is&nbsp;open.</p>
 
+    <!-- remeet:example-block:styles -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="mid" tabindex="-1"><img src="/assets/spread-style-editorial.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread in the editorial photo book style: wide margins, one large photo and two smaller ones, with the real time printed under each photo"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">The editorial style — calm margins, and the real time under every photo.</p>
+        <a class="ex-block__cta" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="mid">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="styles" data-ex-slot="mid-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
+
     <h2>6. Place text with&nbsp;intention</h2>
     <p>If&nbsp;you're adding captions, chapter titles, or&nbsp;other text, placement matters as&nbsp;much as&nbsp;the&nbsp;words themselves.</p>
 
@@ -278,6 +288,16 @@
         <li><a href="/how-to-make-a-photo-book/">How to&nbsp;Make a&nbsp;Photo Book</a></li>
       </ul>
     </div>
+
+    <!-- remeet:example-block:styles -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="end" tabindex="-1"><img src="/assets/spread-style-editorial.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread in the editorial photo book style: wide margins, one large photo and two smaller ones, with the real time printed under each photo"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">The editorial style — calm margins, and the real time under every photo.</p>
+        <a class="ex-block__cta" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="end">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="styles" data-ex-slot="end-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
 
     <div class="cta-box">
       <h3>Want a&nbsp;professionally designed book?</h3>
@@ -378,5 +398,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

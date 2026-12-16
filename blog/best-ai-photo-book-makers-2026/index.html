@@ -45,7 +45,7 @@
     "jobTitle": "Photo book designer",
     "url": "https://remeet.cc/author/olga-miller/"
   },
-  "dateModified": "2026-12-03"
+  "dateModified": "2026-12-16"
 }
 </script>
 <script type="application/ld+json">
@@ -307,6 +307,16 @@
 
     <p><strong>My take:</strong> Mixbook Story Mode is the best option for people who enjoy the design process but want a smarter starting point than a blank page. The AI cuts your layout time roughly in half. But you still need to do significant work: selecting your best photos beforehand, rearranging suggestions, and tweaking layouts. Source: <a href="https://www.mixbook.com/photo-books" target="_blank" rel="noopener">mixbook.com</a></p>
 
+    <!-- remeet:example-block:baby -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="mid" tabindex="-1"><img src="/assets/spread-eva-slow.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread from a baby photo book: a chapter opener titled Slow September with phone photos of a mother holding her newborn"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">A baby book — one chapter per month, built from ordinary phone photos.</p>
+        <a class="ex-block__cta" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="mid">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="baby" data-ex-slot="mid-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
+
     <h2>5. Mimeo Photos</h2>
 
     <div class="highlight">
@@ -549,6 +559,16 @@
     <h3>Can AI photo book makers handle thousands of photos?</h3>
     <p>Most app-based services like Journi handle up to 1,200 photos. ReMeet handles 10,000+ photos by combining AI curation with human review. Chatbooks and Google Photos work best with pre-selected albums rather than full library dumps.</p>
 
+    <!-- remeet:example-block:baby -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="end" tabindex="-1"><img src="/assets/spread-eva-slow.webp" width="1200" height="600" loading="lazy" decoding="async" alt="A spread from a baby photo book: a chapter opener titled Slow September with phone photos of a mother holding her newborn"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">A baby book — one chapter per month, built from ordinary phone photos.</p>
+        <a class="ex-block__cta" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="end">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="baby" data-ex-slot="end-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
+
     <div class="cta-box">
       <h3>Too many photos, not enough time</h3>
       <p>Share your Google Photos or iCloud link. I pick the best shots and design your book. Proof in 48 hours or less, from $29.</p>
@@ -648,5 +668,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

@@ -190,7 +190,7 @@
     <p><strong>Sleep deprivation starts immediately.</strong> Newborns eat every 2-3 hours around the&nbsp;clock. That means you're never getting more than a&nbsp;90-minute stretch of&nbsp;sleep. This is&nbsp;temporary, but&nbsp;knowing that doesn't make 3am feel any shorter. If&nbsp;your&nbsp;partner or&nbsp;a&nbsp;family member can take a&nbsp;shift, let them. This is&nbsp;not the&nbsp;time for&nbsp;heroics.</p>
     <figure class="spread-example">
       <img src="/assets/books/eva_baby_book_3.jpg" alt="A baby book spread headed Two months, with dated photos on one page and a full-bleed evening photo on the other" width="800" height="439" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -410,5 +410,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

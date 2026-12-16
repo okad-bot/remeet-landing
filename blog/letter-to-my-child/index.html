@@ -170,7 +170,7 @@
     <p>When your&nbsp;child is&nbsp;struggling - with&nbsp;school, friendships, confidence, anything - a&nbsp;letter can say things that are hard to&nbsp;say out loud. "I&nbsp;see you&nbsp;working so&nbsp;hard." "This won't last forever." "I'm proud of&nbsp;you&nbsp;even on&nbsp;the&nbsp;hard days." They might not be ready to&nbsp;hear it&nbsp;now, but&nbsp;someday they'll read it&nbsp;and&nbsp;understand.</p>
     <figure class="spread-example">
       <img src="/assets/example-garden-spread.jpg" alt="A family spread: a large garden photo with a handwritten note, facing four smaller photos from the same day" width="1200" height="800" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=family-yearbook" data-ex-topic="day-out" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -379,5 +379,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

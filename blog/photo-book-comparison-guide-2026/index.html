@@ -342,6 +342,16 @@
     <p><strong>AI features:</strong> Auto-fill arranges photos in&nbsp;templates. "Simple Path" creates a&nbsp;book faster with&nbsp;fewer choices. Neither is&nbsp;particularly smart.</p>
     <p><strong>Who it's for:</strong> Budget-conscious families who are comfortable with&nbsp;template editors and&nbsp;know how to&nbsp;find coupon codes.</p>
 
+    <!-- remeet:example-block:love -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=love" data-ex-topic="love" data-ex-slot="mid" tabindex="-1"><img src="/assets/spread-love-story.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a love story photo book: a couple in a city street, with handwritten captions across the page"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">A love story book — how it started, in one spread.</p>
+        <a class="ex-block__cta" href="/#start?type=love" data-ex-topic="love" data-ex-slot="mid">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="love" data-ex-slot="mid-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
+
     <h2 id="snapfish">Snapfish</h2>
 
     <p><a href="/remeet-vs-snapfish/">Snapfish</a> competes directly with&nbsp;Shutterfly on&nbsp;price and&nbsp;often wins. They regularly offer deep discounts, and&nbsp;their base prices are already among the&nbsp;lowest. For&nbsp;a&nbsp;basic hardcover photo book, Snapfish is&nbsp;hard to&nbsp;beat on&nbsp;value.</p>
@@ -472,6 +482,16 @@
 
     <p>Whatever service you&nbsp;choose, start today. The&nbsp;photos you&nbsp;took this year are already fading from&nbsp;your&nbsp;memory. The&nbsp;book you'll love the&nbsp;most is&nbsp;the&nbsp;one you&nbsp;actually make.</p>
 
+    <!-- remeet:example-block:love -->
+    <aside class="ex-block">
+      <a class="ex-block__fig" href="/#start?type=love" data-ex-topic="love" data-ex-slot="end" tabindex="-1"><img src="/assets/spread-love-story.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A spread from a love story photo book: a couple in a city street, with handwritten captions across the page"></a>
+      <div class="ex-block__body">
+        <p class="ex-block__cap">A love story book — how it started, in one spread.</p>
+        <a class="ex-block__cta" href="/#start?type=love" data-ex-topic="love" data-ex-slot="end">Make a book like this &rarr;</a><a class="ex-block__more" href="/examples/" data-ex-topic="love" data-ex-slot="end-more">See more examples</a>
+      </div>
+    </aside>
+    <!-- /remeet:example-block -->
+
     <div class="cta-box">
       <h3>Want someone to&nbsp;handle the&nbsp;whole thing?</h3>
       <p>Share your&nbsp;photos. We'll design an&nbsp;editorial-quality book in&nbsp;48 hours or less. Review it, request changes, and&nbsp;approve before it&nbsp;prints.</p>
@@ -597,5 +617,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

@@ -161,7 +161,7 @@
     <p>Beyond convenience, proper nutrition directly affects your&nbsp;energy levels, mood, and&nbsp;recovery. Skipping meals or&nbsp;relying on&nbsp;processed snacks can worsen the&nbsp;emotional rollercoaster of&nbsp;early parenthood. If&nbsp;you&nbsp;are navigating the&nbsp;newborn phase for&nbsp;the&nbsp;first time, our <a href="/blog/new-mom-survival-guide/">new mom survival guide</a> covers the&nbsp;broader picture of&nbsp;taking care of&nbsp;yourself while caring for&nbsp;a&nbsp;baby.</p>
     <figure class="spread-example">
       <img src="/assets/books/eva_baby_book_3.jpg" alt="A baby book spread headed Two months, with dated photos on one page and a full-bleed evening photo on the other" width="800" height="439" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=baby" data-ex-topic="baby" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -429,5 +429,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

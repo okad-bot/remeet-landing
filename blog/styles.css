@@ -177,3 +177,10 @@ p,li,figcaption{text-wrap:pretty}
 .spread-example img{width:100%;max-width:680px;border-radius:12px;margin:0 auto;display:block}
 .spread-example figcaption{font-size:.85rem;color:#6f756f;text-align:center;margin-top:10px}
 .spread-example figcaption a{color:inherit}
+
+/* CTA inside the spread figures the articles already carry */
+.spread-example__cta{
+  display:inline-block;color:var(--olive,#334639);font-weight:600;
+  text-decoration:none;border-bottom:1px solid rgba(51,70,57,.35)
+}
+.spread-example__cta:hover{border-bottom-color:currentColor}

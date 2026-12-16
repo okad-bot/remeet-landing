@@ -130,7 +130,7 @@
     <p>There is usually a second thing going on too. In a lot of families the mother was the switchboard &mdash; she knew who was ill, who had a new job, whose birthday it was, and she passed it all on. When she goes, the information stops moving, and a family that felt close turns out to have been close through her. That is not a failure on your part. It is a job that now has to be done deliberately instead of invisibly.</p>
     <figure class="spread-example">
       <img src="/assets/spread-family-archive.webp" alt="A family archive spread: scanned black-and-white photos from the 1980s and 2004, with handwritten notes beside them" width="1200" height="800" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=family-yearbook" data-ex-topic="family-archive" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -308,5 +308,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

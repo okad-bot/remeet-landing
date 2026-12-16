@@ -174,7 +174,7 @@
     <p>For&nbsp;a&nbsp;deeper comparison of&nbsp;all major services, see our <a href="/blog/best-photo-book-services-2026/">Best Photo Book Services in&nbsp;2026</a> guide.</p>
     <figure class="spread-example">
       <img src="/assets/spread-style-editorial.webp" alt="An editorial-style photo book spread: a serif headline, one large photo and two smaller ones with timestamp captions" width="1200" height="600" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -395,5 +395,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>
