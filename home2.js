@@ -176,13 +176,14 @@
 
 
   /* Free-spread popup. Desktop: when the mouse leaves the top of the window (going to close the tab).
-     Phone: a small bottom card once the visitor has scrolled past 60% of the page without touching anything.
+     Phones: no popup.
      Never for anyone who clicked Order, touched the order form or already left an email. At most once a week. */
   (function () {
     var LS = window.localStorage, WEEK = 7 * 864e5, shown = false, busy = false, t0 = Date.now();
     function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
     function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
     if (get('remeet_lead')) return;
+    if (!(window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 820)) return;
     var last = +get('remeet_pop_seen') || 0;
     if (Date.now() - last < WEEK) return;
     function stop() { busy = true; }
@@ -258,12 +259,6 @@
         if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 5000) return;
         show('d');
       });
-    } else {
-      window.addEventListener('scroll', function () {
-        if (shown || busy) return;
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        if (h > 0 && window.scrollY / h > 0.6) show('m');
-      }, { passive: true });
     }
   })();
 
