@@ -179,7 +179,7 @@
     <p>The&nbsp;"when I&nbsp;grow up" answer is&nbsp;the&nbsp;one everyone loves most. Astronaut in&nbsp;kindergarten, veterinarian in&nbsp;second grade, YouTuber in&nbsp;fifth grade. It&nbsp;tells a&nbsp;story all by&nbsp;itself.</p>
     <figure class="spread-example">
       <img src="/assets/book/sep_days.webp" alt="A calendar spread, September day by day: one small square photo for each day of the month" width="1600" height="800" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=year" data-ex-topic="calendar-year" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -332,5 +332,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

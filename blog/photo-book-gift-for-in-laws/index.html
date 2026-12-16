@@ -156,7 +156,7 @@
   <div class="section">
     <figure class="spread-example">
       <img src="/assets/book/oct_story_time.webp" alt="A spread headed Story time: two small morning photos on one page, a grandmother reading to a baby across the facing page" width="1600" height="800" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=grandparents" data-ex-topic="grandparents" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
     <h2>Theme ideas</h2>
@@ -345,5 +345,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

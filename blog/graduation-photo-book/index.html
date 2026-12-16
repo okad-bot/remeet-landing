@@ -175,7 +175,7 @@
     <p>An&nbsp;MBA, medical degree, law degree, or&nbsp;PhD represents years of&nbsp;intense, often grueling work. The&nbsp;photo book for&nbsp;these milestones should acknowledge the&nbsp;sacrifice alongside the&nbsp;achievement. Include the&nbsp;acceptance letter, campus or&nbsp;program photos, study groups, the&nbsp;thesis defense, white coat ceremonies, clinical rotations, or&nbsp;moot court sessions - whatever defined the&nbsp;experience. These books are often shorter but&nbsp;more focused, reflecting the&nbsp;singular intensity of&nbsp;graduate work.</p>
     <figure class="spread-example">
       <img src="/assets/books/bestie_magazine_3.jpg" alt="A magazine-style spread made for a friend, with a cover headline and photos laid out like an editorial" width="800" height="437" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=gift" data-ex-topic="friends" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -430,5 +430,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

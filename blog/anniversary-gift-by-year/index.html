@@ -159,7 +159,7 @@
     <p><strong>Personal twist:</strong> A <a href="/gift-photo-book/">photo book of&nbsp;your&nbsp;first year together</a>. It's literally paper, and&nbsp;it&nbsp;captures everything - the&nbsp;apartment you&nbsp;first shared, the&nbsp;road trips, the&nbsp;terrible cooking experiments. One year of&nbsp;photos tells a&nbsp;surprisingly complete story.</p>
     <figure class="spread-example">
       <img src="/assets/books/love_book_3.jpg" alt="A love-story spread on deep red: a photo-booth strip down one page and a list of four reasons on the other" width="800" height="441" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=love" data-ex-topic="love" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
 
@@ -346,5 +346,11 @@
     <div class="footer-bottom">ReMeet &copy; 2026</div>
   </footer>
 <script src="/tw.js?v=20261202" defer></script>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>

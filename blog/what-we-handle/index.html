@@ -241,7 +241,7 @@ a:hover{color:var(--ink)}
       <div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
     <figure class="spread-example">
       <img src="/assets/spread-style-editorial.webp" alt="An editorial-style photo book spread: a serif headline, one large photo and two smaller ones with timestamp captions" width="1200" height="600" loading="lazy" />
-      <figcaption>A real ReMeet spread. <a href="/examples/">See more examples</a>.</figcaption>
+      <figcaption>A real ReMeet spread. <a class="spread-example__cta" href="/#start?type=year" data-ex-topic="styles" data-ex-slot="inline">Make a book like this &rarr;</a> <a href="/examples/">See more examples</a>.</figcaption>
     </figure>
 
       <h2 class="check-title">No&nbsp;duplicates or&nbsp;blurry shots</h2>
@@ -328,5 +328,11 @@ a:hover{color:var(--ink)}
       <a href="https://dang.ai/" target="_blank" rel="noopener">Dang.ai</a>
       <a href="https://twelve.tools" target="_blank" rel="noopener">Twelve Tools</a>
     </div>
+<script>
+if(!window.__exBlock){window.__exBlock=1;document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('.ex-block a[data-ex-topic]');if(!a)return;
+if(typeof gtag==='function'){gtag('event','example_block_click',{topic:a.getAttribute('data-ex-topic'),
+page:location.pathname,slot:a.getAttribute('data-ex-slot')||''});}},true);}
+</script>
 </body>
 </html>
