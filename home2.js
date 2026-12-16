@@ -33,6 +33,13 @@
     }
   };
 
+  // UTM for the whole visit, same keys as /first_page (sessionStorage remeet_utm_*), sent with every order and lead
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  var q = new URLSearchParams(location.search);
+  UTM.forEach(function (k) { if (q.get(k)) ss('remeet_' + k, q.get(k)); });
+  function withUtm(o) { UTM.forEach(function (k) { o[k] = ss('remeet_' + k) || ''; }); return o; }
+
   var picks = document.getElementById('o2picks');
   var fx = document.getElementById('o2fx');
   var fmt = function () { var r = form.querySelector('input[name="format"]:checked'); return r ? r.value : 'small'; };
@@ -95,7 +102,7 @@
     if (window.fbq) fbq('track', 'InitiateCheckout', { value: t, currency: 'USD', content_name: k });
     if (window.clarity) { clarity('set', 'lead', id); clarity('event', 'checkout_started'); }
     if (window.ga4) window.ga4('begin_checkout', { currency: 'USD', value: t, items: [{ item_id: k, item_name: HOME.names[f] + (pk ? ' + photo pick' : '') + (fk ? ' + bigger photo fixes' : ''), price: t, quantity: 1 }] });
-    O.post({ action: 'order', id: id, email: email, format: f + (pk ? '+I-pick-photos' : '') + (fk ? '+photo-fixes' : ''), picks: pk ? 1 : 0, fx: fk ? 1 : 0, total: t, style: '', who: TYPE, custom: '', page: location.href, link: link ? 'stripe' : 'manual' }).catch(function () {});
+    O.post(withUtm({ action: 'order', id: id, email: email, format: f + (pk ? '+I-pick-photos' : '') + (fk ? '+photo-fixes' : ''), picks: pk ? 1 : 0, fx: fk ? 1 : 0, total: t, style: '', who: TYPE, custom: '', page: location.href, link: link ? 'stripe' : 'manual' })).catch(function () {});
     payBtn.disabled = true;
     if (!link) {
       payBtn.hidden = true;
@@ -126,10 +133,44 @@
         if (window.clarity) clarity('event', 'free_spread');
         if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread' });
       };
-      O.post({ action: 'free_spread', id: O.newId(), email: email, album: album, who: TYPE, page: location.href }).then(ok).catch(function () {
+      O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: album, who: TYPE, page: location.href })).then(ok).catch(function () {
         btn.disabled = false; btn.textContent = 'Send me my free spreads';
         done.hidden = false; done.innerHTML = 'Something didn\'t go through. Email me the link at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
       });
+    });
+  }
+
+  /* Book cards: preselect the occasion and send the same event as the live site. */
+  document.querySelectorAll('a.bkc[data-book]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      TYPE = a.getAttribute('data-book');
+      if (window.clarity) clarity('event', 'order_clicked');
+      if (window.ga4) window.ga4('order_clicked', { link_text: 'book card' });
+    });
+  });
+
+  /* "Try it yourself on 6 photos": pick photos right here and continue on /proof, like the old homepage upload. */
+  var tryLink = document.getElementById('tryLink'), upInput = document.getElementById('upFiles');
+  if (tryLink && upInput) {
+    tryLink.addEventListener('click', function (e) { e.preventDefault(); upInput.click(); });
+    upInput.addEventListener('change', function () {
+      var files = Array.prototype.filter.call(upInput.files || [], function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); }).slice(0, 10);
+      if (!files.length) return;
+      if (window.fbq) fbq('trackCustom', 'UploadStarted', { content_name: 'home' });
+      if (window.ga4) window.ga4('upload_started', { content_name: 'home' });
+      var note = document.getElementById('upNote'); if (note) note.textContent = 'Opening your preview…';
+      var go = function () { location.href = '/proof/?from=home#s2'; };
+      try {
+        var req = indexedDB.open('remeet', 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('handoff'); };
+        req.onsuccess = function () {
+          var tx = req.result.transaction('handoff', 'readwrite');
+          tx.objectStore('handoff').put(files.map(function (f) { return { name: f.name, type: f.type, blob: f }; }), 'files');
+          tx.oncomplete = function () { setTimeout(go, 700); };
+          tx.onerror = go;
+        };
+        req.onerror = go;
+      } catch (err) { go(); }
     });
   }
 

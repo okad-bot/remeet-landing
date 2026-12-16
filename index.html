@@ -706,10 +706,10 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
     <section id="books" style="border-top:2px solid #16201A; padding:56px 0 72px">
       <h2 class="h2" style="margin:0; font-size:44px; font-weight:600; letter-spacing:-.02em">Any moment is worth a&nbsp;book. <span style="font-family:'Instrument Serif', serif; font-weight:400; font-style:italic">Real pages, no templates.</span></h2>
       <div class="bkg">
-        <a class="bkc" href="#pricing"><span class="bx"><video src="/assets/home2/v-10424432.mp4" poster="/assets/home2/i-c50e03a9.webp" data-flip muted loop playsinline preload="none" aria-label="Travel book opening"></video></span><span class="nm"><b>Trip book</b><span>from $29</span></span><p class="ds">one trip or ten</p></a>
-        <a class="bkc" href="#pricing"><span class="bx"><video src="/assets/home2/v-d7d3e8c1.mp4" poster="/assets/home2/i-80153f00.webp" data-flip muted loop playsinline preload="none" aria-label="Family book opening"></video></span><span class="nm"><b>Family year</b><span>from $29</span></span><p class="ds">a year, month by month</p></a>
-        <a class="bkc" href="#pricing"><span class="bx"><video src="/assets/home2/v-28a4d8c4.mp4" poster="/assets/home2/i-3526aa9c.webp" data-flip muted loop playsinline preload="none" aria-label="Love story book opening"></video></span><span class="nm"><b>Love story</b><span>from $29</span></span><p class="ds">how you met, up to now</p></a>
-        <a class="bkc" href="#pricing"><span class="bx"><video src="/assets/home2/v-64468b32.mp4" poster="/assets/home2/i-6cba9cf9.webp" data-flip muted loop playsinline preload="none" aria-label="Birthday book opening"></video></span><span class="nm"><b>Birthday book</b><span>from $29</span></span><p class="ds">one person, one year</p></a>
+        <a class="bkc" href="#bookForm" data-book="Travel"><span class="bx"><video src="/assets/home2/v-10424432.mp4" poster="/assets/home2/i-c50e03a9.webp" data-flip muted loop playsinline preload="none" aria-label="Travel book opening"></video></span><span class="nm"><b>Trip book</b><span>from $29</span></span><p class="ds">one trip or ten</p></a>
+        <a class="bkc" href="#bookForm" data-book="Family yearbook"><span class="bx"><video src="/assets/home2/v-d7d3e8c1.mp4" poster="/assets/home2/i-80153f00.webp" data-flip muted loop playsinline preload="none" aria-label="Family book opening"></video></span><span class="nm"><b>Family year</b><span>from $29</span></span><p class="ds">a year, month by month</p></a>
+        <a class="bkc" href="#bookForm" data-book="Love story"><span class="bx"><video src="/assets/home2/v-28a4d8c4.mp4" poster="/assets/home2/i-3526aa9c.webp" data-flip muted loop playsinline preload="none" aria-label="Love story book opening"></video></span><span class="nm"><b>Love story</b><span>from $29</span></span><p class="ds">how you met, up to now</p></a>
+        <a class="bkc" href="#bookForm" data-book="Birthday"><span class="bx"><video src="/assets/home2/v-64468b32.mp4" poster="/assets/home2/i-6cba9cf9.webp" data-flip muted loop playsinline preload="none" aria-label="Birthday book opening"></video></span><span class="nm"><b>Birthday book</b><span>from $29</span></span><p class="ds">one person, one year</p></a>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-top:40px">
                 <a href="#pricing" style="background:#16201A; color:#FBFAF7; padding:14px 22px; font-weight:600; font-size:15px; text-decoration:none">Order your book →</a>
@@ -768,7 +768,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
       <div style="grid-column:span 5">
         <h2 class="h2" style="margin:0; font-size:44px; font-weight:600; letter-spacing:-.02em">Not sure yet? Send me your album.</h2>
         <p style="margin:16px 0 0; font-size:17px; line-height:1.55; color:#3A443D">I make 2 to 3 spreads from it by hand, free. You get them by email within 48 hours.</p>
-        <p style="margin:20px 0 0; font-size:15px"><a href="/proof/">Or try it yourself on 6 photos, a rough page in a minute</a></p>
+        <p style="margin:20px 0 0; font-size:15px"><a href="/proof/" id="tryLink">Or try it yourself on 6 photos, a rough page in a minute</a><input type="file" id="upFiles" accept="image/*" multiple hidden><span id="upNote" style="display:block; margin-top:6px; font-size:13px; color:#5A645D"></span></p>
         <div class="tryimg" style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:28px">
           <img loading="lazy" decoding="async" src="/assets/home2/i-ca6b2a54.webp" alt="Free sample spread, baby book" style="width:100%; display:block">
           <img loading="lazy" decoding="async" src="/assets/home2/i-44258096.webp" alt="Free sample spread, family book" style="width:100%; display:block">
@@ -916,7 +916,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
 </div>
 
 <script src="/order.js?v=20261202"></script>
-<script src="/home2.js?v=20261216b"></script>
+<script src="/home2.js?v=20261216d"></script>
 <script src="/tw.js?v=20261202"></script>
 <script src="/flips.js?v=20261124b"></script>
 </body>
