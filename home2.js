@@ -262,6 +262,26 @@
     }
   })();
 
+
+  /* Email links copy the address instead of opening a mail app; a short note confirms it. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard) return;
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    e.preventDefault();
+    navigator.clipboard.writeText(addr).then(function () {
+      var n = document.getElementById('rmcopy');
+      if (!n) {
+        n = document.createElement('div'); n.id = 'rmcopy'; n.setAttribute('role', 'status');
+        n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1001;background:#16201A;color:#FBFAF7;font:500 15px/1.3 "Instrument Sans",system-ui,sans-serif;padding:12px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:opacity .3s';
+        document.body.appendChild(n);
+      }
+      n.textContent = 'Email copied: ' + addr; n.style.opacity = '1';
+      clearTimeout(n._t); n._t = setTimeout(function () { n.style.opacity = '0'; }, 2200);
+      if (window.clarity) clarity('event', 'email_copied');
+    }).catch(function () { location.href = a.href; });
+  });
+
   // footer: sections open on desktop, folded on phones
   if (window.innerWidth > 820) document.querySelectorAll('details.footer-col').forEach(function (d) { d.open = true; });
 })();
