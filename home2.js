@@ -1,0 +1,179 @@
+/* Homepage (Dec 2026 redesign): order form, free spreads form.
+   Uses /order.js (REMEET_ORDER) only for post(), newId() and analytics helpers.
+   Homepage prices and Stripe links live HERE, so the other pages that use order.js
+   (first_page, proof, SEO pages) keep their own prices (+$25 photo pick) untouched. */
+(function () {
+  var O = window.REMEET_ORDER;
+  var form = document.getElementById('bookForm');
+  var payBtn = document.getElementById('payBtn');
+  if (!form || !payBtn || !O) return;
+
+  var HOME = {
+    prices: { small: 29, pdf: 79, huge: 119, picks: 29, fx: 10 },
+    names: { small: 'Small book', pdf: 'Big book', huge: 'Huge album' },
+    /* One Stripe Payment Link per combination: format [+picks] [+fx].
+       Every link: after payment redirect to https://remeet.cc/first_page/paid/
+       All 12 combinations have a link, so every order goes straight to Stripe.
+       The empty-link fallback below is kept only as a safety net: if a link is
+       ever removed, the order is still saved to the sheet and the client sees
+       "I'll email you a payment link within the hour". */
+    links: {
+      small: 'https://buy.stripe.com/28E5kDcnseUZc9h5Nd8k80Y',          // $29
+      pdf: 'https://buy.stripe.com/00waEX9bgdQV8X50sT8k80Z',            // $79
+      huge: 'https://buy.stripe.com/cNifZhevAeUZ0qz2B18k81l',             // $119
+      small_picks: 'https://buy.stripe.com/eVq9AT87cbIN2yH1wX8k81m',      // $58  (the old $54 link is for +$25, do not reuse)
+      pdf_picks: 'https://buy.stripe.com/28EcN5afk7sx4GPb7x8k81n',        // $108 (the old $104 link is for +$25, do not reuse)
+      huge_picks: 'https://buy.stripe.com/4gM8wPfzEaEJehp3F58k81o',       // $148
+      small_fx: 'https://buy.stripe.com/9B67sL4V0dQV5KTb7x8k81p',         // $39
+      pdf_fx: 'https://buy.stripe.com/14A28r9bgeUZgpx1wX8k81q',           // $89
+      huge_fx: 'https://buy.stripe.com/4gMcN5bjo0053CL6Rh8k81r',          // $129
+      small_picks_fx: 'https://buy.stripe.com/eVqeVdevA28d0qz5Nd8k81s',   // $68
+      pdf_picks_fx: 'https://buy.stripe.com/fZu5kD4V03ch4GP8Zp8k81t',     // $118
+      huge_picks_fx: 'https://buy.stripe.com/3cI6oH87c1494GPcbB8k81u'     // $158
+    }
+  };
+
+  // UTM for the whole visit, same keys as /first_page (sessionStorage remeet_utm_*), sent with every order and lead
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  var q = new URLSearchParams(location.search);
+  UTM.forEach(function (k) { if (q.get(k)) ss('remeet_' + k, q.get(k)); });
+  function withUtm(o) { UTM.forEach(function (k) { o[k] = ss('remeet_' + k) || ''; }); return o; }
+
+  var picks = document.getElementById('o2picks');
+  var fx = document.getElementById('o2fx');
+  var fmt = function () { var r = form.querySelector('input[name="format"]:checked'); return r ? r.value : 'small'; };
+  var key = function () { return fmt() + (picks && picks.checked ? '_picks' : '') + (fx && fx.checked ? '_fx' : ''); };
+  var total = function () {
+    return HOME.prices[fmt()] + (picks && picks.checked ? HOME.prices.picks : 0) + (fx && fx.checked ? HOME.prices.fx : 0);
+  };
+  function update() {
+    form.querySelectorAll('.o2-opt').forEach(function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
+    payBtn.innerHTML = 'Pay $' + total() + ' &rarr;';
+  }
+
+  // remember the form, so after coming back from Stripe everything is still filled in
+  function save() {
+    try { localStorage.setItem('remeet_form', JSON.stringify({ email: form.email.value, format: fmt(), picks: !!(picks && picks.checked), fx: !!(fx && fx.checked) })); } catch (e) {}
+  }
+  try {
+    var s = JSON.parse(localStorage.getItem('remeet_form') || 'null');
+    if (s) {
+      if (s.email) form.email.value = s.email;
+      var r = form.querySelector('input[name="format"][value="' + s.format + '"]'); if (r) r.checked = true;
+      if (picks && s.picks) picks.checked = true;
+      if (fx && s.fx) fx.checked = true;
+    }
+  } catch (e) {}
+
+  // links from occasion pages: /#start?type=travel opens the form; the occasion goes with the order
+  var TYPE = '';
+  var m = location.hash.match(/^#start\?type=([\w-]+)/);
+  if (m) {
+    TYPE = m[1].replace(/-/g, ' ');
+    var go = function () { var p = document.getElementById('pricing'); if (p) p.scrollIntoView(); };
+    go(); setTimeout(go, 400);
+  }
+
+  form.addEventListener('change', function () { update(); save(); });
+  form.addEventListener('input', save);
+
+  function err(input, text) {
+    var e = form.querySelector('.o2-err'); if (e) e.remove();
+    if (!text) return;
+    e = document.createElement('p'); e.className = 'o2-err'; e.textContent = text;
+    input.insertAdjacentElement('afterend', e); input.focus();
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = form.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err(form.email, 'Please add your email, I send your book there.'); return; }
+    err(form.email, '');
+    if (form.website && form.website.value) return;
+    save();
+    var k = key(), t = total(), f = fmt(), id = O.newId();
+    var pk = !!(picks && picks.checked), fk = !!(fx && fx.checked);
+    var link = HOME.links[k] || '';
+    try {
+      localStorage.setItem('remeet_order_total', String(t));
+      localStorage.setItem('remeet_order', JSON.stringify({ id: id, email: email, format: f, picks: pk, fx: fk, copies: 1, style: '', total: t }));
+    } catch (e) {}
+    if (window.fbq) fbq('track', 'InitiateCheckout', { value: t, currency: 'USD', content_name: k });
+    if (window.clarity) { clarity('set', 'lead', id); clarity('event', 'checkout_started'); }
+    if (window.ga4) window.ga4('begin_checkout', { currency: 'USD', value: t, items: [{ item_id: k, item_name: HOME.names[f] + (pk ? ' + photo pick' : '') + (fk ? ' + bigger photo fixes' : ''), price: t, quantity: 1 }] });
+    O.post(withUtm({ action: 'order', id: id, email: email, format: f + (pk ? '+I-pick-photos' : '') + (fk ? '+photo-fixes' : ''), picks: pk ? 1 : 0, fx: fk ? 1 : 0, total: t, style: '', who: TYPE, custom: '', page: location.href, link: link ? 'stripe' : 'manual' })).catch(function () {});
+    payBtn.disabled = true;
+    if (!link) {
+      payBtn.hidden = true;
+      var fb = document.getElementById('payFallback'); if (fb) fb.hidden = false;
+      return;
+    }
+    payBtn.textContent = 'Redirecting...';
+    location.href = link + '?client_reference_id=' + encodeURIComponent(id) + '&prefilled_email=' + encodeURIComponent(email);
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { payBtn.disabled = false; update(); } });
+  update();
+
+  /* Free spreads: email + album link. Same sheet action as the old homepage (free_spread). */
+  var ff = document.getElementById('freeForm');
+  if (ff) {
+    if (!ff.email.value && form.email.value) ff.email.value = form.email.value;
+    ff.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = ff.querySelector('button[type="submit"]'), done = ff.querySelector('.o2-free-done');
+      var email = ff.email.value.trim(), album = ff.album.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { ff.email.focus(); return; }
+      if (!album) { ff.album.focus(); return; }
+      if (ff.website && ff.website.value) return;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      var ok = function () {
+        btn.hidden = true; done.hidden = false;
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread' });
+        if (window.clarity) clarity('event', 'free_spread');
+        if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread' });
+      };
+      O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: album, who: TYPE, page: location.href })).then(ok).catch(function () {
+        btn.disabled = false; btn.textContent = 'Send me my free spreads';
+        done.hidden = false; done.innerHTML = 'Something didn\'t go through. Email me the link at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
+      });
+    });
+  }
+
+  /* Book cards: preselect the occasion and send the same event as the live site. */
+  document.querySelectorAll('a.bkc[data-book]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      TYPE = a.getAttribute('data-book');
+      if (window.clarity) clarity('event', 'order_clicked');
+      if (window.ga4) window.ga4('order_clicked', { link_text: 'book card' });
+    });
+  });
+
+  /* "Try it yourself on 6 photos": pick photos right here and continue on /proof, like the old homepage upload. */
+  var tryLink = document.getElementById('tryLink'), upInput = document.getElementById('upFiles');
+  if (tryLink && upInput) {
+    tryLink.addEventListener('click', function (e) { e.preventDefault(); upInput.click(); });
+    upInput.addEventListener('change', function () {
+      var files = Array.prototype.filter.call(upInput.files || [], function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); }).slice(0, 10);
+      if (!files.length) return;
+      if (window.fbq) fbq('trackCustom', 'UploadStarted', { content_name: 'home' });
+      if (window.ga4) window.ga4('upload_started', { content_name: 'home' });
+      var note = document.getElementById('upNote'); if (note) note.textContent = 'Opening your preview…';
+      var go = function () { location.href = '/proof/?from=home#s2'; };
+      try {
+        var req = indexedDB.open('remeet', 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('handoff'); };
+        req.onsuccess = function () {
+          var tx = req.result.transaction('handoff', 'readwrite');
+          tx.objectStore('handoff').put(files.map(function (f) { return { name: f.name, type: f.type, blob: f }; }), 'files');
+          tx.oncomplete = function () { setTimeout(go, 700); };
+          tx.onerror = go;
+        };
+        req.onerror = go;
+      } catch (err) { go(); }
+    });
+  }
+
+  // footer: sections open on desktop, folded on phones
+  if (window.innerWidth > 820) document.querySelectorAll('details.footer-col').forEach(function (d) { d.open = true; });
+})();
