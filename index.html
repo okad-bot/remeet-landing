@@ -567,6 +567,13 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
 .htrack .ht:nth-child(even){margin-top:36px!important}
 .remeet-flower{width:24px;height:24px}
 }
+/* guarantees icons, all widths */
+.gstrip span:nth-child(1)::before{content:'💸 '}
+.gstrip span:nth-child(2)::before{content:'👀 '}
+.gstrip span:nth-child(3)::before{content:'💌 '}
+.gstrip span:nth-child(4)::before{content:'📦 '}
+/* desktop: everything at 90%, more air */
+@media(min-width:1100px){html{zoom:.9}}
 /* free spread link under hero CTA */
 .hfree{margin:12px 0 0;font-size:15px}
 .hfree a{text-decoration:underline;text-underline-offset:3px}
@@ -588,10 +595,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
 .hwrap .hqc p{color:#FBFAF7!important;font-size:19px!important}
 .hwrap .hqc span{color:#C9D2C6!important}
 .gstrip{display:grid!important;white-space:normal!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 18px!important;font-size:13.5px!important;line-height:1.3;padding:18px 0 20px!important;background:#34423A!important;box-shadow:0 0 0 100vmax #34423A!important;color:#D9DED6!important;border-top:1px solid rgba(251,250,247,.18)}
-.gstrip span:nth-child(1)::before{content:'💸 '}
-.gstrip span:nth-child(2)::before{content:'👀 '}
-.gstrip span:nth-child(3)::before{content:'💌 '}
-.gstrip span:nth-child(4)::before{content:'📦 '}
+
 }
 /* very narrow phones */
 @media(max-width:380px){
@@ -655,7 +659,6 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
           <a href="#pricing" style="background:#16201A; color:#FBFAF7; text-decoration:none; font-weight:600; font-size:17px; padding:17px 28px">Order your book, from $29</a>
           <a href="https://www.trustpilot.com/review/remeet.cc" target="_blank" rel="noopener" class="tpb"><i>★★★★★</i><b>Trustpilot</b></a>
         </div>
-        <p class="hfree"><a href="#try">or get a free spread first</a></p>
         <div class="hstats hs-d"><div><b>$29</b><span>PDF book</span></div><div><b>+$69</b><span>to print it</span></div><div><b>48 hours</b><span>first draft</span></div></div>
       </div>
       <div class="htiles h22 hgal" style="grid-column:7 / span 6">
@@ -706,8 +709,20 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
       <p style="margin:48px 0 14px; font-family:'Instrument Serif', serif; font-size:26px">3. The small fixes you only notice when they're missing. <span style="color:#AEB8AF">Always with your ok.</span></p>
       <div class="g4x msw" style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px 24px">
         <div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-2301671f.webp" alt="Before: a faded old print" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-41ec4b45.webp" alt="After: restored colour and detail" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
+          <p style="margin:10px 0 0; font-size:15px"><b>Old print</b> <span style="color:#AEB8AF">→ restored</span></p>
+        </div>
+        <div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-c8ff9ed6.webp" alt="Before: strangers on the riverbank behind" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-6663e4a5.webp" alt="After: just the two of them" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
+          <p style="margin:10px 0 0; font-size:15px"><b>Strangers behind</b> <span style="color:#AEB8AF">→ gone</span></p>
+        </div>
+        <div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-c49459aa.webp" alt="Before: ten party photos crammed on one page" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-f1d155a3.webp" alt="After: one photo in a scalloped frame on a striped page" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
           <p style="margin:10px 0 0; font-size:15px"><b>Crammed page</b> <span style="color:#AEB8AF">→ one story</span></p>
+        </div>
+        <div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-8f1e7057.webp" alt="Before: a dark, grainy night photo" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-bfd4a624.webp" alt="After: clean, sharp and bright" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
+          <p style="margin:10px 0 0; font-size:15px"><b>Dark &amp; grainy</b> <span style="color:#AEB8AF">→ clean and sharp</span></p>
         </div>
         <div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-e212be39.webp" alt="Before: tilted horizon" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-7a99bc93.webp" alt="After: level horizon" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
@@ -717,20 +732,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-68e8b788.webp" alt="Before: the walls lean" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-9d92d1bd.webp" alt="After: straight walls" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
           <p style="margin:10px 0 0; font-size:15px"><b>Leaning walls</b> <span style="color:#AEB8AF">→ straight</span></p>
         </div>
-        <div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-c8ff9ed6.webp" alt="Before: strangers on the riverbank behind" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-6663e4a5.webp" alt="After: just the two of them" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
-          <p style="margin:10px 0 0; font-size:15px"><b>Strangers behind</b> <span style="color:#AEB8AF">→ gone</span></p>
-        </div>
-        <div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-8f1e7057.webp" alt="Before: a dark, grainy night photo" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-bfd4a624.webp" alt="After: clean, sharp and bright" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
-          <p style="margin:10px 0 0; font-size:15px"><b>Dark &amp; grainy</b> <span style="color:#AEB8AF">→ clean and sharp</span></p>
-        </div>
-        <div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px"><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-2301671f.webp" alt="Before: a faded old print" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>Before</i></div><div class="ba"><img loading="lazy" decoding="async" src="/assets/home2/i-41ec4b45.webp" alt="After: restored colour and detail" style="width:100%; aspect-ratio:1; object-fit:cover; display:block"><i>After</i></div></div>
-          <p style="margin:10px 0 0; font-size:15px"><b>Old print</b> <span style="color:#AEB8AF">→ restored</span></p>
-        </div>
-      </div><p class="swh">Swipe for more →</p>
-      <p style="margin:18px 0 0; font-size:15px; color:#AEB8AF">Light, colour, horizon and crop fixes on every photo are included. Bigger fixes, like removing people or restoring old prints, on up to 10 photos: +$10.</p>
+      </div>
     </div>
   </section>
 
@@ -748,7 +750,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
           <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Big</b>, up to 100 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$79</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$119 <span class="ptot" style="font-size:13px; color:#5A645D">= $198 total</span></div>
           <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Huge album</b>, up to 150 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$119</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$139 <span class="ptot" style="font-size:13px; color:#5A645D">= $258 total</span></div>
         </div>
-        <p style="margin:16px 0 0; font-size:15px; color:#3A443D">Photo pick, you send up to 3,000 photos and I choose the best: +$29. Bigger photo fixes on up to 10 photos: +$10. 2 rounds of edits included. Over 150 pages? <a href="mailto:olga@okad.agency">I'll send a quote.</a> Print is added after you approve the book: a hardcover, shipping to the US and Canada included. Europe shipping&nbsp;+$15, express&nbsp;shipping&nbsp;+$25.</p>
+        <p style="margin:16px 0 0; font-size:15px; color:#3A443D">2 rounds of edits included. Print is added after you approve the book. Want something custom? <a href="mailto:olga@okad.agency">Write me and I'll send a quote.</a></p>
           <div class="cpy" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px">
             <div style="border:1px solid #D8D3C8; padding:14px 16px"><b style="font-size:15px">More copies of the same book</b><p style="margin:4px 0 0; font-size:14px; color:#5A645D">For grandparents and family: +$69 each.</p></div>
             <div style="border:1px solid #D8D3C8; padding:14px 16px"><b style="font-size:15px">A few different books</b><p style="margin:4px 0 0; font-size:14px; color:#5A645D">Each book is priced on its own. 3 or more: 15% off printing.</p></div>
@@ -816,7 +818,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
       <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-top:40px">
                 <a href="#pricing" style="background:#16201A; color:#FBFAF7; padding:14px 22px; font-weight:600; font-size:15px; text-decoration:none">Order your book →</a>
       </div>
-      <p style="margin:28px 0 0; padding-top:16px; border-top:1px solid #D8D3C8; font-size:15px; color:#5A645D"><b style="color:#16201A">For teams, schools and nonprofits.</b> A season, a school year, a team trip. <a href="mailto:olga@okad.agency?subject=Quote%20for%20a%20group%20book">Ask for a quote</a></p>
+      
     </section>
 
     <!-- INBOX -->
@@ -868,7 +870,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
     <!-- NOT SURE -->
     <section id="try" class="g12" style="border-top:2px solid #16201A; padding:56px 0 72px; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:24px">
       <div style="grid-column:span 5">
-        <h2 class="h2" style="margin:0; font-size:44px; font-weight:600; letter-spacing:-.02em">Not sure yet? <i style="font-family:'Instrument Serif',serif; font-weight:400">Get a free spread first.</i></h2>
+        <h2 class="h2" style="margin:0; font-size:44px; font-weight:600; letter-spacing:-.02em">Not sure yet?<br><i style="font-family:'Instrument Serif',serif; font-weight:400">Get a free spread first.</i></h2>
         <p style="margin:16px 0 0; font-size:17px; line-height:1.55; color:#3A443D">Leave your email. I'll write to you, you send me a few photos, and I'll design a spread from them. Free, within 48 hours.</p>
         <div class="tryimg" style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:28px">
           <img loading="lazy" decoding="async" src="/assets/home2/i-ca6b2a54.webp" alt="Free sample spread, baby book" style="width:100%; display:block">
@@ -1017,7 +1019,7 @@ section[style*="padding:56px 0"],section[style*="padding:80px 0"]{padding-top:36
 </div>
 
 <script src="/order.js?v=20261202"></script>
-<script src="/home2.js?v=20261216f"></script>
+<script src="/home2.js?v=20261216g"></script>
 <script src="/tw.js?v=20261202"></script>
 <script src="/flips.js?v=20261124b"></script>
 </body>
