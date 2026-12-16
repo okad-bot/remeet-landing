@@ -662,15 +662,16 @@ html{scroll-padding-top:84px}
 
 /* One rhythm in the phone hero: 24px between the order button, the photo
    strip, the review line and the numbers, between the two photos, and on
-   both sides of the rule above the numbers. The old values were 34 / 12 /
+   both sides of the rule above the numbers (the gap between the two photos
+   stays 12px: at 24 it read as a hole). The old values were 34 / 12 /
    18 / 38 / 12, mostly because the hero grid's row-gap was adding itself
    to margins that had been tuned without it. Row-gap goes to 0 here so
    every gap is the margin you read. */
 @media(max-width:820px){
   .hero{row-gap:0!important}
   .htiles{margin-top:24px!important}
-  .htrack{gap:24px!important;padding-bottom:0!important}
-  .htrack .ht{flex:0 0 calc((100% - 24px) / 2)!important}
+  .htrack{gap:12px!important;padding-bottom:0!important}
+  .htrack .ht{flex:0 0 calc((100% - 12px) / 2)!important}
   .hwrap .hqc{margin:24px 0 0!important}
   .hs-m{margin:24px auto 0!important}
   .hstats>div{padding:24px 6px 0!important}
