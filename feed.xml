@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 06:40:55 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 06:58:53 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Photo Book Printing Online: Step-by-Step Guide (2026)</title>
+    <link>https://remeet.cc/blog/photo-book-printing-online/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/photo-book-printing-online/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Learn how to prepare photos, submit them, review the draft and approve your photo book printing online order, step by step.</description>
+  </item>
   <item>
     <title>How to Organize Photos: A Step-by-Step Workflow</title>
     <link>https://remeet.cc/blog/organize-photos/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-wife/</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     <description>A photo book your wife will love. Themes for Christmas and anniversaries, how to secretly collect photos from a shared iCloud, and caption ideas.</description>
-  </item>
-  <item>
-    <title>Photo book gift for your sister: ideas from childhood to now</title>
-    <link>https://remeet.cc/blog/photo-book-gift-for-sister/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/photo-book-gift-for-sister/</guid>
-    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <description>A photo book for your sister, from childhood scans to recent photos. Theme ideas, inside jokes as captions, and how to make it a gift from the whole family.</description>
   </item>
 </channel>
 </rss>
