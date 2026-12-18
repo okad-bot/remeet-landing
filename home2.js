@@ -175,15 +175,15 @@
   }
 
 
-  /* Free-spread popup. Desktop: when the mouse leaves the top of the window (going to close the tab).
-     Phones: no popup.
+  /* Free-spread popup. Desktop: a dialog when the mouse leaves the top of the window (going to
+     close the tab). Phones have no exit intent, so there it is a bottom sheet, shown once the page
+     is 60% read and at least 8 seconds in.
      Never for anyone who clicked Order, touched the order form or already left an email. At most once a week. */
   (function () {
     var LS = window.localStorage, WEEK = 7 * 864e5, shown = false, busy = false, t0 = Date.now();
     function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
     function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
     if (get('remeet_lead')) return;
-    if (!(window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 820)) return;
     var last = +get('remeet_pop_seen') || 0;
     if (Date.now() - last < WEEK) return;
     function stop() { busy = true; }
@@ -240,25 +240,57 @@
         b.disabled = true; b.textContent = 'Sending...';
         var ok = function () {
           set('remeet_lead', '1');
+          box.setAttribute('data-done', '1');
           box.querySelector('small').remove(); pf.outerHTML = "<p><b>Got it, thank you.</b> I'll write to you soon to ask for a few photos.</p>";
           if (window.fbq) fbq('track', 'Lead', { content_name: 'free_spread_popup' });
           if (window.clarity) clarity('event', 'free_spread');
-          if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread_popup' });
+          if (window.ga4) window.ga4('generate_lead', { currency: 'USD', value: 0, lead_source: 'free_spread_popup', device: kind });
           setTimeout(function () { close(bg, box); }, 3500);
         };
         O.post(withUtm({ action: 'free_spread', id: O.newId(), email: email, album: '', who: TYPE,
-          page: location.href, source: 'popup', notes: 'from the exit popup' })).then(ok).catch(function () {
+          page: location.href, source: 'popup',
+          notes: kind === 'm' ? 'from the phone popup' : 'from the exit popup' })).then(ok).catch(function () {
           b.disabled = false; b.textContent = 'Get my free spread';
           box.querySelector('small').innerHTML = 'Something didn\'t go through. Email me at <a href="mailto:olga@okad.agency">olga@okad.agency</a>.';
         });
       });
       if (kind === 'd') setTimeout(function () { pf.email.focus(); }, 50);
+      return { el: box, close: function () { close(bg, box); } };
+    }
+    /* True while either form is on screen. The sheet must never sit on top of a form:
+       if one is in view it waits, and if one scrolls into view while the sheet is open
+       the sheet gets out of the way. */
+    function formInView() {
+      var ids = ['bookForm', 'freeForm'], vh = window.innerHeight || 0;
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (!el || !el.getBoundingClientRect) continue;
+        var r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) return true;
+      }
+      return false;
     }
     if (desk) {
       document.addEventListener('mouseout', function (e) {
         if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 5000) return;
         show('d');
       });
+    } else {
+      var sheet = null;
+      var onScroll = function () {
+        if (sheet) {
+          if (!sheet.el.getAttribute('data-done') && formInView()) { sheet.close(); sheet = null; }
+          return;
+        }
+        if (shown || busy || Date.now() - t0 < 8000) return;
+        var doc = document.documentElement;
+        var max = (doc.scrollHeight || 0) - (window.innerHeight || 0);
+        if (max <= 0) return;
+        if ((window.scrollY || window.pageYOffset || doc.scrollTop || 0) / max < 0.6) return;
+        if (formInView()) return;
+        sheet = show('m');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
   })();
 
