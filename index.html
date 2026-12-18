@@ -91,7 +91,7 @@
   "offers": [
     {
       "@type": "Offer",
-      "name": "Small photo book (PDF), up to 30 pages",
+      "name": "Small photo book (PDF), up to 50 pages",
       "price": "29",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -108,7 +108,7 @@
     },
     {
       "@type": "Offer",
-      "name": "Big photo book (PDF), up to 100 pages",
+      "name": "Big photo book (PDF), up to 120 pages",
       "price": "79",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -125,7 +125,7 @@
     },
     {
       "@type": "Offer",
-      "name": "Huge photo album (PDF), up to 150 pages",
+      "name": "Huge photo album (PDF), up to 300 pages",
       "price": "119",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -819,9 +819,9 @@ html{scroll-padding-top:84px}
       <form id="bookForm" novalidate style="grid-column:8 / span 5; grid-row:1 / span 3; border:2px solid #16201A; padding:28px; display:flex; flex-direction:column; gap:12px; background:#FFFFFF">
         <p style="margin:0; font-weight:600; font-size:20px">Choose your book</p>
         <p style="margin:-6px 0 4px; font-size:14px; color:#5A645D">You get a designed PDF. Printing is optional,&nbsp;later.</p>
-        <label class="o2-opt sel" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="small" checked> <b>Small book</b><br><span style="color:#5A645D; font-size:14px">Up to 30 pages (≤60 photos)</span></span><span>$29</span></label>
-        <label class="o2-opt" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="pdf"> <b>Big book</b><br><span style="color:#5A645D; font-size:14px">Up to 100 pages (≤200 photos)</span></span><span>$79</span></label>
-        <label class="o2-opt" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="huge"> <b>Huge album</b><br><span style="color:#5A645D; font-size:14px">Up to 150 pages (300+ photos)</span></span><span>$119</span></label>
+        <label class="o2-opt sel" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="small" checked> <b>Small book</b><br><span style="color:#5A645D; font-size:14px">Up to 50 pages (≤100 photos)</span></span><span>$29</span></label>
+        <label class="o2-opt" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="pdf"> <b>Big book</b><br><span style="color:#5A645D; font-size:14px">Up to 120 pages (≤240 photos)</span></span><span>$79</span></label>
+        <label class="o2-opt" style="display:flex; justify-content:space-between; gap:12px; padding:14px; font-size:15px; line-height:1.4"><span><input type="radio" name="format" value="huge"> <b>Huge album</b><br><span style="color:#5A645D; font-size:14px">Up to 300 pages (600+ photos)</span></span><span>$119</span></label>
         <p style="margin:6px 0 0; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#5A645D">Add if you need</p>
         <label style="display:grid; grid-template-columns:1fr auto; gap:4px 12px; border:1px dashed #B9B3A6; padding:12px 14px; font-size:14px; line-height:1.4"><span><input type="checkbox" name="picks" id="o2picks"> <b>Photo pick</b></span><span style="white-space:nowrap">+$29</span><span style="grid-column:1 / -1; color:#5A645D">Send up to 3,000 photos instead of 300. I pick the best for the&nbsp;book.</span></label>
         <label style="display:grid; grid-template-columns:1fr auto; gap:4px 12px; border:1px dashed #B9B3A6; padding:12px 14px; font-size:14px; line-height:1.4"><span><input type="checkbox" name="fx" id="o2fx"> <b>Bigger photo fixes</b></span><span style="white-space:nowrap">+$10</span><span style="grid-column:1 / -1; color:#5A645D">Remove people, restore old prints. Up&nbsp;to&nbsp;10&nbsp;photos.</span></label>
@@ -841,9 +841,9 @@ html{scroll-padding-top:84px}
         <h3 style="margin:0; font-size:24px; font-weight:600; letter-spacing:-.01em">Printed books, 8×8 in</h3>
         <div class="row3" style="display:grid; grid-template-columns:1.6fr 1fr 1fr; margin-top:20px; font-size:17px">
           <div style="padding:10px 0; border-bottom:1px solid #16201A; font-size:13px; color:#5A645D">Book</div><div style="padding:10px 0; border-bottom:1px solid #16201A; font-size:13px; color:#5A645D">Hardcover, shipped</div><div style="padding:10px 0; border-bottom:1px solid #16201A; font-size:13px; color:#5A645D">With design</div>
-          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Small</b>, up to 30 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$69</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$98 total</div>
-          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Big</b>, up to 100 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$119</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$198 total</div>
-          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Huge album</b>, up to 150 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$139</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$258 total</div>
+          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Small</b>, up to 50 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$69</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$98 total</div>
+          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Big</b>, up to 120 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$119</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$198 total</div>
+          <div style="padding:16px 0; border-bottom:1px solid #D8D3C8"><b>Huge album</b>, up to 300 pages</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">+$139</div><div style="padding:16px 0; border-bottom:1px solid #D8D3C8">$258 total</div>
         </div>
         <p style="margin:16px 0 0; font-size:15px; color:#3A443D">Printing is optional. You add it after you approve the PDF. 2 rounds of edits included. Want something custom or premium paper? <a href="mailto:olga@okad.agency">Write me and I'll send a quote.</a></p>
         <div class="cpy" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px">
