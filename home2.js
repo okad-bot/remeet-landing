@@ -176,16 +176,17 @@
 
 
   /* Free-spread popup. Desktop: a dialog when the mouse leaves the top of the window (going to
-     close the tab). Phones have no exit intent, so there it is a bottom sheet, shown once the page
-     is 60% read and at least 8 seconds in.
-     Never for anyone who clicked Order, touched the order form or already left an email. At most once a week. */
+     close the tab), after 3 seconds. Phones have no exit intent, so there it is a bottom sheet,
+     shown once the page is 45% read and at least 5 seconds in.
+     Never for anyone who clicked Order, started typing in either form, or already left an email.
+     At most once every three days. */
   (function () {
-    var LS = window.localStorage, WEEK = 7 * 864e5, shown = false, busy = false, t0 = Date.now();
+    var LS = window.localStorage, GAP = 3 * 864e5, shown = false, busy = false, t0 = Date.now();
     function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
     function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
     if (get('remeet_lead')) return;
     var last = +get('remeet_pop_seen') || 0;
-    if (Date.now() - last < WEEK) return;
+    if (Date.now() - last < GAP) return;
     function stop() { busy = true; }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a,button');
@@ -193,9 +194,8 @@
       var h = a.getAttribute('href') || '';
       if (/#(pricing|bookForm|start)/.test(h) || a.classList.contains('bkc') || a.classList.contains('navcta') || a.id === 'payBtn') stop();
     }, true);
-    form.addEventListener('focusin', stop);
     form.addEventListener('input', stop);
-    var ffb = document.getElementById('freeForm'); if (ffb) { ffb.addEventListener('focusin', stop); ffb.addEventListener('submit', stop); }
+    var ffb = document.getElementById('freeForm'); if (ffb) { ffb.addEventListener('input', stop); ffb.addEventListener('submit', stop); }
 
     var desk = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 820;
     var css = '.rmpop{position:fixed;z-index:1000;background:#FBFAF7;color:#16201A;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:"Instrument Sans",system-ui,sans-serif}.rmpop *{font-family:inherit}.rmpop h3 i{font-family:"Instrument Serif",Georgia,serif!important}' +
@@ -259,7 +259,8 @@
     }
     /* True while either form is on screen. The sheet must never sit on top of a form:
        if one is in view it waits, and if one scrolls into view while the sheet is open
-       the sheet gets out of the way. */
+       the sheet gets out of the way. This is what lets the cursor-in-a-field rule be lenient:
+       on a phone the sheet is never on the form in the first place. */
     function formInView() {
       var ids = ['bookForm', 'freeForm'], vh = window.innerHeight || 0;
       for (var i = 0; i < ids.length; i++) {
@@ -272,7 +273,7 @@
     }
     if (desk) {
       document.addEventListener('mouseout', function (e) {
-        if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 5000) return;
+        if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 3000) return;
         show('d');
       });
     } else {
@@ -282,11 +283,11 @@
           if (!sheet.el.getAttribute('data-done') && formInView()) { sheet.close(); sheet = null; }
           return;
         }
-        if (shown || busy || Date.now() - t0 < 8000) return;
+        if (shown || busy || Date.now() - t0 < 5000) return;
         var doc = document.documentElement;
         var max = (doc.scrollHeight || 0) - (window.innerHeight || 0);
         if (max <= 0) return;
-        if ((window.scrollY || window.pageYOffset || doc.scrollTop || 0) / max < 0.6) return;
+        if ((window.scrollY || window.pageYOffset || doc.scrollTop || 0) / max < 0.45) return;
         if (formInView()) return;
         sheet = show('m');
       };
