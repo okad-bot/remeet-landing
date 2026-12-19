@@ -193,3 +193,9 @@ p,li,figcaption{text-wrap:pretty}
 .crosslink-list{margin:0;padding-left:18px}
 .crosslink-list li{margin:4px 0}
 .crosslink-list a{color:var(--olive,#334639);text-decoration:underline}
+
+/* remeet:quick-answer */
+.article .quick-answer{background:#F7F4EE;border-left:3px solid #C9A227;border-radius:4px;padding:20px 22px 4px;margin:28px 0}
+.article .quick-answer h2{margin-top:0;font-size:1.25rem}
+.article .quick-answer table{font-size:.85rem}
+.article .quick-answer th{text-align:left}
