@@ -184,3 +184,12 @@ p,li,figcaption{text-wrap:pretty}
   text-decoration:none;border-bottom:1px solid rgba(51,70,57,.35)
 }
 .spread-example__cta:hover{border-bottom-color:currentColor}
+
+/* Cross-links that keep two pages on the same topic from competing */
+.crosslink-note{margin:28px 0;padding:16px 20px;background:var(--cream);
+  border-left:3px solid var(--sand);border-radius:0 8px 8px 0}
+.crosslink-note p{margin:0 0 6px;font-size:.9rem;color:#6f756f;
+  text-transform:uppercase;letter-spacing:.04em}
+.crosslink-list{margin:0;padding-left:18px}
+.crosslink-list li{margin:4px 0}
+.crosslink-list a{color:var(--olive,#334639);text-decoration:underline}
