@@ -55,6 +55,29 @@ def llms_tiers(name):
     return out
 
 
+def layflat_disagreement():
+    """What do we say a layflat book costs?
+
+    Narrow on purpose. A generic "same product, two prices" scan is mostly
+    noise -- "$69 / $119" is just the small and big hardcover upgrade in one
+    sentence. But the layflat figure itself genuinely disagrees across the
+    site, and no page is obviously right, so it is reported rather than
+    guessed at.
+    """
+    import collections
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import fix_page_limits as F
+    amounts = collections.Counter()
+    pages = collections.defaultdict(set)
+    for p in F.files():
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ',
+                     open(p, encoding='utf-8').read())).replace('&nbsp;', ' ')
+        for m in re.finditer(r'[Ll]ayflat\D{0,40}?\$(\d+)', txt):
+            amounts[m.group(1)] += 1
+            pages[m.group(1)].add(os.path.relpath(p, ROOT))
+    return amounts, pages
+
+
 def main():
     truth = homepage_offers()
     problems = []
@@ -82,19 +105,41 @@ def main():
             else:
                 print(f'  ok       ${price}  up to {pages} pages')
 
-    # every other page on the site, via the page-limit auditor
+    # every other page on the site, via the page-limit auditor. Both shapes:
+    # "up to 30 pages", and the ones that never say "up to" -- `$29 (30 pages)`,
+    # `"Designed PDF - 30 pages"`, `a 100-page hardcover is $198`. The second
+    # shape was missed on the first pass and hid 145 stale claims, including
+    # the Offer schema on /design-service, so it is checked explicitly.
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     import fix_page_limits as F
-    stale = 0
+    stale = stale_bare = 0
     for p in F.files():
         text = open(p, encoding='utf-8').read()
         for m in F.LIMIT_RE.finditer(text):
             if F.resolve(text, m, fallback=False) is not None:
                 stale += 1
-    print(f'\npages quoting a stale limit next to one of our prices: {stale}')
+        for m in F.BARE_RE.finditer(text):
+            lo, hi = max(0, m.start() - 75), min(len(text), m.end() + 75)
+            win = text[lo:hi]
+            for a, b in F.PRICE_RE.findall(win):
+                price = a or b
+                if price in F.TIER and F.TIER[price] in F.STALE[m.group(1)]:
+                    stale_bare += 1
+                    break
+    stale += stale_bare
+    print(f'\npages quoting a stale limit next to one of our prices: {stale}'
+          f' (of which without "up to": {stale_bare})')
     if stale:
         problems.append(f'{stale} stale page-limit claims in HTML '
                         f'(run scripts/fix_page_limits.py apply)')
+
+    amounts, pages = layflat_disagreement()
+    if len(amounts) > 1:
+        print('\nNEEDS A DECISION — the layflat price disagrees across pages:')
+        for amt, n in amounts.most_common(6):
+            sample = sorted(pages[amt])[0]
+            print(f'  ${amt:<5} on {n:>3} pages   e.g. {sample}')
+        print('  Not failing the check: nobody here knows which figure is right.')
 
     print()
     if problems:

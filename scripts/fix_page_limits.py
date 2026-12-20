@@ -128,6 +128,9 @@ RANGE_FIXES = [
     ('Upgrade from 30 to&nbsp;100 pages', 'Upgrade from a small to a&nbsp;big book'),
     ('Upgrade from 30 to 100 pages', 'Upgrade from a small to a big book'),
     ('<p>30 or&nbsp;100&nbsp;pages</p>', '<p>50, 120 or&nbsp;250&nbsp;pages</p>'),
+    # hyphen-split pair: "a 30- or 100-page book"
+    ('30- or&nbsp;100-page', '50- or&nbsp;120-page'),
+    ('30- or 100-page', '50- or 120-page'),
     ('<p>30 or 100 pages</p>', '<p>50, 120 or 250 pages</p>'),
 ]
 
@@ -139,6 +142,39 @@ def fix_ranges(text):
             n += text.count(old)
             text = text.replace(old, new)
     return text, n
+
+
+# Claims that never say "up to": `$29 (30 pages)`, `"Designed PDF - 30 pages"`,
+# `a 100-page hardcover is $198`, `$119 print (100 pages)`. These are only
+# rewritten when one of our own prices sits within the window -- never on a
+# bare number, because "a 30-page book" is often a legitimate example.
+BARE_RE = re.compile(r'(?<![\w-])(30|100)((?:&nbsp;| )pages|-page)(?![\w])')
+
+
+def fix_bare(text):
+    out, last, n = [], 0, 0
+    for m in BARE_RE.finditer(text):
+        stale = m.group(1)
+        lo, hi = max(0, m.start() - 75), min(len(text), m.end() + 75)
+        window = text[lo:hi]
+        cands = []
+        for pm in PRICE_RE.finditer(window):
+            price = pm.group(1) or pm.group(2)
+            if price in TIER:
+                cands.append((abs(lo + pm.start() - m.start()), price))
+        want = None
+        for _, price in sorted(cands):
+            if TIER[price] in STALE[stale]:
+                want = TIER[price]
+                break
+        if want is None:
+            continue
+        out.append(text[last:m.start()])
+        out.append(f'{want}{m.group(2)}')
+        last = m.end()
+        n += 1
+    out.append(text[last:])
+    return ''.join(out), n
 
 
 def scan(path):
@@ -164,6 +200,9 @@ def scan(path):
     result, k = fix_ranges(result)
     if k:
         changes.append((f'{k} range claim(s)', 'retied to the new tiers', path))
+    result, k = fix_bare(result)
+    if k:
+        changes.append((f'{k} claim(s) without "up to"', 'resolved by nearby price', path))
     return result, changes, unresolved
 
 
