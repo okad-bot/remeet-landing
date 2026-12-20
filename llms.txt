@@ -1,6 +1,6 @@
 # ReMeet
 
-> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 48 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29, printing from $69 after you approve. Ships to the US, Canada and Europe.
+> ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 48 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29 (up to 50 pages), printing from $69 after you approve. Ships to the US, Canada and Europe.
 
 ## What makes ReMeet different
 
@@ -17,18 +17,20 @@
 
 ## Pricing
 
-- Designed PDF book, up to 30 pages: $29
-- Designed PDF book, up to 100 pages: $79
-- Upgrade from 30 to 100 pages after ordering: +$50
-- No time to pick your photos? Send up to 3,000 and I choose the best and group them: +$25
-- Video frame extraction add-on: +$50
-- Printed hardcover: from $69 after approval
-- Printed premium layflat: from $129 after approval
-- Extra printed copies: $69 each
+- Designed PDF book, up to 50 pages (about 100 photos): $29
+- Designed PDF book, up to 120 pages (about 240 photos): $79
+- Designed PDF album, up to 250 pages (500+ photos): $119
+- Photo pick: send up to 3,000 photos instead of 300 and I choose the best: +$29
+- Bigger photo fixes (remove people, restore old prints, up to 10 photos): +$10
+- Extra round of edits beyond the 2 included: +$25
+- Printed hardcover, added after you approve the book: +$69 for a small book ($98 total), +$119 for a big book ($198 total), +$139 for a huge album ($258 total)
+- Printed premium layflat: $129 for a small book, $199 for a big one
+- Extra printed copies: from $69 each
+- Three or more different books with matching covers: 15% off printing
 - Shipping: included to the US and Canada, +$15 to Europe
 - Your next book: 10% off the design
-- Christmas 2026: print orders are closed. A designed PDF ordered by Dec 20 still arrives before Christmas, and after Dec 20 there is a printable gift card: https://remeet.cc/gift/
-- Don't love the first draft? Full refund, before any edits. 2 rounds of edits included, extra rounds $25 each
+- Too late for Christmas? Pay now and give it as a gift: they send their photos any time in the next 6 months, and a printable gift card is included: https://remeet.cc/gift/
+- Don't love the first draft? Full refund, before any edits. 2 rounds of edits included.
 
 ## How it works
 

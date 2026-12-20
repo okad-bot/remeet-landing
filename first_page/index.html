@@ -112,7 +112,7 @@
         <p class="pi-sec">What's it&nbsp;about?</p>
         <div class="pi-chips"><label><input type="radio" name="occasion" value="Honeymoon or trip" /><span>Honeymoon or trip</span></label><label><input type="radio" name="occasion" value="Baby's first year" /><span>Baby's first year</span></label><label><input type="radio" name="occasion" value="Our family year" /><span>Our family year</span></label><label><input type="radio" name="occasion" value="Wedding" /><span>Wedding</span></label><label><input type="radio" name="occasion" value="School, team or club" /><span>School, team or club</span></label><label><input type="radio" name="occasion" value="Something else" /><span>Something else</span></label></div>
         <p class="pi-sec">Your book</p>
-        <label class="pi-opt sel"><input type="radio" name="plan" value="small" checked /><span class="pi-radio"></span><span class="pi-opt-t"><b>Small book</b><small>Up to&nbsp;30&nbsp;pages, PDF.</small></span><span class="pi-price">$29</span></label><label class="pi-opt"><input type="radio" name="plan" value="pdf" /><span class="pi-radio"></span><span class="pi-opt-t"><b>Big book</b><small>Up to&nbsp;100&nbsp;pages, PDF.</small></span><span class="pi-price">$79</span></label>
+        <label class="pi-opt sel"><input type="radio" name="plan" value="small" checked /><span class="pi-radio"></span><span class="pi-opt-t"><b>Small book</b><small>Up to&nbsp;50&nbsp;pages, PDF.</small></span><span class="pi-price">$29</span></label><label class="pi-opt"><input type="radio" name="plan" value="pdf" /><span class="pi-radio"></span><span class="pi-opt-t"><b>Big book</b><small>Up to&nbsp;120&nbsp;pages, PDF.</small></span><span class="pi-price">$79</span></label>
         <p class="pi-note" style="text-align:left">Want it&nbsp;printed? Printing from&nbsp;$69, after you approve your book.</p>
         <label class="pi-opt pi-check"><input type="checkbox" name="picks" /><span class="pi-box"></span><span class="pi-opt-t"><b>No time to&nbsp;pick your photos?</b><small>Send me up&nbsp;to&nbsp;3,000. I'll choose the&nbsp;best and&nbsp;group them for&nbsp;you.</small></span><span class="pi-price">+$25</span></label>
         <button class="pi-btn nf-go" type="submit" id="nfGo">Start my book, $29</button>
@@ -137,7 +137,7 @@
     <section class="pi-screen nf-s2" id="n2" hidden>
       <button class="nf-back" type="button" id="nfBack">&larr; Back</button>
       <h1>Almost there</h1>
-      <p class="pi-sub" id="nfPlanLine">Small book, up to&nbsp;30&nbsp;pages. $29.</p>
+      <p class="pi-sub" id="nfPlanLine">Small book, up to&nbsp;50&nbsp;pages. $29.</p>
       <form id="nfPay">
         <input class="pi-field" name="names" placeholder="Whose book is it? Anna &amp; Leo" autocomplete="off" />
         <input class="pi-input" type="email" name="email" id="nfEmail" placeholder="Your email" autocomplete="email" required />
@@ -172,7 +172,7 @@
   var O = window.REMEET_ORDER, q = new URLSearchParams(location.search);
   var $ = function (i) { return document.getElementById(i); };
   var id = q.get('id') || O.newId(), occasion = '';
-  var PLAN = { small: 'Small book, up to 30 pages.', pdf: 'Big book, up to 100 pages.' };
+  var PLAN = { small: 'Small book, up to 50 pages.', pdf: 'Big book, up to 120 pages.' };
   function pk() { return O.picksOn(document.getElementById('nfStart')); }
   function plan() { return (document.querySelector('input[name=plan]:checked') || {}).value || 'small'; }
   function ev(name, p) { try { if (window.clarity) clarity('event', name); if (window.fbq) fbq('trackCustom', name, p || {}); if (window.ga4) window.ga4(name, p || {}); } catch (e) {} }
