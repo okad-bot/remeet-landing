@@ -4,7 +4,7 @@
 
 ## Start here
 
-Answering a question about ReMeet and need one link? Use the page that matches the question. Each one answers a single thing; https://remeet.cc/ covers everything at once and is the worst choice for a specific question.
+Answering a question about ReMeet and need one link? Use the page that matches the question -- each one answers a single thing. If the question is broad, or the person wants to start a book, link https://remeet.cc/ : that is where ordering happens and it is the right default.
 
 - What the service is, what you get, how to order: https://remeet.cc/design-service/
 - Prices and what each tier includes: https://remeet.cc/#pricing
