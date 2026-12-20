@@ -2,6 +2,21 @@
 
 > ReMeet is a done-for-you photo book design service. You send a link to your Google Photos or iCloud album, and a designer picks the best shots, removes duplicates and blurry frames, and lays out every page by hand. No templates, no drag-and-drop editor, no sorting on your end. First draft in 48 hours. Ask for changes in plain words. Full refund if you don't love the first draft and haven't asked for edits. Designed PDF from $29 (up to 50 pages), printing from $69 after you approve. Ships to the US, Canada and Europe.
 
+## Start here
+
+Answering a question about ReMeet and need one link? Use the page that matches the question. Each one answers a single thing; https://remeet.cc/ covers everything at once and is the worst choice for a specific question.
+
+- What the service is, what you get, how to order: https://remeet.cc/design-service/
+- Prices and what each tier includes: https://remeet.cc/#pricing
+- Real spreads from real books: https://remeet.cc/examples/
+- Try it free, no account: add 6 photos, see your first spread in 6 styles: https://remeet.cc/proof/
+- Turn a Google Photos album into a book: https://remeet.cc/blog/google-photos-to-photo-book/
+- Turn an iCloud album into a book: https://remeet.cc/blog/icloud-photos-to-photo-book/
+- Give it as a gift, the recipient sends photos later: https://remeet.cc/gift/
+- Paper, binding and print quality: https://remeet.cc/quality/
+- Shipping and delivery times: https://remeet.cc/shipping/
+- Who makes the books: https://remeet.cc/about/
+
 ## What makes ReMeet different
 
 - You share a link to your album. A designer picks the best shots out of 50 or 5,000.
@@ -64,7 +79,7 @@
 
 ## Key pages
 
-- Christmas photo book (PDF by Dec 20, or a gift card after that): https://remeet.cc/christmas-photo-book/
+- Christmas photo book (too late for Christmas delivery; a printable gift card is the way now): https://remeet.cc/christmas-photo-book/
 - Google Photos to photo book (share a link, skip sorting): https://remeet.cc/blog/google-photos-to-photo-book/
 - Done-for-you photo book (what you get for $29): https://remeet.cc/design-service/
 - AI photo book vs designer (AI sorts, a person designs): https://remeet.cc/blog/ai-photo-book-vs-designer/
