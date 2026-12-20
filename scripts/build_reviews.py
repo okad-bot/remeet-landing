@@ -44,6 +44,7 @@ REVIEWS = [
          kind="Travel books", date="2026-12-12"),
 
     dict(quotes=["I have reviewed the draft and I think it looks great. Very nice job.",
+                 "You got Jean's personality as a minimalist.",
                  "Thank you again for this beautiful work."],
          author="Daniel M.", meta="Chicago", kind="A book in memory", date="2026-12-13"),
 
@@ -93,11 +94,16 @@ def main():
     assert grid, 'не нашёл сетку отзывов'
     h = h[:grid.start(2)] + '\n' + ''.join(card(r) for r in REVIEWS) + h[grid.end(2):]
 
-    old_lede = ('Words from&nbsp;real clients, shared with&nbsp;their permission. '
-                'ReMeet is&nbsp;new, so&nbsp;the&nbsp;list is&nbsp;short for&nbsp;now.')
-    new_lede = ('Quoted word for&nbsp;word from&nbsp;client emails, published with&nbsp;permission.')
-    assert h.count(old_lede) == 1
-    h = h.replace(old_lede, new_lede)
+    # Re-runnable: the lede may already be the new one, and a previous run's
+    # Review block has to go before a fresh one is written, or they stack up.
+    new_lede = 'Quoted word for&nbsp;word from&nbsp;client emails, published with&nbsp;permission.'
+    if new_lede not in h:
+        h = re.sub(r'<p class="lede">.*?</p>',
+                   f'<p class="lede">{new_lede}</p>', h, count=1, flags=re.S)
+    assert new_lede in h, 'не удалось выставить лид'
+
+    h = re.sub(r'<script type="application/ld\+json">\s*\[\s*\{[^\u0000]*?"@type":\s*"Review"'
+               r'[^\u0000]*?</script>\n?', '', h)
 
     block = ('<script type="application/ld+json">\n'
              + json.dumps(schema(), indent=2, ensure_ascii=False) + '\n</script>\n')
