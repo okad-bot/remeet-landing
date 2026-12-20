@@ -62,6 +62,15 @@ BOOST = {
         'How big is an 8x8 or 10x10 photo book?',
         ['blog/8x8-photo-book',
          'blog/best-photo-book-paper-types']),
+    # /design-service/ earns 26 impressions in 60 days, yet the site picks up
+    # plenty of "which photo book service" queries -- they all land on blog
+    # comparisons instead. These three rank for exactly that family (positions
+    # 5.5 to 9.0) and carried no in-content link to the page that sells it.
+    '/design-service/': (
+        'Hire a designer to make the book for you, from $29',
+        ['blog/cheapest-photo-book-service',
+         'blog/easiest-photo-book-service',
+         'blog/designer-vs-automatic-photo-book-apps']),
 }
 
 
@@ -79,13 +88,22 @@ def by_source():
     return out
 
 
+def in_content(page):
+    """The page minus its header, nav and footer -- where a real link counts."""
+    for pat in (r'<header.*?</header>', r'<nav.*?</nav>', r'<footer.*?</footer>'):
+        page = re.sub(pat, '', page, flags=re.S)
+    return page
+
+
 def apply_to(slug, links, dry=False):
     p = path_for(slug)
     if not p:
         return 'missing'
     s = open(p, encoding='utf-8').read()
     s = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\s*', '', s, flags=re.S)
-    links = [(h, a) for h, a in links if f'href="{h}"' not in s]
+    # Skip a link only if the body already has it. Checking the whole file would
+    # skip every target the site footer links to -- /design-service/ among them.
+    links = [(h, a) for h, a in links if f'href="{h}"' not in in_content(s)]
     if not links:
         return 'already linked'
     items = ''.join(f'<li><a href="{h}">{html.escape(a)}</a></li>' for h, a in links)
