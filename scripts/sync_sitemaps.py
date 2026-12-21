@@ -114,8 +114,38 @@ def reindex():
     return True
 
 
+def noindex_pages():
+    """Pages that carry a robots noindex, as site URLs."""
+    out = set()
+    for f in ROOT.rglob('index.html'):
+        if 'noindex' in f.read_text(errors='ignore'):
+            out.add(url_for(str(f.relative_to(ROOT))))
+    return out
+
+
+def audit_noindex():
+    """A noindex URL must not be in a sitemap.
+
+    A sitemap says "crawl this, it matters"; noindex says "do not keep it".
+    Submitting both spends crawl budget on pages we have decided not to rank,
+    and on a domain Google crawls sparingly that budget is the scarce thing.
+    """
+    listed = set()
+    for _, path in children():
+        if path.exists():
+            listed |= set(re.findall(r'<loc>([^<]+)</loc>', path.read_text()))
+    bad = sorted(listed & noindex_pages())
+    if bad:
+        print(f'  [PROBLEM] {len(bad)} noindex URL(s) listed in a sitemap:')
+        for u in bad:
+            print(f'            {u}')
+    else:
+        print('  [OK] no noindex URL is listed in a sitemap')
+    return not bad
+
+
 def check():
-    ok = True
+    ok = audit_noindex()
     for loc, path in children():
         newest = newest_inside(path)
         m = re.search(
