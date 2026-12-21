@@ -66,6 +66,21 @@ BOOST = {
     # plenty of "which photo book service" queries -- they all land on blog
     # comparisons instead. These three rank for exactly that family (positions
     # 5.5 to 9.0) and carried no in-content link to the page that sells it.
+    # 423 impressions in 60 days at position 13.3 and zero clicks, with only
+    # three in-content links pointing at it -- the least-linked page of its
+    # traffic class. These three are the pages that discuss Shutterfly most.
+    '/blog/shutterfly-alternatives/': (
+        'Shutterfly alternatives: 8 competitors compared',
+        ['blog/shutterfly-vs-mixbook',
+         'remeet-vs-shutterfly',
+         'blog/photo-book-comparison-guide-2026']),
+    # 495 impressions, zero clicks, and "best photo book gift for grandparents"
+    # sits at position 7.3 -- page one, no clicks. Eight inbound links.
+    '/best-photo-book-for-grandparents/': (
+        'The best photo book gift for grandparents',
+        ['blog/gifts-for-grandparents-from-grandchildren',
+         'blog/long-distance-grandparents',
+         'blog/grandma-brag-book']),
     '/design-service/': (
         'Hire a designer to make the book for you, from $29',
         ['blog/cheapest-photo-book-service',
