@@ -69,6 +69,46 @@ BOOST = {
     # 423 impressions in 60 days at position 13.3 and zero clicks, with only
     # three in-content links pointing at it -- the least-linked page of its
     # traffic class. These three are the pages that discuss Shutterfly most.
+    # Девять лендингов-сирот: ни одной ссылки из текста других страниц, только
+    # из подвала или ниоткуда. Та же болезнь, что была у карточек товара ниже.
+    # Это не те 39 статей блога, которые связали 19 декабря в #182 -- те
+    # связаны и держатся, среди этих девяти нет ни одной статьи.
+    '/adoption-photo-book/': (
+        'Adoption photo book: telling the story of how the family came together',
+        ['blog/documenting-childhood',
+         'blog/family-traditions-to-start']),
+    '/dog-photo-book/': (
+        "A photo book of your dog, designed for you",
+        ['pet-photo-book',
+         'blog/pet-memorial-ideas']),
+    '/dropbox-photo-book/': (
+        'Turn a Dropbox folder into a printed photo book',
+        ['blog/how-to-organize-phone-photos',
+         'blog/best-way-to-print-phone-photos']),
+    '/facebook-photo-book/': (
+        'Turn years of Facebook photos into one book',
+        ['blog/photo-book-from-instagram',
+         'blog/what-to-do-with-old-photos']),
+    '/google-photos-baby-book/': (
+        'Baby photo book from a Google Photos album: send a link, get a book',
+        ['blog/babys-first-year-photo-book',
+         'blog/google-photos-to-photo-book']),
+    '/google-photos-travel-book/': (
+        'Travel photo book from a Google Photos album',
+        ['blog/vacation-photo-book-ideas',
+         'blog/minimalist-travel-photo-book']),
+    '/home-photo-book/': (
+        'A photo book of the house before you move out',
+        ['blog/what-to-do-with-old-photos',
+         'blog/family-memory-keeping-guide']),
+    '/new-baby-photo-book-ideas/': (
+        'New baby photo book ideas for the first year',
+        ['blog/new-parent-photo-book',
+         'blog/babys-first-year-complete-guide']),
+    '/school-photo-book/': (
+        'Photo book for a school, daycare or club: the whole year in one book',
+        ['blog/school-year-photo-book-teachers',
+         'blog/back-to-school-memory-book']),
     # Четыре карточки товара ссылались только друг на друга: ни с главной, ни из
     # одной статьи на них не вело ничего. Google их и не обошёл -- инспекция
     # через GSC API: "URL is unknown to Google" для layflat-small, layflat-big и
