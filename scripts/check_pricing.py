@@ -157,6 +157,9 @@ def main():
         for m in F.BARE_RE.finditer(text):
             lo, hi = max(0, m.start() - 75), min(len(text), m.end() + 75)
             win = text[lo:hi]
+            # Same call the fixer makes, so the two cannot disagree.
+            if F.layflat_governs(win, lo, m):
+                continue
             for a, b in F.PRICE_RE.findall(win):
                 price = a or b
                 if price in F.TIER and F.TIER[price] in F.STALE[m.group(1)]:

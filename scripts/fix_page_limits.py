@@ -62,11 +62,49 @@ def files():
     return sorted(out)
 
 
+# Layflat is a different product with its own caps: up to 30 pages small, up
+# to 100 big, per the Stripe products that actually take the money. Its page
+# counts must not be rewritten to the PDF tiers just because a PDF price
+# happens to sit in the same sentence.
+LAYFLAT_PRICE_RE = re.compile(r'\$(?:149|249|178|328)\b')
+
+
+def layflat_governs(window, lo, m):
+    """Does a layflat price stand closer to this page count than a PDF tier?
+
+    The price that governs a page count is the one next to it. In "Layflat is
+    $178 for 30 pages, $328 for 100 pages. PDF: $29 for 50 pages" the 100
+    belongs to $328, not to the $29 twenty characters further on. Compared
+    against the figures rather than the word "layflat", which in a sentence
+    like that one sits further away than the PDF price does.
+
+    Shared by fix_bare() and check_pricing.py so the fixer and the checker
+    cannot drift apart -- they did, and the checker reported six stale claims
+    the fixer had nothing left to rewrite.
+    """
+    near_layflat = min(
+        [abs(lo + lm.start() - m.start()) for lm in LAYFLAT_PRICE_RE.finditer(window)]
+        + [abs(lo + lm.start() - m.start())
+           for lm in re.finditer(r'layflat|lay-flat', window, re.I)],
+        default=10 ** 6)
+    near_tier = min((abs(lo + pm.start() - m.start())
+                     for pm in PRICE_RE.finditer(window)
+                     if (pm.group(1) or pm.group(2)) in TIER),
+                    default=10 ** 6)
+    return near_layflat < near_tier
+
+
 def resolve(text, m, fallback=True):
     """Which tier does this `up to N pages` belong to? None if unclear."""
     stale = m.group(3)
     lo, hi = max(0, m.start() - WINDOW), min(len(text), m.end() + WINDOW)
     window = text[lo:hi]
+    # The layflat caps are 30 and 100 and always have been -- this is the
+    # product page and meta description of a different product, not a stale
+    # copy of a PDF tier. The fallback below used to rewrite them to 50/120
+    # every time anybody ran apply.
+    if layflat_governs(window, lo, m):
+        return None
     # Price tokens nearest the match first. A sentence often names both tiers
     # ("$29 for up to 30 pages and $79 for up to 100 pages"), so the closest
     # token can belong to the other one; take the closest that yields a valid
@@ -157,6 +195,9 @@ def fix_bare(text):
         stale = m.group(1)
         lo, hi = max(0, m.start() - 75), min(len(text), m.end() + 75)
         window = text[lo:hi]
+        if layflat_governs(window, lo, m):
+            continue
+
         cands = []
         for pm in PRICE_RE.finditer(window):
             price = pm.group(1) or pm.group(2)
