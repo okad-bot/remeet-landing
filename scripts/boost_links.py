@@ -69,6 +69,27 @@ BOOST = {
     # 423 impressions in 60 days at position 13.3 and zero clicks, with only
     # three in-content links pointing at it -- the least-linked page of its
     # traffic class. These three are the pages that discuss Shutterfly most.
+    # Четыре карточки товара ссылались только друг на друга: ни с главной, ни из
+    # одной статьи на них не вело ничего. Google их и не обошёл -- инспекция
+    # через GSC API: "URL is unknown to Google" для layflat-small, layflat-big и
+    # hardcover-big. Единственный путь внутрь был через карту сайта, а
+    # URL из карты без единой ссылки обходятся последними.
+    '/photo-books/layflat-small/': (
+        'Small layflat photo book, $178 with printing and shipping',
+        ['blog/layflat-photo-book-guide',
+         'blog/photo-book-cost']),
+    '/photo-books/layflat-big/': (
+        'Big layflat photo book, $328 with printing and shipping',
+        ['blog/hardcover-printing-services',
+         'blog/photo-book-printing-online']),
+    '/photo-books/hardcover-small/': (
+        'Small hardcover photo book, $98 with printing and shipping',
+        ['blog/photo-book-size-guide',
+         'blog/how-many-photos-for-photo-book']),
+    '/photo-books/hardcover-big/': (
+        'Big hardcover photo book, $198 with printing and shipping',
+        ['blog/complete-guide-to-making-a-photo-book',
+         'blog/best-photo-book-services-2026']),
     '/blog/shutterfly-alternatives/': (
         'Shutterfly alternatives: 8 competitors compared',
         ['blog/shutterfly-vs-mixbook',
