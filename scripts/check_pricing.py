@@ -55,27 +55,63 @@ def llms_tiers(name):
     return out
 
 
-def layflat_disagreement():
-    """What do we say a layflat book costs?
+COMPETITORS = (
+    'artifact uprising', 'mimeo', 'apple', 'shutterfly', 'mixbook', 'chatbooks',
+    'snapfish', 'blurb', 'google photos', 'printique', 'vistaprint', 'pastbook',
+    'once upon', 'journi', 'motif', 'groovebook', 'popsa', 'cheerz',
+)
 
-    Narrow on purpose. A generic "same product, two prices" scan is mostly
-    noise -- "$69 / $119" is just the small and big hardcover upgrade in one
-    sentence. But the layflat figure itself genuinely disagrees across the
-    site, and no page is obviously right, so it is reported rather than
-    guessed at.
+
+# What we charge for layflat, as a fact rather than a guess: the print add-on
+# and the total it produces on top of a PDF tier. Anything else next to the
+# word "layflat" is somebody else's price or a different product.
+LAYFLAT_ADDON = {'149', '249'}
+LAYFLAT_TOTAL = {'178', '328'}
+
+
+def layflat_report():
+    """Our own layflat figures, and how many pages each is said to cover.
+
+    The earlier version matched any price within 40 characters of the word
+    "layflat" and called the result a disagreement. It was not one -- it mixed
+    competitors' prices ($159 Artifact Uprising, $169.99 Mimeo, $15 Chatbooks
+    or EU shipping) with our print add-on (then +$129 / +$199) and the total
+    that add-on produces (then $158 / $278 -- the PDF tier plus it). Those
+    numbers agree with each other; reporting them as a conflict sent a
+    decision request that had no decision in it.
+
+    What does disagree is the page count each total is quoted for.
     """
     import collections
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     import fix_page_limits as F
-    amounts = collections.Counter()
-    pages = collections.defaultdict(set)
-    for p in F.files():
+    found = collections.Counter()
+    unknown = collections.defaultdict(set)
+    page_claims = collections.defaultdict(collections.Counter)
+    # A price that belongs to layflat sits right next to the word, with no
+    # other price in between.
+    near = re.compile(r'(?:[Ll]ayflat[^$.!?]{0,30}?\$(\d+)|\$(\d+)[^$.!?]{0,30}?[Ll]ayflat)')
+    for path in F.files():
         txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ',
-                     open(p, encoding='utf-8').read())).replace('&nbsp;', ' ')
-        for m in re.finditer(r'[Ll]ayflat\D{0,40}?\$(\d+)', txt):
-            amounts[m.group(1)] += 1
-            pages[m.group(1)].add(os.path.relpath(p, ROOT))
-    return amounts, pages
+                     open(path, encoding='utf-8').read())).replace('&nbsp;', ' ')
+        for sm in re.finditer(r'[^.!?]*[Ll]ayflat[^.!?]*', txt):
+            sent = sm.group(0)
+            if any(c in sent.lower() for c in COMPETITORS):
+                continue
+            for m in near.finditer(sent):
+                amount = m.group(1) or m.group(2)
+                # "a 120-page hardcover is $198. Layflat is ..." -- the price
+                # belongs to whatever product word sits between it and us.
+                if re.search(r'hardcover|softcover|PDF|shipping|digital',
+                             m.group(0), re.I):
+                    continue
+                found[amount] += 1
+                if amount not in LAYFLAT_ADDON | LAYFLAT_TOTAL:
+                    unknown[amount].add(os.path.relpath(path, ROOT))
+            for m in re.finditer(r'\$(\d+)\D{0,20}?(?:up to\s*)?(\d{2,3})\s*pages', sent):
+                if m.group(1) in LAYFLAT_TOTAL:
+                    page_claims[m.group(1)][m.group(2)] += 1
+    return found, unknown, page_claims
 
 
 def main():
@@ -121,6 +157,9 @@ def main():
         for m in F.BARE_RE.finditer(text):
             lo, hi = max(0, m.start() - 75), min(len(text), m.end() + 75)
             win = text[lo:hi]
+            # Same call the fixer makes, so the two cannot disagree.
+            if F.layflat_governs(win, lo, m):
+                continue
             for a, b in F.PRICE_RE.findall(win):
                 price = a or b
                 if price in F.TIER and F.TIER[price] in F.STALE[m.group(1)]:
@@ -133,13 +172,21 @@ def main():
         problems.append(f'{stale} stale page-limit claims in HTML '
                         f'(run scripts/fix_page_limits.py apply)')
 
-    amounts, pages = layflat_disagreement()
-    if len(amounts) > 1:
-        print('\nNEEDS A DECISION — the layflat price disagrees across pages:')
-        for amt, n in amounts.most_common(6):
-            sample = sorted(pages[amt])[0]
-            print(f'  ${amt:<5} on {n:>3} pages   e.g. {sample}')
-        print('  Not failing the check: nobody here knows which figure is right.')
+    found, unknown, page_claims = layflat_report()
+    print('\nlayflat, our own figures (competitors filtered out):')
+    print('  ' + ', '.join(f'${a} x{n}' for a, n in found.most_common()))
+    if unknown:
+        print('  prices near the word that are not ours (competitors, examples, '
+              'other products) — eyeball, do not fix blindly:')
+        for amt, where in sorted(unknown.items(), key=lambda kv: -len(kv[1])):
+            print(f'    ${amt:<5} on {len(where):>2} page(s)   e.g. {sorted(where)[0]}')
+    mixed = {amt: c for amt, c in page_claims.items() if len(c) > 1}
+    if mixed:
+        print('\nNEEDS A DECISION — how many pages a layflat price covers:')
+        for amt, c in sorted(mixed.items(), key=lambda kv: -sum(kv[1].values())):
+            spread = ', '.join(f'{pg}pp x{n}' for pg, n in c.most_common())
+            print(f'  ${amt:<5} quoted as {spread}')
+        print('  Not failing the check: this is a production fact, not a typo.')
 
     print()
     if problems:
