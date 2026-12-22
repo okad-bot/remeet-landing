@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Give every blog page the same menu the homepage has.
+"""Give every page the same menu the homepage has.
 
-A blog page used to offer two links: the wordmark and "Blog".  A reader who arrived
-from Google on an article had no way to reach prices, books, reviews or the order
-button without going to the homepage first and starting over.  170 pages, all of
-them entry points, all of them dead ends.
+A page outside the homepage used to offer two links: the wordmark and one more.  A
+reader who arrived from Google on an article or a landing page had no way to reach
+prices, books, reviews or the order button without going to the homepage first and
+starting over.  237 pages, all of them entry points, all of them dead ends.
 
 The markup is the homepage header's, with the in-page anchors rewritten to absolute
 (#pricing on an article points at nothing; /#pricing points at the homepage).  It is
@@ -51,23 +51,31 @@ CSS = f"""{CSS_OPEN}
 @media(max-width:820px){{.hide-m{{display:none!important}}.navcta{{padding:8px 12px!important;font-size:14px}}}}
 {CSS_CLOSE}"""
 CSS_BLOCK = re.compile(re.escape(CSS_OPEN) + r'.*?' + re.escape(CSS_CLOSE), re.S)
-# every stylesheet a blog page loads, plus the one page that carries its CSS inline
+# every stylesheet these pages load, plus the one page that carries its CSS inline
 SHEETS = ['blog/styles.css', 'pages.css']
 INLINE = ['blog/what-we-handle/index.html']
 
 
 def pages():
-    return [f for f in sorted(glob.glob('blog/**/index.html', recursive=True))
-            if 'http-equiv="refresh"' not in open(f, encoding='utf-8').read()]
+    """Every page that carries the shared header.  The homepage owns the original, and
+    a redirect stub has no chrome at all; both stay out of it."""
+    out = []
+    for f in sorted(glob.glob('**/index.html', recursive=True)):
+        if f == 'index.html':
+            continue
+        page = open(f, encoding='utf-8').read()
+        if 'http-equiv="refresh"' in page:
+            continue
+        if OLD.search(page) or BLOCK.search(page):
+            out.append(f)
+    return out
 
 
 def nav(page):
-    """The page with the homepage menu in place of whatever header it had."""
-    if BLOCK.search(page):
-        return BLOCK.sub(lambda _: NAV, page, count=1)
-    if OLD.search(page):
-        return OLD.sub(lambda _: NAV, page, count=1)
-    return None
+    """The page with the homepage menu in place of whatever header it had.  pages()
+    only yields pages one of these two patterns matches."""
+    rx = BLOCK if BLOCK.search(page) else OLD
+    return rx.sub(lambda _: NAV, page, count=1)
 
 
 def styles(write):
@@ -98,13 +106,10 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'plan'
     if mode not in ('plan', 'apply', 'check'):
         sys.exit(__doc__)
-    changed, missing = [], []
+    changed = []
     for path in pages():
         page = open(path, encoding='utf-8').read()
         out = nav(page)
-        if out is None:
-            missing.append(path)
-            continue
         if out == page:
             continue
         changed.append(path)
@@ -112,12 +117,10 @@ def main():
             open(path, 'w', encoding='utf-8').write(out)
     css = styles(mode == 'apply')
 
-    for path in missing:
-        print(f'[skip] {path}: no header this script recognises')
     if mode == 'check':
-        print(f'{"FAIL" if changed or css or missing else "OK"}: '
-              f'{len(changed)} page(s) and {len(css)} sheet(s) out of date, {len(missing)} unrecognised')
-        return 1 if (changed or css or missing) else 0
+        print(f'{"FAIL" if changed or css else "OK"}: '
+              f'{len(changed)} page(s) and {len(css)} sheet(s) out of date')
+        return 1 if (changed or css) else 0
     for path in changed:
         print(f'[{"fix" if mode == "apply" else "plan"}] {path}')
     for path in css:
