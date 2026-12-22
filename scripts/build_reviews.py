@@ -11,7 +11,19 @@ organisation (that is the stronger, checkable form and should not be shortened).
 """
 import html, json, re
 
-NB = lambda s: s.replace(' ', '&nbsp;')
+def NB(s):
+    """Glue only the spaces that matter: the one after a short word, so a line never
+    ends on "a", "is" or "to".  The old version replaced EVERY space, which turned a
+    whole quote into one unbreakable word -- on a phone it ran off the screen."""
+    parts = s.split(' ')
+    out, glued = parts[0], False
+    for w in parts[1:]:
+        tail = re.sub(r'\W+$', '', re.split(r'&nbsp;| ', out)[-1])
+        if not glued and tail.isalpha() and len(tail) <= 3:
+            out, glued = out + '&nbsp;' + w, True     # never two in a row: that is a chain
+        else:
+            out, glued = out + ' ' + w, False
+    return out
 
 REVIEWS = [
     dict(quotes=["This was such a fun and stress free project. It takes me so long to "

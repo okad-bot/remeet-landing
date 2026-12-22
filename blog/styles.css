@@ -218,3 +218,10 @@ p,li,figcaption{text-wrap:pretty}
 .faq-list p{color:#687068}
 @media(max-width:700px){.faq-list summary{font-size:1.05rem}}
 /* /remeet:faq-list */
+/* remeet:table-mobile */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.9rem}
+@media(max-width:600px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.8rem}
+  table th,table td{padding:9px 8px;min-width:96px}
+}
+/* /remeet:table-mobile */
