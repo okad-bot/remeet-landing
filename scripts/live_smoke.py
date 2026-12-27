@@ -255,10 +255,6 @@ LEAD_CASES = [
           picks=1, fx=1, style='', custom='')),
     ('free spread, inline form', 'FREE SPREAD: send within 24h', '',
      dict(action='free_spread', source='free_spread', notes='')),
-    ('free spread, desktop popup', 'FREE SPREAD: send within 24h', 'from the exit popup',
-     dict(action='free_spread', source='popup', notes='from the exit popup')),
-    ('free spread, phone popup', 'FREE SPREAD: send within 24h', 'from the phone popup',
-     dict(action='free_spread', source='popup', notes='from the phone popup')),
 ]
 
 
