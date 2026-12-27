@@ -141,7 +141,7 @@
   }
 
   /* Book cards: preselect the occasion and send the same event as the live site. */
-  document.querySelectorAll('a.bkc[data-book]').forEach(function (a) {
+  document.querySelectorAll('a.bkc[data-book], .htypes a[data-book]').forEach(function (a) {
     a.addEventListener('click', function () {
       TYPE = a.getAttribute('data-book');
       if (window.clarity) clarity('event', 'order_clicked');
@@ -153,12 +153,13 @@
   var tryLink = document.getElementById('tryLink'), upInput = document.getElementById('upFiles');
   if (tryLink && upInput) {
     tryLink.addEventListener('click', function (e) { e.preventDefault(); upInput.click(); });
+    document.querySelectorAll('[data-try6]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); if (window.clarity) clarity('event', 'try6_banner_clicked'); upInput.click(); }); });
     upInput.addEventListener('change', function () {
       var files = Array.prototype.filter.call(upInput.files || [], function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); }).slice(0, 10);
       if (!files.length) return;
       if (window.fbq) fbq('trackCustom', 'UploadStarted', { content_name: 'home' });
       if (window.ga4) window.ga4('upload_started', { content_name: 'home' });
-      var note = document.getElementById('upNote'); if (note) note.textContent = 'Opening your preview…';
+      var note = document.getElementById('upNote'); if (note) note.textContent = 'Opening your preview…'; document.querySelectorAll('.t6note').forEach(function (n) { n.hidden = false; n.textContent = 'Opening your preview…'; });
       var go = function () { location.href = '/proof/?from=home#s2'; };
       try {
         var req = indexedDB.open('remeet', 1);
@@ -317,4 +318,12 @@
 
   // footer: sections open on desktop, folded on phones
   if (window.innerWidth > 820) document.querySelectorAll('details.footer-col').forEach(function (d) { d.open = true; });
+
+  /* "printing prices" link in the form: open the collapsed Questions block and that answer first */
+  document.querySelectorAll('a[href="#faq-print"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = document.getElementById('faq-print'); if (!d) return;
+      d.open = true; for (var p = d.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    });
+  });
 })();
