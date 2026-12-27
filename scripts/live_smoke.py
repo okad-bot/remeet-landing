@@ -6,13 +6,16 @@ arriving, and none of them show up in the jsdom suites:
 
   1. the deploy never landed, so remeet.cc serves older files than the repo
   2. a Stripe payment link is archived, repriced, or redirects somewhere else
-  3. an integration on okad.cc stops being reachable from the internet
+  3. an integration host stops being reachable from the internet
 
 Number 3 is how the Stripe webhook went dark on 16 Dec 2026: okad.cc's
 nameservers moved to Afternic parking, so /api/* answered 404 to everyone
 while the service on the box kept running happily and systemd kept calling
 it active. Checking the port, or even the service, would not have caught it.
-The check has to come from outside.
+The check has to come from outside. The integrations have since moved to
+app.reelpilot.co, a hostname the box actually owns, but nothing about that
+makes the check unnecessary: a cert that fails to renew or a DNS change does
+the same damage to any host.
 
   python3 scripts/live_smoke.py              # read-only, safe to run on a cron
   python3 scripts/live_smoke.py --leads      # also send one test lead of each
@@ -46,11 +49,20 @@ SHEET = '1mJALLjzs8gEo_innXnnjlUkbnQ5eBKMbQCqTbu3pbWE'
 LEADS_TAB = 'Leads'
 TIMEOUT = 30
 
-# Every inbound integration that lives behind okad.cc. A GET is not allowed on
-# any of them, so anything except 404 means the request is reaching the box;
-# 404 means it is not getting there at all.
-OKAD_PATHS = ['/api/remeet-webhook/', '/api/remeet-form/',
-              '/api/canvas-form/', '/api/unsubscribe/']
+# Every inbound integration that lives behind app.reelpilot.co, with the status
+# its handler answers a GET with. A GET is not a valid call on any of them, so
+# the refusal is the proof: it has to come from the handler. Anything under
+# /api/ that nginx does not route to a handler falls through to the reelfolio
+# app, which answers 404 - so a 404 here means the request never reached the
+# handler at all, which is exactly the failure of 16 Dec.
+API_HOST = 'app.reelpilot.co'
+API_PATHS = {
+    '/api/remeet-webhook/': 405,
+    '/api/remeet-form/submit': 501,
+    '/api/canvas-form/submit': 501,
+    '/api/outrank-webhook/': 200,
+    '/api/unsubscribe/': 405,
+}
 
 results = []
 
@@ -190,19 +202,21 @@ def check_stripe_webhook(key):
               f'GET -> {st} (404 means nothing is routing this path to the box)')
 
 
-# ------------------------------------------------------- 4. okad.cc routing
+# --------------------------------------------------- 4. integration routing
 
-def check_okad():
-    print('\n=== 4. the integrations on okad.cc ===')
+def check_api_host():
+    print(f'\n=== 4. the integrations on {API_HOST} ===')
     try:
-        ips = sorted({ai[4][0] for ai in socket.getaddrinfo('okad.cc', 443, proto=socket.IPPROTO_TCP)})
+        ips = sorted({ai[4][0] for ai in socket.getaddrinfo(API_HOST, 443, proto=socket.IPPROTO_TCP)})
     except Exception as e:
-        check('okad.cc resolves', False, str(e)[:120])
+        check(f'{API_HOST} resolves', False, str(e)[:120])
         return
-    check(f'okad.cc still points at the box that serves /api', AWS_IP in ips, f'resolves to {ips}')
-    for path in OKAD_PATHS:
-        st, _ = get('https://okad.cc' + path)
-        check(f'{path} reaches the handler', isinstance(st, int) and st != 404, f'GET -> {st}')
+    check(f'{API_HOST} still points at the box that serves /api', AWS_IP in ips,
+          f'resolves to {ips}')
+    for path, want in API_PATHS.items():
+        st, _ = get(f'https://{API_HOST}' + path)
+        check(f'{path} reaches the handler', st == want,
+              f'GET -> {st}, expected {want} (404 means nothing is routing this path to the box)')
 
 
 # ----------------------------------------------------------- 5. leads
@@ -327,7 +341,7 @@ def main():
     check_deploy()
     check_stripe(key)
     check_stripe_webhook(key)
-    check_okad()
+    check_api_host()
     if args.leads:
         check_leads()
     else:

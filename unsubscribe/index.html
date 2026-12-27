@@ -44,7 +44,7 @@ p{font-size:1.05rem;line-height:1.6;color:#4a524c;margin:0 0 12px}
   var p = new URLSearchParams(location.search);
   var lead = p.get('lead');
   if (!lead) { show('error'); return; }
-  var endpoint = 'https://okad.cc/api/unsubscribe/';
+  var endpoint = 'https://app.reelpilot.co/api/unsubscribe/';
   fetch(endpoint, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
