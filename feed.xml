@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 29 Dec 2026 06:52:51 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 07:03:35 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Graduation Photo Book Guide with Photos and Messages</title>
+    <link>https://remeet.cc/blog/graduation-photo-book-guide/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/graduation-photo-book-guide/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Create a graduation photo book with standout highlights, group photos and personal messages, using a simple step-by-step plan.</description>
+  </item>
   <item>
     <title>Family History Book Format: A Practical Guide</title>
     <link>https://remeet.cc/blog/family-history-book-format/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/diy-photo-book-tonight/</guid>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     <description>Make a photo book tonight from one sheet of paper. Print 8 photos, one cut, fold it into a pocket-size book. DIY or get it designed for $29.</description>
-  </item>
-  <item>
-    <title>5 Ways to Make a Mini Photo Book (Free to $29)</title>
-    <link>https://remeet.cc/blog/5-ways-to-make-a-mini-photo-book/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/5-ways-to-make-a-mini-photo-book/</guid>
-    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Five ways to make a mini photo book from one sheet of paper. From drawing by hand to buying an Etsy template to getting one designed for $29.</description>
   </item>
 </channel>
 </rss>
