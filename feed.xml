@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 07:03:35 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 07:17:49 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>How to Create Photo Albums: A Simple Step-by-Step Guide</title>
+    <link>https://remeet.cc/blog/how-to-create-photo-albums/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/how-to-create-photo-albums/</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Learn how to create photo albums with simple steps for selecting photos, telling a story, arranging spreads, and preparing a PDF or printed book.</description>
+  </item>
   <item>
     <title>Graduation Photo Book Guide with Photos and Messages</title>
     <link>https://remeet.cc/blog/graduation-photo-book-guide/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/grandma-brag-book/</guid>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     <description>A mini brag book for grandparents with 8 pages of grandkid photos. Small enough for a purse or wallet. You print it at home. $29.</description>
-  </item>
-  <item>
-    <title>DIY Photo Book You Can Make Tonight (One Sheet of Paper)</title>
-    <link>https://remeet.cc/blog/diy-photo-book-tonight/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/diy-photo-book-tonight/</guid>
-    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Make a photo book tonight from one sheet of paper. Print 8 photos, one cut, fold it into a pocket-size book. DIY or get it designed for $29.</description>
   </item>
 </channel>
 </rss>
