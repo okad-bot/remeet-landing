@@ -5,8 +5,15 @@
   <link>https://remeet.cc/blog/</link>
   <description>Photo book guides, ideas and tips from ReMeet.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 07:17:49 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 07:58:23 +0000</lastBuildDate>
   <atom:link href="https://remeet.cc/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>8 Photo Book Layout Design Examples and When to Use Each</title>
+    <link>https://remeet.cc/blog/layout-design-examples/</link>
+    <guid isPermaLink="true">https://remeet.cc/blog/layout-design-examples/</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+    <description>8 photo book layout design examples explained: grids, full bleed spreads, collages and more, with tips on when each layout works best for your book.</description>
+  </item>
   <item>
     <title>How to Create Photo Albums: A Simple Step-by-Step Guide</title>
     <link>https://remeet.cc/blog/how-to-create-photo-albums/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://remeet.cc/blog/how-to-make-a-mini-zine-from-one-sheet/</guid>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     <description>Fold an 8-page mini zine from a single A4 or Letter sheet with one cut. Step-by-step folding guide with photos and a video of the full process.</description>
-  </item>
-  <item>
-    <title>Grandma Brag Book: A Photo Book That Fits in Her Purse</title>
-    <link>https://remeet.cc/blog/grandma-brag-book/</link>
-    <guid isPermaLink="true">https://remeet.cc/blog/grandma-brag-book/</guid>
-    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-    <description>A mini brag book for grandparents with 8 pages of grandkid photos. Small enough for a purse or wallet. You print it at home. $29.</description>
   </item>
 </channel>
 </rss>
